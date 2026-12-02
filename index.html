@@ -554,6 +554,7 @@ const tyLabel = (t, n) => TLET[t] || String(n);
 const dropsOf = s => Array.isArray(s && s.drops) ? s.drops : String((s && s.drops) || '').split(';').map(x => { const m = x.split('x'); return { peso: num(m[0]) || 0, reps: num(m[1]) || 0 }; }).filter(d => d.reps || d.peso);
 const dropsStr = a => (a || []).map(d => ({ peso: num(d.peso) || 0, reps: num(d.reps) || 0 })).filter(d => d.reps).map(d => d.peso + 'x' + d.reps).join(';');
 const setTxt = s => (s.peso ? kg(s.peso) + '×' : '') + (s.reps ?? '') + (s.tipo === 'd' ? dropsOf(s).map(d => ' ↘ ' + (d.peso ? kg(d.peso) + '×' : '') + d.reps).join('') : '') + (TLET[s.tipo] ? ' <span class="tl t-' + s.tipo + '">' + TLET[s.tipo] + '</span>' : '');
+const WDNOM = { 1: 'lunes', 2: 'martes', 3: 'miércoles', 4: 'jueves', 5: 'viernes', 6: 'sábado', 0: 'domingo' };
 const WD = [[1, 'L'], [2, 'M'], [3, 'X'], [4, 'J'], [5, 'V'], [6, 'S'], [0, 'D']];
 const WDN = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const PALETA = ['#ff6b1a', '#2b6bff', '#19d27a', '#ff3d7f', '#8b5cff', '#ffcf3a', '#00c2d1', '#e9e9e4'];
@@ -2106,11 +2107,11 @@ function settings() {
 /* ================= Diálogos ================= */
 function sheet(html) { close(); document.body.insertAdjacentHTML('beforeend', `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`); }
 function close() { const s = $('#scrim'); if (s) s.remove(); }
-function ask({ title, text = '', ok = 'Aceptar', danger = false, fields = null }) {
+function ask({ title, text = '', ok = 'Aceptar', no = 'Cancelar', danger = false, fields = null }) {
   return new Promise(res => {
     sheet(`<h2>${esc(title)}</h2>${text ? `<p class="mut">${esc(text)}</p>` : ''}
       ${fields ? fields.map((f, i) => `<div style="margin-top:12px"><label class="flabel" for="af${i}">${esc(f.label)}</label>${f.options ? `<input class="field" id="af${i}" list="afl${i}" value="${esc(f.value || '')}"><datalist id="afl${i}">${f.options.map(o => `<option value="${esc(o)}">`).join('')}</datalist>` : `<input class="field" id="af${i}" type="${f.type || 'text'}" ${f.max ? `max="${f.max}"` : ''} value="${esc(f.value || '')}" placeholder="${esc(f.ph || '')}">`}</div>`).join('') : ''}
-      <div class="acts"><button class="btn ghost" id="a_no">Cancelar</button><button class="btn ${danger ? 'danger' : 'hot'}" id="a_ok">${esc(ok)}</button></div>`);
+      <div class="acts"><button class="btn ghost" id="a_no">${esc(no)}</button><button class="btn ${danger ? 'danger' : 'hot'}" id="a_ok">${esc(ok)}</button></div>`);
     const f0 = $('#af0'); if (f0 && f0.type === 'text') setTimeout(() => f0.focus(), 50);
     $('#a_no').onclick = () => { close(); res(null); };
     $('#a_ok').onclick = () => { const v = fields ? fields.map((_, i) => $('#af' + i).value.trim()) : true; close(); res(v); };
@@ -2222,7 +2223,10 @@ document.addEventListener('click', async ev => {
     case 'exedit': exEdit(id); break;
     case 'newej': { const e = await newExercise(); if (e) { busy(true); try { setData(await api('saveEjercicio', e)); toast('Ejercicio creado'); } catch (er) { toast(errMsg(er), true); } busy(false); } break; }
     case 'dcol': rd.dias[i].color = el.dataset.col; dirty(); render(); break;
-    case 'wd': { const n = +el.dataset.n, s = rd.dias[i].semana; const p = s.indexOf(n); if (p >= 0) s.splice(p, 1); else s.push(n); dirty(); render(); break; }
+    case 'wd': { const n = +el.dataset.n, s = rd.dias[i].semana; const p = s.indexOf(n);
+      if (p >= 0) s.splice(p, 1);
+      else { const o = rd.dias.find((d, k) => k !== i && d.semana.includes(n)); if (o) { o.semana.splice(o.semana.indexOf(n), 1); toast(`El ${WDNOM[n]} pasa de ${o.nombre} a ${rd.dias[i].nombre}`); } s.push(n); }
+      dirty(); render(); break; }
     case 'dup': if (i > 0) { [rd.dias[i - 1], rd.dias[i]] = [rd.dias[i], rd.dias[i - 1]]; dirty(); render(); } break;
     case 'ddel': if (await ask({ title: 'Borrar rutina', text: 'Se quitará "' + rd.dias[i].nombre + '". Tu historial no se toca.', ok: 'Borrar', danger: true })) { rd.dias.splice(i, 1); dirty(); render(); } break;
     case 'dadd': { const nid = 'd_' + rid(); S.rOpen[nid] = true; rd.dias.push({ id: nid, nombre: 'Rutina ' + (rd.dias.length + 1), color: PALETA[rd.dias.length % PALETA.length], semana: [], items: [] }); dirty(); render(); break; }
@@ -2247,7 +2251,9 @@ document.addEventListener('click', async ev => {
     case 'padd': { const ss = rd.dias[i].items[j].sets, l = ss[ss.length - 1] || { tipo: 'n', peso: '', reps: '8-12' }; ss.push({ tipo: l.tipo === 'w' ? 'n' : l.tipo, peso: l.peso, reps: l.reps }); dirty(); render(); break; }
     case 'pdel': rd.dias[i].items[j].sets.splice(k, 1); dirty(); render(); break;
     case 'r-discard': S.rd = null; render(); break;
-    case 'r-save': saveRutina(S.rd); break;
+    case 'r-save': { const sin = S.rd.dias.filter(d => !d.semana.length && d.items.length);
+      if (sin.length && !await ask({ title: sin.length === 1 ? 'Una rutina sin día' : 'Rutinas sin día', text: `${sin.map(d => '"' + d.nombre + '"').join(' y ')} no ${sin.length === 1 ? 'tiene' : 'tienen'} ningún día de la semana, así que no ${sin.length === 1 ? 'saldrá' : 'saldrán'} en el plan ni en el calendario. Toca las letras L M X J V S D de cada rutina para elegir sus días.`, ok: 'Guardar igual', no: 'Elegir días' })) { S.rOpen[sin[0].id] = true; render(); break; }
+      saveRutina(S.rd); break; }
   }
 });
 document.addEventListener('input', ev => {
