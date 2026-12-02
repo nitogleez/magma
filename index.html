@@ -1331,8 +1331,8 @@ function exCard(x, i) {
         <input inputmode="decimal" data-f="dpeso" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(d.peso)}" placeholder="kg" aria-label="Peso de la bajada ${k + 1}">
         <span class="x">×</span>
         <input inputmode="numeric" data-f="dreps" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(d.reps)}" placeholder="reps" aria-label="Reps de la bajada ${k + 1}">
-        <button class="mini ic" data-a="ddel" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="Quitar bajada ${k + 1}">${ICX}</button></div>`).join('')}
-        <button class="mini dadd" data-a="dadd" data-i="${i}" data-j="${j}">+ Bajada</button></div>` : ''}
+        <button class="mini ic" data-a="dropdel" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="Quitar bajada ${k + 1}">${ICX}</button></div>`).join('')}
+        <button class="mini dadd" data-a="dropadd" data-i="${i}" data-j="${j}">+ Bajada</button></div>` : ''}
     </div>`; }).join('')}
     <div class="ex-tools"><button class="mini" data-a="addset" data-i="${i}">Añadir serie</button>${x.sets.length > 1 ? `<button class="mini" data-a="delset" data-i="${i}">Quitar serie</button>` : ''}<button class="mini" data-a="plates" data-i="${i}">Calcular discos</button></div>
   </div>`;
@@ -2187,8 +2187,8 @@ document.addEventListener('click', async ev => {
     case 'nextex': if (w.cur < w.ex.length - 1) { w.cur++; saveW(); render(); window.scrollTo(0, 0); } break;
     case 'chk': { const s = w.ex[i].sets[j]; s.done = !s.done; if (s.done && !w.past) { unlockAudio(); startTimer(w.ex[i].descanso); } saveW(); render(); if (s.done && w.ex[i].sets.every(x => x.done) && i < w.ex.length - 1 && w.mode !== 'lista') toast('Ejercicio completado'); break; }
     case 'ty': { const s = w.ex[i].sets[j]; s.tipo = nextTipo(s.tipo); if (s.tipo === 'd' && !(s.drops && s.drops.length)) s.drops = [{ peso: num(s.peso) ? String(snapW(num(s.peso) * .75, stepOf(w.ex[i].ejercicio_id))) : '', reps: '' }]; saveW(); render(); break; }
-    case 'dadd': { const s = w.ex[i].sets[j]; s.drops = s.drops || []; const l = s.drops[s.drops.length - 1], base = num(l ? l.peso : s.peso); s.drops.push({ peso: base ? String(snapW(base * .75, stepOf(w.ex[i].ejercicio_id))) : '', reps: '' }); saveW(); render(); break; }
-    case 'ddel': { const s = w.ex[i].sets[j]; (s.drops || []).splice(+el.dataset.k, 1); saveW(); render(); break; }
+    case 'dropadd': { const s = w.ex[i].sets[j]; s.drops = s.drops || []; const l = s.drops[s.drops.length - 1], base = num(l ? l.peso : s.peso); s.drops.push({ peso: base ? String(snapW(base * .75, stepOf(w.ex[i].ejercicio_id))) : '', reps: '' }); saveW(); render(); break; }
+    case 'dropdel': { const s = w.ex[i].sets[j]; (s.drops || []).splice(+el.dataset.k, 1); saveW(); render(); break; }
     case 'addset': { const x = w.ex[i], l = x.sets[x.sets.length - 1] || {}; x.sets.push({ tipo: l.tipo === 'w' ? 'n' : (l.tipo || 'n'), peso: l.peso || '', reps: l.reps || '', drops: l.tipo === 'd' ? (l.drops || []).map(d => ({ ...d })) : [], done: false, pv: null, pl: null }); saveW(); render(); break; }
     case 'delset': w.ex[i].sets.pop(); saveW(); render(); break;
     case 'exup': if (i > 0) { [w.ex[i - 1], w.ex[i]] = [w.ex[i], w.ex[i - 1]]; if (w.cur === i) w.cur = i - 1; saveW(); render(); } break;
