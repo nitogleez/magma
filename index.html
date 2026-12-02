@@ -467,6 +467,8 @@ body.login #nav,body.login header{display:none}
 .rkex .ladder .grow{display:block;padding:0}
 
 .lockcard{margin:0 0 12px;border:1px solid color-mix(in srgb,var(--c,#ff4b1f) 45%,transparent)}
+.lockst{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:-4px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.05)}
+.lockst .btn{flex:none}
 @media (min-width:900px){
   body,body.has-timer{padding-bottom:40px;padding-left:96px}
   body.has-timer{padding-bottom:110px}
@@ -1494,6 +1496,21 @@ async function lockEnable() {
   store('fz_lock', 'si'); lockSig = ''; render(); lockSend(true);
   toast(isIOS() ? 'Activado. Verás el entreno en la pantalla bloqueada' : 'Activado. Desde la notificación puedes marcar la serie');
 }
+function lockStatus() {
+  if (MODE !== 'g') return '';
+  let msg, btn = '';
+  if (!('Notification' in window) || !('serviceWorker' in navigator)) msg = isIOS() ? (navigator.standalone ? 'Tu iPhone no lo permite todavía: hace falta iOS 16.4 o más nuevo (Ajustes, General, Actualización de software).' : 'Abre MAGMA desde el icono de la pantalla de inicio, no desde Safari, para poder usarlo.') : 'Este navegador no permite notificaciones. Abre MAGMA en Chrome.';
+  else if (Notification.permission === 'denied') msg = isIOS() ? 'Permiso bloqueado. Actívalo en Ajustes del iPhone, Notificaciones, Magma, y vuelve a abrir la app.' : 'Permiso bloqueado. Actívalo en los ajustes del móvil, Apps, Magma, Notificaciones.';
+  else if (Notification.permission === 'default') { msg = 'Falta darle permiso a MAGMA para mostrar avisos.'; btn = '<button class="btn hot sm" data-a="lockperm">Dar permiso</button>'; }
+  else if (load('fz_lock') === 'no') msg = 'Desactivado en este móvil.';
+  else { msg = 'Funcionando. Lo verás al empezar un entreno, con el móvil bloqueado o en el desplegable de notificaciones.'; btn = '<button class="btn ghost sm" data-a="locktest">Probar aviso</button>'; }
+  return `<div class="lockst"><span class="xs">${msg}</span>${btn}</div>`;
+}
+async function lockTest() {
+  try { const r = await navigator.serviceWorker.ready; await r.showNotification('MAGMA · prueba', { body: 'Así verás el entreno: descanso, ejercicio y siguiente serie.', tag: 'magma-test', icon: 'icon-192.png', badge: 'icon-192.png' });
+    toast(isIOS() ? 'Enviado. Bloquea el móvil o desliza desde arriba para verlo' : 'Enviado. Mira tus notificaciones'); }
+  catch (e) { toast('No se pudo mostrar: ' + (e.message || e), true); }
+}
 function lockDisable() { store('fz_lock', 'no'); try { navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ t: 'clear' })); } catch (e) {} lockSig = ''; render(); }
 function lockCard() {
   const w = S.w; if (!w || w.past || w.edit || lockOn() || load('fz_lock_ask') === 'no' || MODE !== 'g') return '';
@@ -2075,6 +2092,7 @@ function settings() {
       <div class="grid2"><div><label class="flabel" for="s_barra">Barra (kg)</label><input class="field" id="s_barra" inputmode="decimal" value="${kg(a.barra)}"></div>
       <div><label class="flabel" for="s_discos">Discos de tu gym (kg, decimales con punto)</label><input class="field" id="s_discos" value="${esc(a.discos)}"></div></div>
       <div class="row between"><div><h3>Entreno en la pantalla bloqueada</h3><div class="xs mut">${!lockOK() && isIOS() && !navigator.standalone ? 'En iPhone, primero añade MAGMA a la pantalla de inicio y ábrela desde ahí.' : 'Una notificación con el descanso, el ejercicio y la siguiente serie con su peso' + (isIOS() ? '.' : ', con botones para marcar la serie o sumar 30 s.')} Se guarda en este móvil.</div></div><button class="toggle ${lockOn() ? 'on' : ''}" data-a="slock" aria-pressed="${lockOn()}" aria-label="Entreno en la pantalla bloqueada"></button></div>
+      <div id="lockst">${lockStatus()}</div>
       <div class="row between"><div><h3>Sonido al acabar el descanso</h3><div class="xs mut">La vibración funciona si tu móvil lo permite</div></div><button class="toggle ${a.sonido !== 'no' ? 'on' : ''}" id="s_son" data-a="sson" aria-pressed="${a.sonido !== 'no'}" aria-label="Sonido"></button></div>
       ${S.data.hoja ? `<a class="btn ghost block sm" href="${esc(S.data.hoja)}" target="_blank" rel="noopener">Abrir mi hoja de Google</a>` : ''}
       <button class="btn ghost block sm" data-a="reload">Volver a cargar los datos de la hoja</button>
@@ -2117,6 +2135,7 @@ document.addEventListener('click', async ev => {
   if (nv) { if (S.view === 'rutinas' && nv.dataset.v !== 'rutinas' && S.rd && S.rd.dirty) await saveRutina(S.rd, 'Cambios de la rutina guardados'); S.view = nv.dataset.v; render(); window.scrollTo(0, 0); return; }
   const el = ev.target.closest('[data-a]'); if (!el) { if (ev.target.id === 'scrim') close(); return; }
   const a = el.dataset.a, i = +el.dataset.i, j = +el.dataset.j, k = +el.dataset.k, id = el.dataset.id;
+  if (S.w && !S.w.past && a !== 'slock' && a !== 'lockperm') lockAuto();
   const w = S.w, rd = S.rd;
   switch (a) {
     case 'reload': close(); busy(true); try { S.rd = null; setData(await api('getData')); toast('Datos actualizados'); } catch (e) { toast('No se pudo cargar: ' + errMsg(e), true); } busy(false); break;
@@ -2181,8 +2200,10 @@ document.addEventListener('click', async ev => {
     case 'tminus': if (S.timer) { S.timer.end -= 15000; store('fz_t', S.timer); tick(); lockSoon(); } break;
     case 'tplus': if (S.timer) { S.timer.end += 15000; S.timer.total += 15; S.timer.fired = false; store('fz_t', S.timer); tick(); lockSoon(); } break;
     case 'lockon': lockEnable(); break;
+    case 'lockperm': { await lockEnable(); const b = $('#lockst'); if (b) b.innerHTML = lockStatus(); const tg = $('[data-a=slock]'); if (tg) tg.classList.toggle('on', lockOn()); break; }
+    case 'locktest': lockTest(); break;
     case 'lockno': store('fz_lock_ask', 'no'); render(); break;
-    case 'slock': { if (lockOn()) lockDisable(); else await lockEnable(); const on = lockOn(); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); break; }
+    case 'slock': { if (lockOn()) lockDisable(); else await lockEnable(); const on = lockOn(); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); const b = $('#lockst'); if (b) b.innerHTML = lockStatus(); break; }
     case 'tskip': stopTimer(); break;
     case 'ptab': S.progTab = el.dataset.t; render(); break;
     case 'musr': S.musRange = el.dataset.r; render(); break;
@@ -2355,7 +2376,7 @@ function loginScreen(msg) {
 }
 
 (async function boot() {
-  if (MODE === 'g' && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {} }
+  if (MODE === 'g' && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}); } catch (e) {} }
   if (MODE === 'g') {
     const r = G.fromHash();
     const v = load('magma_view'); if (v) { S.view = v; store('magma_view', null); }
