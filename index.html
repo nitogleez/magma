@@ -1289,7 +1289,6 @@ function vWorkout() {
     <div class="row" style="gap:8px"><div class="exchips grow">${w.ex.map((x, i) => { const d = x.sets.filter(s => s.done).length; return `<button class="exchip ${foco && i === w.cur ? 'on' : ''} ${d === x.sets.length && d ? 'full' : ''}" data-a="goex" data-i="${i}"><span>${esc(x.nombre)}</span><small>${d}/${x.sets.length}</small></button>`; }).join('')}</div>
     <div class="seg" style="flex:none"><button class="${foco ? 'on' : ''}" data-a="wmode" data-m="foco" aria-label="Un ejercicio cada vez">Foco</button><button class="${foco ? '' : 'on'}" data-a="wmode" data-m="lista" aria-label="Todos los ejercicios">Lista</button></div></div>
   </div>
-  ${lockCard()}
   ${w.ex.length ? (foco ? `${exCard(cur, w.cur)}
     <div class="fnav"><button class="btn ghost" data-a="prevex" ${w.cur === 0 ? 'disabled style="opacity:.4"' : ''}>Anterior</button>
     ${last ? `<button class="btn hot" data-a="finish">${w.edit ? 'Guardar cambios' : 'Terminar entreno'}</button>` : `<button class="btn ${curDone ? 'hot' : 'ghost'}" data-a="nextex"><span>Siguiente: ${esc(w.ex[w.cur + 1].nombre)}</span></button>`}</div>`
@@ -1428,7 +1427,9 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 
 /* ---------- Entreno fuera de la app (notificación fija) ---------- */
 const lockOK = () => 'Notification' in window && 'serviceWorker' in navigator && MODE === 'g';
-const lockOn = () => lockOK() && load('fz_lock') === 'si' && Notification.permission === 'granted';
+const lockOn = () => lockOK() && load('fz_lock') !== 'no' && Notification.permission === 'granted';
+/* Activado de serie: al empezar un entreno se pide el permiso una sola vez */
+function lockAuto() { try { if (lockOK() && load('fz_lock') !== 'no' && Notification.permission === 'default') Notification.requestPermission().then(p => { if (p === 'granted') { lockSig = ''; lockSend(true); } }).catch(() => {}); } catch (e) {} }
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const TFULL = { w: 'Calentamiento', d: 'Drop set', f: 'Al fallo' };
 function setPlain(s) {
@@ -2151,10 +2152,10 @@ document.addEventListener('click', async ev => {
     case 'gotoday': S.view = 'historial'; S.selDay = el.dataset.f; S.calM = el.dataset.f.slice(0, 7); render(); window.scrollTo(0, 0); break;
     case 'gomus': S.view = 'progreso'; S.progTab = 'mus'; render(); window.scrollTo(0, 0); break;
     case 'editday': S.view = 'rutinas'; S.rOpen[id] = true; render(); { const c = document.getElementById('day-' + id); if (c) c.scrollIntoView({ block: 'start' }); } break;
-    case 'start': startWorkout(id); break;
+    case 'start': lockAuto(); startWorkout(id); break;
     case 'past': case 'nuevo': nuevoSheet(el.dataset.f); break;
     case 'pastday': nuevoSheet(el.dataset.f); break;
-    case 'neStart': { const f = ($('#ne_f') || {}).value || today(); close(); if (S.w && !await ask({ title: 'Hay una sesión abierta', text: 'Se descartará la sesión que tienes a medias.', ok: 'Continuar', danger: true })) break; startWorkout(id || null, /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : today()); break; }
+    case 'neStart': { lockAuto(); const f = ($('#ne_f') || {}).value || today(); close(); if (S.w && !await ask({ title: 'Hay una sesión abierta', text: 'Se descartará la sesión que tienes a medias.', ok: 'Continuar', danger: true })) break; startWorkout(id || null, /^\d{4}-\d{2}-\d{2}$/.test(f) ? f : today()); break; }
     case 'gorank': S.view = 'progreso'; S.progTab = 'rk'; render(); window.scrollTo(0, 0); break;
     case 'rkguide': rkGuide(); break;
     case 'rksel': { const g = el.dataset.g; S.rkSel = S.rkSel === g ? null : g; render(); break; }
