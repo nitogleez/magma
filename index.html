@@ -465,6 +465,8 @@ body.login #nav,body.login header{display:none}
 .rkex .rkbar{display:block;padding:0;border-top:0}
 .rkex .ladder .lstep{padding:7px 8px}
 .rkex .ladder .grow{display:block;padding:0}
+
+.lockcard{margin:0 0 12px;border:1px solid color-mix(in srgb,var(--c,#ff4b1f) 45%,transparent)}
 @media (min-width:900px){
   body,body.has-timer{padding-bottom:40px;padding-left:96px}
   body.has-timer{padding-bottom:110px}
@@ -1269,7 +1271,7 @@ function editSession(id) {
     ex: order.map(eid => { const it = rut.find(r => r.ejercicio_id === eid); const x = mkEx(eid, it, [], id); x.sets = g[eid].sort((a, b) => a.serie - b.serie).map((s, i) => ({ tipo: s.tipo || 'n', peso: String(s.peso ?? ''), reps: String(s.reps ?? ''), drops: dropsOf(s).map(d => ({ peso: String(d.peso || ''), reps: String(d.reps || '') })), done: true, pv: x.sets[i] ? x.sets[i].pv : null, pl: null })); return x; }) };
   saveW(); S.view = 'hoy'; render(); window.scrollTo(0, 0);
 }
-const saveW = () => store('fz_w3', S.w);
+const saveW = () => { store('fz_w3', S.w); if (typeof lockSoon === 'function') lockSoon(); };
 
 function vWorkout() {
   const w = S.w;
@@ -1287,6 +1289,7 @@ function vWorkout() {
     <div class="row" style="gap:8px"><div class="exchips grow">${w.ex.map((x, i) => { const d = x.sets.filter(s => s.done).length; return `<button class="exchip ${foco && i === w.cur ? 'on' : ''} ${d === x.sets.length && d ? 'full' : ''}" data-a="goex" data-i="${i}"><span>${esc(x.nombre)}</span><small>${d}/${x.sets.length}</small></button>`; }).join('')}</div>
     <div class="seg" style="flex:none"><button class="${foco ? 'on' : ''}" data-a="wmode" data-m="foco" aria-label="Un ejercicio cada vez">Foco</button><button class="${foco ? '' : 'on'}" data-a="wmode" data-m="lista" aria-label="Todos los ejercicios">Lista</button></div></div>
   </div>
+  ${lockCard()}
   ${w.ex.length ? (foco ? `${exCard(cur, w.cur)}
     <div class="fnav"><button class="btn ghost" data-a="prevex" ${w.cur === 0 ? 'disabled style="opacity:.4"' : ''}>Anterior</button>
     ${last ? `<button class="btn hot" data-a="finish">${w.edit ? 'Guardar cambios' : 'Terminar entreno'}</button>` : `<button class="btn ${curDone ? 'hot' : 'ghost'}" data-a="nextex"><span>Siguiente: ${esc(w.ex[w.cur + 1].nombre)}</span></button>`}</div>`
@@ -1388,7 +1391,7 @@ async function sessionToPlan(p) {
   d.items.forEach(it => { const ss = p.series.filter(s => s.ejercicio_id === it.ejercicio_id); if (ss.length) it.sets = ss.map(s => ({ tipo: s.tipo, peso: s.peso || '', reps: String(s.reps) })); });
   await saveRutina(rd, 'Plan de ' + p.dia_nombre + ' actualizado');
 }
-function dropW(keepMsg) { S.w = null; store('fz_w3', null); stopTimer(); wake(false); if (!keepMsg) render(); }
+function dropW(keepMsg) { S.w = null; store('fz_w3', null); stopTimer(); wake(false); lockSend(true); if (!keepMsg) render(); }
 
 /* ---------- Temporizador ---------- */
 let actx = null;
@@ -1397,7 +1400,7 @@ function beep() {
   if (!actx || AJ().sonido === 'no') return;
   [0, .22, .44].forEach((t, k) => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'sine'; o.frequency.value = k === 2 ? 1320 : 880; g.gain.setValueAtTime(.0001, actx.currentTime + t); g.gain.exponentialRampToValueAtTime(.35, actx.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + t + .18); o.connect(g).connect(actx.destination); o.start(actx.currentTime + t); o.stop(actx.currentTime + t + .2); });
 }
-function startTimer(sec) { S.timer = { end: Date.now() + sec * 1000, total: sec, fired: false }; store('fz_t', S.timer); tick(); }
+function startTimer(sec) { S.timer = { end: Date.now() + sec * 1000, total: sec, fired: false }; store('fz_t', S.timer); tick(); lockSoon(); }
 function stopTimer() { S.timer = null; store('fz_t', null); tick(); }
 function tick() {
   const el = $('#elapsed'); if (el && S.w) el.textContent = fDur(Date.now() - S.w.start);
@@ -1420,7 +1423,82 @@ function tick() {
 setInterval(tick, 500);
 let wl = null;
 async function wake(on) { try { if (on && 'wakeLock' in navigator) wl = await navigator.wakeLock.request('screen'); else if (wl) { wl.release(); wl = null; } } catch (e) {} }
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.w && !S.w.past) wake(true); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { lockPull(); if (S.w && !S.w.past) wake(true); } else lockSend(true); });
+
+
+/* ---------- Entreno fuera de la app (notificación fija) ---------- */
+const lockOK = () => 'Notification' in window && 'serviceWorker' in navigator && MODE === 'g';
+const lockOn = () => lockOK() && load('fz_lock') === 'si' && Notification.permission === 'granted';
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const TFULL = { w: 'Calentamiento', d: 'Drop set', f: 'Al fallo' };
+function setPlain(s) {
+  const p = num(s.peso) != null ? num(s.peso) : (s.pl && num(s.pl.peso)), r = String(s.reps || '').trim() || (s.pl ? String(s.pl.reps) : '');
+  return (p ? kg(p) + ' kg' : 'Sin peso') + (r ? ' × ' + r : '') + (TFULL[s.tipo] ? ' · ' + TFULL[s.tipo] : '');
+}
+/* Series que quedan, en el orden en que se van a hacer: desde el ejercicio actual hacia delante y luego las que se saltaron */
+function lockSteps(w) {
+  const out = [], n = w.ex.length, c = Math.min(w.cur || 0, Math.max(0, n - 1));
+  for (let q = 0; q < n; q++) { const i = (c + q) % n, x = w.ex[i]; let k = 0;
+    x.sets.forEach((s, j) => { if (s.tipo !== 'w') k++; if (s.done) return;
+      out.push({ i, j, ex: x.nombre, set: s.tipo === 'w' ? 'Calentamiento' : `Serie ${k} de ${x.sets.filter(z => z.tipo !== 'w').length}`, w: setPlain(s), rest: +x.descanso || AJ().descanso, pos: `Ejercicio ${i + 1} de ${n}` }); }); }
+  return out.slice(0, 60);
+}
+function lockState() {
+  const w = S.w; if (!w || w.past || w.edit) return null;
+  const total = w.ex.reduce((a, x) => a + x.sets.length, 0), done = w.ex.reduce((a, x) => a + x.sets.filter(s => s.done).length, 0);
+  return { wid: w.id, name: w.dia_nombre, start: w.start, total, done, steps: lockSteps(w), restEnd: S.timer && S.timer.end > Date.now() ? S.timer.end : 0, ios: isIOS() };
+}
+let lockT = null, lockSig = '';
+function lockSend(force) {
+  if (!lockOn()) return;
+  const st = lockState();
+  navigator.serviceWorker.ready.then(reg => {
+    const sw = reg.active; if (!sw) return;
+    if (!st) { if (lockSig !== 'off') sw.postMessage({ t: 'clear' }); lockSig = 'off'; return; }
+    const sig = JSON.stringify([st.done, st.restEnd, st.steps.slice(0, 3)]);
+    if (!force && sig === lockSig) return;
+    lockSig = sig; sw.postMessage({ t: 'show', st });
+  }).catch(() => {});
+}
+const lockSoon = () => { clearTimeout(lockT); lockT = setTimeout(() => lockSend(false), 700); };
+/* Lo que se hizo desde la notificación con la app cerrada o en segundo plano */
+async function lockApply(list) {
+  const w = S.w; if (!w || !list || !list.length) return;
+  const seen = load('fz_lock_seen') || []; let ch = false;
+  list.forEach(a => {
+    if (seen.includes(a.id) || a.wid !== w.id) return; seen.push(a.id);
+    if (a.a === 'done') { const x = w.ex[a.i], s = x && x.sets[a.j]; if (!s || s.done) return;
+      if (!String(s.reps || '').trim() && s.pl) s.reps = String(topReps(s.pl.reps) || s.pl.reps || '');
+      if (num(s.peso) == null && s.pl && s.pl.peso) s.peso = String(s.pl.peso);
+      s.done = true; w.cur = a.i; S.timer = { end: a.restEnd || Date.now() + (+x.descanso || 90) * 1000, total: +x.descanso || 90, fired: false }; store('fz_t', S.timer); ch = true; }
+    if (a.a === 'plus' && S.timer) { S.timer.end = a.restEnd || S.timer.end + 30000; S.timer.total += 30; S.timer.fired = false; store('fz_t', S.timer); ch = true; }
+  });
+  store('fz_lock_seen', seen.slice(-200));
+  if (ch) { saveW(); render(); tick(); }
+}
+async function lockPull() {
+  try { const c = await caches.open('magma-act'), r = await c.match('cola'); if (!r) return; const list = await r.json(); await c.delete('cola'); await lockApply(list); } catch (e) {}
+}
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', e => { const m = e.data || {}; if (m.t === 'act') lockPull(); });
+}
+async function lockEnable() {
+  if (!lockOK()) {
+    if (isIOS() && !navigator.standalone) return ask({ title: 'Primero, instala MAGMA', text: 'En iPhone, el entreno en la pantalla bloqueada solo funciona con MAGMA en la pantalla de inicio. Abre la app en Safari, toca Compartir, luego "Añadir a pantalla de inicio", ábrela desde ese icono y vuelve aquí.', ok: 'Entendido' });
+    return toast('Este navegador no permite avisos. Abre MAGMA en Chrome o Safari.', true);
+  }
+  let p = Notification.permission;
+  if (p === 'default') p = await Notification.requestPermission();
+  if (p !== 'granted') { store('fz_lock', 'no'); render(); return ask({ title: 'Permiso de avisos bloqueado', text: 'Para verlo fuera de la app, permite las notificaciones de MAGMA en los ajustes del móvil (Ajustes, Notificaciones, Magma) y vuelve a activarlo.', ok: 'Entendido' }); }
+  store('fz_lock', 'si'); lockSig = ''; render(); lockSend(true);
+  toast(isIOS() ? 'Activado. Verás el entreno en la pantalla bloqueada' : 'Activado. Desde la notificación puedes marcar la serie');
+}
+function lockDisable() { store('fz_lock', 'no'); try { navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage({ t: 'clear' })); } catch (e) {} lockSig = ''; render(); }
+function lockCard() {
+  const w = S.w; if (!w || w.past || w.edit || lockOn() || load('fz_lock_ask') === 'no' || MODE !== 'g') return '';
+  return `<div class="glass pad lockcard"><div class="grow"><b>Lleva el entreno en la pantalla bloqueada</b><p class="xs mut" style="margin:4px 0 0">Descanso, ejercicio y peso de la siguiente serie sin abrir la app${isIOS() ? '' : ', y un botón para marcar la serie'}.</p></div>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" data-a="lockno">Ahora no</button><button class="btn hot sm grow" data-a="lockon">Activar</button></div></div>`;
+}
 
 /* ---------- Historial ---------- */
 function vHistorial() {
@@ -1995,6 +2073,7 @@ function settings() {
       <div class="xs mut">Con el disco más pequeño de 2,5 kg: barra y máquinas de discos suben de 5 en 5 (2,5 por lado) y el lastre de fondos o dominadas de 2,5 en 2,5. Si una máquina de discos la cargas por un solo lado, ponle 2,5 en su ficha.</div>
       <div class="grid2"><div><label class="flabel" for="s_barra">Barra (kg)</label><input class="field" id="s_barra" inputmode="decimal" value="${kg(a.barra)}"></div>
       <div><label class="flabel" for="s_discos">Discos de tu gym (kg, decimales con punto)</label><input class="field" id="s_discos" value="${esc(a.discos)}"></div></div>
+      <div class="row between"><div><h3>Entreno en la pantalla bloqueada</h3><div class="xs mut">${!lockOK() && isIOS() && !navigator.standalone ? 'En iPhone, primero añade MAGMA a la pantalla de inicio y ábrela desde ahí.' : 'Una notificación con el descanso, el ejercicio y la siguiente serie con su peso' + (isIOS() ? '.' : ', con botones para marcar la serie o sumar 30 s.')} Se guarda en este móvil.</div></div><button class="toggle ${lockOn() ? 'on' : ''}" data-a="slock" aria-pressed="${lockOn()}" aria-label="Entreno en la pantalla bloqueada"></button></div>
       <div class="row between"><div><h3>Sonido al acabar el descanso</h3><div class="xs mut">La vibración funciona si tu móvil lo permite</div></div><button class="toggle ${a.sonido !== 'no' ? 'on' : ''}" id="s_son" data-a="sson" aria-pressed="${a.sonido !== 'no'}" aria-label="Sonido"></button></div>
       ${S.data.hoja ? `<a class="btn ghost block sm" href="${esc(S.data.hoja)}" target="_blank" rel="noopener">Abrir mi hoja de Google</a>` : ''}
       <button class="btn ghost block sm" data-a="reload">Volver a cargar los datos de la hoja</button>
@@ -2098,8 +2177,11 @@ document.addEventListener('click', async ev => {
     case 'finish': finish(); break;
     case 'close': close(); break;
     case 'toplan': close(); if (lastSaved) sessionToPlan(lastSaved); break;
-    case 'tminus': if (S.timer) { S.timer.end -= 15000; store('fz_t', S.timer); tick(); } break;
-    case 'tplus': if (S.timer) { S.timer.end += 15000; S.timer.total += 15; S.timer.fired = false; store('fz_t', S.timer); tick(); } break;
+    case 'tminus': if (S.timer) { S.timer.end -= 15000; store('fz_t', S.timer); tick(); lockSoon(); } break;
+    case 'tplus': if (S.timer) { S.timer.end += 15000; S.timer.total += 15; S.timer.fired = false; store('fz_t', S.timer); tick(); lockSoon(); } break;
+    case 'lockon': lockEnable(); break;
+    case 'lockno': store('fz_lock_ask', 'no'); render(); break;
+    case 'slock': { if (lockOn()) lockDisable(); else await lockEnable(); const on = lockOn(); el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); break; }
     case 'tskip': stopTimer(); break;
     case 'ptab': S.progTab = el.dataset.t; render(); break;
     case 'musr': S.musRange = el.dataset.r; render(); break;
@@ -2281,7 +2363,7 @@ function loginScreen(msg) {
     if (r === 'ok' && !load('magma_email')) G.email();
     const c = load('magma_data'); if (c) { try { setData(clone(c)); } catch (e) {} }
   }
-  if (S.w && !S.w.past) wake(true);
+  if (S.w && !S.w.past) { wake(true); setTimeout(() => { lockPull(); lockSend(true); }, 1500); }
   if (MODE === 'api') { const c = load('magma_data'); if (c) { try { setData(applyQueue(clone(c))); } catch (e) {} } }
   try { setData(await api('getData')); }
   catch (e) {
