@@ -542,6 +542,52 @@ body.login #nav,body.login header{display:none}
 .socmp-r span{font-size:13px;color:var(--mut)}
 .socmp-r b.win{color:var(--c)}
 .socmp-r .rk{font:800 italic 12px var(--display);text-transform:uppercase}
+.sohead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.sotitle{background:none;border:0;color:var(--text);font:800 italic 30px var(--display);text-transform:uppercase;padding:0;cursor:pointer}
+.sotitle span{font-size:18px;color:var(--mut)}
+.sotitle-s{font:800 italic 20px var(--display);text-transform:uppercase}
+.sobell{position:relative}
+.sodot{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--c);color:var(--c-ink);font:700 11px var(--body);display:flex;align-items:center;justify-content:center;padding:0 4px}
+.sosug{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;margin-bottom:4px;scroll-snap-type:x mandatory}
+.sosugc{flex:none;width:148px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 10px;text-align:center;scroll-snap-align:start}
+.sosugc b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sosugc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sosugc .btn{width:100%}
+.sonot{padding:4px 0}
+.sonot-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:10px 12px;background:none;border:0;color:inherit;font:inherit;font-size:14px;text-align:left;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}
+.sonot-r:last-child{border-bottom:0}
+.sonot-r.new{background:color-mix(in srgb,var(--c) 8%,transparent)}
+.sohp h1{margin:0;font-size:26px;line-height:1.05;word-break:break-word}
+.sohp .socount{display:flex;gap:18px;margin-top:10px}
+.sohp .socount button{background:none;border:0;color:inherit;padding:0;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;font:inherit}
+.sohp .socount b{font:800 20px var(--display)}
+.sohp .socount span{font-size:12px;color:var(--mut)}
+.sohp .avbig{width:76px;height:76px;font-size:34px;flex:none}
+.somut{display:flex;align-items:center;gap:4px;margin-top:10px}
+.somut .soav{margin-right:-8px;border:2px solid var(--s1,#18181b)}
+.somut span{margin-left:12px}
+.sograph{margin-top:12px}
+.sograph .soweeks{margin-top:10px}
+.sogm{margin-top:10px;flex-wrap:wrap}
+.sogm .chip{font-size:12px;padding:5px 9px}
+.sohead .btn{white-space:nowrap;flex:none}
+.sohead .sotitle-s{flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips.sorngc{flex-wrap:wrap}
+.chips.sorngc .chip{font-size:12px;padding:6px 10px}
+.sopanel{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sopanel button{display:flex;align-items:center;gap:10px;padding:14px;border:0;color:var(--text);font:inherit;font-size:20px;cursor:pointer;text-align:left}
+.sopanel b{font-size:15px}
+.somsplit{display:flex;flex-direction:column;gap:6px}
+.somsplit div{display:grid;grid-template-columns:90px 1fr 28px;align-items:center;gap:8px;font-size:13px}
+.somsplit i{display:block;height:8px;border-radius:4px;background:var(--c)}
+.socmpm .cm-r{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;gap:6px;padding:4px 0;font-size:12px}
+.socmpm .cm-r span{text-align:center;color:var(--mut)}
+.cm-b{display:flex;align-items:center;gap:4px}
+.cm-b.l{flex-direction:row-reverse}
+.cm-b i{display:block;height:8px;border-radius:4px;background:var(--c)}
+.cm-b b{font-size:12px}
+.socmp-r.head b{font-size:13px;color:var(--mut)}
+.sorut{margin-bottom:8px}
 .chip .badge{font-size:12px;padding:1px 6px;margin-left:4px;background:var(--c);color:var(--c-ink)}
 @media (min-width:900px){
   body,body.has-timer{padding-bottom:40px;padding-left:96px}
@@ -1164,12 +1210,7 @@ function vPerfil() {
   const av = a.avatar || (a.nombre || '').trim().charAt(0).toUpperCase() || '·', avc = a.avcolor || 'var(--c)';
   const bits = [edad ? edad + ' años' : '', alt ? alt + ' cm' : '', bw ? kg(bw) + ' kg' : '', META[a.meta] || '', NIVEL[a.nivel] || ''].filter(Boolean);
   return `<div class="narrow">
-  <div class="glass pad profhead"><div class="avbig" style="background:${avc};color:${a.avcolor ? inkFor(a.avcolor) : 'var(--c-ink)'}">${esc(av)}</div>
-    <div class="grow"><h1>${esc(a.nombre || 'Tu perfil')}</h1><div class="sm mut">${bits.map(esc).join(' · ') || 'Completa tu perfil para personalizar Magma'}</div>
-    ${a.gimnasio ? `<div class="xs mut" style="margin-top:2px">${esc(a.gimnasio)}</div>` : ''}
-    <button class="rkpill" data-a="gorank" style="--rc:${br.color}">${emblem(br, 22)} ${rkLabel(br)}</button></div></div>
-  <div class="btn-row"><button class="btn hot" data-a="editprof">Editar perfil</button><button class="btn ghost" data-a="appsettings">Ajustes de la app</button></div>
-  ${soPerfilCard()}
+  ${soMyHead(a, br, av, avc)}
   ${a.lesiones ? `<p class="hint" style="margin-top:12px"><b>Ten en cuenta:</b> ${esc(a.lesiones)}</p>` : ''}
   <div class="sec-t">Tus números</div>
   <div class="stats"><div class="glass stat"><b>${st.n}</b><span>entrenos</span></div><div class="glass stat"><b>${Math.round(st.mins / 60)}</b><span>horas entrenando</span></div><div class="glass stat"><b>${kg(Math.round(st.ton * 10) / 10)}</b><span>toneladas</span></div></div>
@@ -1184,6 +1225,7 @@ function vPerfil() {
   : '<div class="glass pad"><p class="sm mut" style="margin:0">Completa sexo, fecha de nacimiento, altura y peso en tu perfil para calcular calorías, proteína y agua.</p></div>'}
   <div class="sec-t">Logros <span class="lnk" style="color:var(--mut)">${got} de ${LOGROS.length}</span></div>
   <div class="logros">${LOGROS.map(l => { const on = l[3](st); return `<div class="logro ${on ? 'on' : ''}" title="${esc(l[2])}"><i aria-hidden="true">${l[0]}</i><b>${esc(l[1])}</b><span>${esc(l[2])}</span></div>`; }).join('')}</div>
+  ${soMyWorkouts()}
   <div style="height:20px"></div></div>`;
 }
 function editProfile() {
@@ -2214,7 +2256,7 @@ async function pastSession(diaId, fecha) {
 /* ================= Eventos ================= */
 document.addEventListener('click', async ev => {
   const nv = ev.target.closest('[data-v]');
-  if (nv) { if (S.view === 'rutinas' && nv.dataset.v !== 'rutinas' && S.rd && S.rd.dirty) await saveRutina(S.rd, 'Cambios de la rutina guardados'); S.view = nv.dataset.v; if (S.view === 'social') { S.so.view = null; if (S.so.me) { S.so.feed = null; S.so.net = null; S.so.comm = null; S.so.board = null; } } render(); window.scrollTo(0, 0); return; }
+  if (nv) { if (S.view === 'rutinas' && nv.dataset.v !== 'rutinas' && S.rd && S.rd.dirty) await saveRutina(S.rd, 'Cambios de la rutina guardados'); S.view = nv.dataset.v; if (S.view === 'social') { S.so.view = null; S.so.page = null; S.so.stack = []; if (S.so.me) { S.so.feed = null; S.so.net = null; S.so.comm = null; S.so.board = null; S.so.notif = null; } } render(); window.scrollTo(0, 0); return; }
   const el = ev.target.closest('[data-a]'); if (!el) { if (ev.target.id === 'scrim') close(); return; }
   const a = el.dataset.a, i = +el.dataset.i, j = +el.dataset.j, k = +el.dataset.k, id = el.dataset.id;
   if (S.w && !S.w.past && a !== 'slock' && a !== 'lockperm') lockAuto();
@@ -2282,12 +2324,25 @@ document.addEventListener('click', async ev => {
     case 'tminus': if (S.timer) { S.timer.end -= 15000; store('fz_t', S.timer); tick(); lockSoon(); } break;
     case 'tplus': if (S.timer) { S.timer.end += 15000; S.timer.total += 15; S.timer.fired = false; store('fz_t', S.timer); tick(); lockSoon(); } break;
     case 'lockon': lockEnable(); break;
-    case 'gosocial': S.view = 'social'; S.so.view = null; render(); window.scrollTo(0, 0); break;
-    case 'soself': if (S.so.me) soOpen(S.so.me.id); break;
+    case 'gosocial': S.view = 'social'; S.so.view = null; S.so.page = null; S.so.stack = []; render(); window.scrollTo(0, 0); break;
+    case 'gotab': S.view = el.dataset.v; render(); window.scrollTo(0, 0); break;
+    case 'soself': if (S.so.me) { S.view = 'social'; soOpen(S.so.me.id); } break;
     case 'soconnect': G.login(false, true); break;
-    case 'sotab': S.so.tab = el.dataset.t; S.so.view = null; if (S.so.tab === 'feed') S.so.feed = null; if (S.so.tab === 'desc') S.so.disc = null; render(); break;
+    case 'sohome': sheet(`<h2>Ver</h2><div class="stack" style="margin-top:12px"><button class="btn ${S.so.feedKind === 'home' ? 'hot' : 'ghost'} block" data-a="sofk" data-k="home">Inicio · gente que sigues</button><button class="btn ${S.so.feedKind === 'disc' ? 'hot' : 'ghost'} block" data-a="sofk" data-k="disc">Descubrir · comunidad y clasificación</button></div>`); break;
+    case 'sofk': close(); S.so.feedKind = el.dataset.k; if (S.so.feedKind === 'disc') { S.so.comm = null; S.so.board = null; } else S.so.feed = null; render(); window.scrollTo(0, 0); break;
+    case 'sopage': S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list }); S.so.page = el.dataset.p; S.so.view = null; if (S.so.page === 'notif') S.so.notif = null; render(); window.scrollTo(0, 0); break;
+    case 'solist': if (S.view !== 'social') { S.view = 'social'; S.so.view = null; S.so.page = null; } soOpenList(el.dataset.k, id); break;
+    case 'soscroll': { const tg = document.getElementById(el.dataset.t); if (tg) tg.scrollIntoView({ behavior: 'smooth', block: 'start' }); break; }
+    case 'sogm': S.so.gm = el.dataset.k; render(); break;
+    case 'sorng': S.so.rng = el.dataset.k; render(); break;
+    case 'socopy': soCopyRoutine(el.dataset.i); break;
+    case 'soreply': { const n = $('#socin'); if (n) { n.value = '@' + el.dataset.u + ' '; n.focus(); } break; }
+    case 'sohidesug': store('magma_so_hidesug', 'si'); render(); toast('Sugerencias ocultas. Puedes buscar gente con la lupa'); break;
+    case 'soshareact': soShareAct(id); break;
+    case 'soshareu': if (S.so.prof && S.so.prof.p) soShare(S.so.prof.p.username); break;
+    case 'sodetid': soDetailById(id); break;
     case 'soprof': soOpen(id); break;
-    case 'soback': S.so.view = null; S.so.prof = null; render(); break;
+    case 'soback': soBack(); break;
     case 'soedit': soEdit(); break;
     case 'sosave': soSaveProfile(false); break;
     case 'socreate': soSaveProfile(true); break;
@@ -2298,7 +2353,6 @@ document.addEventListener('click', async ev => {
     case 'socsend': soComment(id); break;
     case 'socdel': soCommDel(id, el.dataset.act); break;
     case 'sobk': S.so.bk = el.dataset.k; render(); break;
-    case 'socmp': soCompare(); break;
     case 'sofol': case 'sounf': case 'soacc': case 'sorej': case 'sofire': case 'somore': case 'soblock': case 'soreport': soAct(a, el); break;
     case 'lockperm': { await lockEnable(); const b = $('#lockst'); if (b) b.innerHTML = lockStatus(); const tg = $('[data-a=slock]'); if (tg) tg.classList.toggle('on', lockOn()); break; }
     case 'locktest': lockTest(); break;
@@ -2482,10 +2536,10 @@ function loginScreen(msg) {
 }
 
 
-/* =================== MAGMA social (Supabase) =================== */
+/* =================== MAGMA social (Supabase), con la estructura de Hevy =================== */
 const SB_URL = 'https://kfbffilatmtyvbkinpbz.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmYmZmaWxhdG10eXZia2lucGJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0ODU1MjEsImV4cCI6MjExMjA2MTUyMX0.V_kj0Jjx3i-ys1OqbXfGe_YSqZ1TGQXDgr-QcGkvk30';
 const soOK = () => MODE === 'g' && /^https:\/\//.test(SB_URL) && SB_KEY.length > 20;
-S.so = { tab: 'feed', me: undefined, sess: null, feed: null, disc: null, q: '', res: null, net: null, prof: null, view: null, busy: false, err: '' };
+S.so = { feedKind: 'home', me: undefined, sess: null, feed: null, comm: null, sug: null, q: '', res: null, net: null, prof: null, view: null, page: null, stack: [], notif: null, rng: 'd30', gm: 'n', err: '' };
 let SB = null, sbLoading = null;
 function sbLoad() {
   if (SB) return Promise.resolve(SB);
@@ -2502,7 +2556,6 @@ function sbLoad() {
 async function sha256hex(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 const soErr = e => (e && (e.message || e.error_description)) || 'Algo ha fallado';
 function soQ(r) { if (r.error) throw r.error; return r.data; }
-/* Sesión social: se crea con el mismo inicio de sesión de Google */
 async function soSession() {
   const sb = await sbLoad();
   let { data: { session } } = await sb.auth.getSession();
@@ -2522,11 +2575,31 @@ async function soSession() {
 async function soLoadMe() {
   const sb = await sbLoad(), s = await soSession();
   if (!s) { S.so.me = null; return null; }
-  const me = soQ(await sb.from('profiles').select('*').eq('id', s.user.id).maybeSingle());
-  S.so.me = me || null;
-  return me;
+  S.so.me = soQ(await sb.from('profiles').select('*').eq('id', s.user.id).maybeSingle()) || null;
+  return S.so.me;
 }
-/* Lo que se comparte de tu progreso (nunca peso corporal ni medidas) */
+const SOCOLS = 'id,username,name,avatar_url,bio,gym,city,is_private,level,rank_label';
+const SOACT = 'id,kind,data,created_at,user_id,profiles(username,name,avatar_url),reactions(user_id),comments(count)';
+
+/* ---------- Lo que se comparte (nunca peso corporal ni medidas) ---------- */
+function soWeekRows(sesFilter) {
+  const ws = weekStart(today()), out = [];
+  for (let k = 11; k >= 0; k--) { const a = addDays(ws, -7 * k), ss = sesionesEntre(a, addDays(a, 6));
+    out.push([ss.length, ss.reduce((x, s) => x + (+s.duracion_min || 0), 0), Math.round(ss.reduce((x, s) => x + sesVol(s.id), 0)), ss.reduce((x, s) => x + (S.ix.bySes[s.id] || []).filter(work).reduce((y, z) => y + (z.reps || 0), 0), 0)]); }
+  return out;
+}
+function soRange(days) {
+  const from = days ? addDays(today(), -days + 1) : '0000', ss = S.data.sesiones.filter(s => s.fecha >= from), mus = {};
+  ss.forEach(s => (S.ix.bySes[s.id] || []).filter(work).forEach(z => { const e = S.ix.ej[z.ejercicio_id]; if (e && e.grupo) mus[e.grupo] = (mus[e.grupo] || 0) + 1; }));
+  return { n: ss.length, min: ss.reduce((x, s) => x + (+s.duracion_min || 0), 0), vol: Math.round(ss.reduce((x, s) => x + sesVol(s.id), 0)), mus };
+}
+function soExtra() {
+  const best = {};
+  Object.entries(S.ix.hist || {}).forEach(([id, hs]) => { let b = null; hs.forEach(h => h.sets.filter(work).forEach(s => { const e = e1rm(s.peso, s.reps); if (!b || e > b[2]) b = [s.peso || 0, s.reps || 0, Math.round(e * 10) / 10]; })); if (b) best[exName(id)] = b; });
+  const top = Object.fromEntries(Object.entries(best).sort((x, y) => y[1][2] - x[1][2]).slice(0, 40));
+  const rut = S.data.dias.map(d => ({ n: d.nombre, c: diaColor(d), ej: itemsDe(d.id).map(r => { const e = S.ix.ej[r.ejercicio_id] || {}, pl = planDe(d.id, r.orden); return { id: r.ejercicio_id, n: exName(r.ejercicio_id), g: e.grupo || '', s: pl.length || 3, r: (pl[0] && pl[0].reps) || '' }; }) })).filter(d => d.ej.length).slice(0, 8);
+  return { w: soWeekRows(), rng: { d30: soRange(30), d90: soRange(90), d365: soRange(365), all: soRange(0) }, best: top, rut };
+}
 function soStats() {
   const ranks = {}; RK_GROUPS.forEach(g => { const v = S.rk.mus[g] || 0; if (v > 0) ranks[g] = { s: Math.round(v * 1000) / 1000, r: rkLabel(rankOf(v)) }; });
   const ws = weekStart(today()), st = stats();
@@ -2534,9 +2607,7 @@ function soStats() {
     const h = (S.ix.hist[id] || []).flatMap(x => x.sets.map(s => ({ ...s, f: x.fecha }))).filter(work);
     const b = h.sort((x, y) => e1rm(y.peso, y.reps) - e1rm(x.peso, x.reps))[0];
     return b ? { ex: exName(id), kg: b.peso || 0, reps: b.reps || 0, f: b.f } : null; }).filter(Boolean);
-  const weeks = []; for (let k = 11; k >= 0; k--) { const a = addDays(ws, -7 * k); weeks.push(sesionesEntre(a, addDays(a, 6)).length); }
-  ranks._w = weeks;
-  return { ranks, streak: racha(), workouts_total: st.n, workouts_week: sesionesEntre(ws, addDays(ws, 6)).length, prs, updated_at: new Date().toISOString() };
+  return { ranks, streak: racha(), workouts_total: st.n, workouts_week: sesionesEntre(ws, addDays(ws, 6)).length, prs, extra: soExtra(), updated_at: new Date().toISOString() };
 }
 async function soSync() {
   if (!soOK() || !S.so.me || !S.data) return;
@@ -2556,21 +2627,29 @@ async function soPublish(p, prs, ups) {
     const sb = await sbLoad(), d = S.data.dias.find(x => x.id === p.dia_id), wk = p.series.filter(work);
     const vol = wk.reduce((a, s) => a + s.peso * s.reps + (s.tipo === 'd' ? dropsOf(s).reduce((b, x) => b + x.peso * x.reps, 0) : 0), 0);
     const ex = []; p.series.forEach(s => { let e = ex.find(x => x.n === s.ejercicio); if (!e) ex.push(e = { n: s.ejercicio, s: [] }); e.s.push(soShowSets() ? [s.peso || 0, s.reps || 0, s.tipo || 'n'] : [0, 0, s.tipo || 'n']); });
-    soQ(await sb.from('activities').insert({ kind: 'workout', data: { dia: p.dia_nombre || 'Entreno libre', color: d ? diaColor(d) : '#8a8a93', series: wk.length, vol: Math.round(vol), min: p.duracion_min || null, nota: String(p.notas || '').slice(0, 280), sets: soShowSets(), ex: ex.slice(0, 15), ejs: ex.map(x => x.n).slice(0, 8), prs: (prs || []).map(([e, tt, v]) => ({ ex: e, t: tt, v })) } }));
+    const mus = {}; wk.forEach(s => { const e = S.ix.ej[s.ejercicio_id]; if (e && e.grupo) mus[e.grupo] = (mus[e.grupo] || 0) + 1; });
+    soQ(await sb.from('activities').insert({ kind: 'workout', data: { dia: p.dia_nombre || 'Entreno libre', color: d ? diaColor(d) : '#8a8a93', series: wk.length, reps: wk.reduce((a, s) => a + (s.reps || 0), 0), vol: Math.round(vol), min: p.duracion_min || null, nota: String(p.notas || '').slice(0, 280), sets: soShowSets(), mus, ex: ex.slice(0, 15), prs: (prs || []).map(([e, tt, v]) => ({ ex: e, t: tt, v })) } }));
     for (const [g, r] of (ups || [])) soQ(await sb.from('activities').insert({ kind: 'rank', data: { g, r: rkLabel(r), color: r.color, i: r.i } }));
     S.so.feed = null;
     await soSync();
   } catch (e) { console.warn('soPublish', e); }
 }
+
+/* ---------- Piezas de interfaz ---------- */
 const soAv = (p, size = 44) => { const n = (p && (p.name || p.username) || '?').trim(), c = PALETA[[...String(p && p.username || n)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % PALETA.length];
   return p && p.avatar_url ? `<img class="soav" src="${esc(p.avatar_url)}" alt="" width="${size}" height="${size}" style="width:${size}px;height:${size}px" referrerpolicy="no-referrer">`
     : `<span class="soav" style="width:${size}px;height:${size}px;background:${c};color:${inkFor(c)};font-size:${Math.round(size * .42)}px">${esc(n.charAt(0).toUpperCase())}</span>`; };
-const soRank = p => { const r = rankOf(+p.level || 0); return `<span class="sorank" style="--rc:${r.color}">${emblem(r, 16)} ${esc(p.rank_label || rkLabel(r))}</span>`; };
+const soRankOf = p => { const r = rankOf(+p.level || 0), parts = String(p.rank_label || '').split(' '); return { ...r, div: parts[1] || r.div }; };
+const soRank = p => { const r = soRankOf(p); return `<span class="sorank" style="--rc:${r.color}">${emblem(r, 16)} ${esc(p.rank_label || rkLabel(r))}</span>`; };
 function soAgo(t) { const s = (Date.now() - new Date(t)) / 1000; if (s < 60) return 'ahora'; if (s < 3600) return 'hace ' + Math.floor(s / 60) + ' min'; if (s < 86400) return 'hace ' + Math.floor(s / 3600) + ' h'; if (s < 604800) return 'hace ' + Math.floor(s / 86400) + ' d'; return fDate(String(t).slice(0, 10)); }
+const soVol = v => v >= 1000 ? (Math.round(v / 100) / 10).toLocaleString('es-ES') + ' t' : Math.round(v).toLocaleString('es-ES') + ' kg';
+const soMin = m => !m ? '—' : m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min';
+const ICSEARCH = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+const ICBELL = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>';
+const ICSHARE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 function soUserRow(p, extra) {
   return `<div class="glass list-i sorow"><button class="sorow-main" data-a="soprof" data-id="${p.id}">${soAv(p)}<div class="grow" style="min-width:0"><b>${esc(p.name)}</b><div class="xs mut">@${esc(p.username)}${p.reason ? ' · ' + esc(p.reason) : p.gym ? ' · ' + esc(p.gym) : ''}</div></div>${soRank(p)}</button>${extra || ''}</div>`;
 }
-const soVol = v => v >= 1000 ? (Math.round(v / 100) / 10).toLocaleString('es-ES') + ' t' : Math.round(v).toLocaleString('es-ES') + ' kg';
 function soActItem(a) {
   const p = a.profiles || {}, d = a.data || {}, me = S.so.sess && S.so.sess.user.id, mine = (a.reactions || []).some(r => r.user_id === me), n = (a.reactions || []).length;
   const nc = a.comments && a.comments[0] ? a.comments[0].count || 0 : 0;
@@ -2580,7 +2659,7 @@ function soActItem(a) {
     body = `<button class="soact-body" data-a="sodet" data-id="${a.id}">
       <div class="soact-title" style="--dc:${esc(d.color || 'var(--c)')}">${esc(d.dia)}</div>
       ${d.nota ? `<p class="sm" style="margin:4px 0 0">${esc(d.nota)}</p>` : ''}
-      <div class="sostats"><div><span>Tiempo</span><b>${d.min ? (d.min >= 60 ? Math.floor(d.min / 60) + ' h ' + (d.min % 60) + ' min' : d.min + ' min') : '—'}</b></div><div><span>Volumen</span><b>${d.vol ? soVol(d.vol) : '—'}</b></div><div><span>Récords</span><b>${(d.prs || []).length ? '🏆 ' + d.prs.length : '0'}</b></div></div>
+      <div class="sostats"><div><span>Tiempo</span><b>${soMin(d.min)}</b></div><div><span>Volumen</span><b>${d.vol ? soVol(d.vol) : '—'}</b></div><div><span>Récords</span><b>${(d.prs || []).length ? '🏆 ' + d.prs.length : '0'}</b></div></div>
       ${ex.length ? `<div class="soexl">${ex.slice(0, 3).map(e => `<div><b>${e.s.length ? e.s.filter(s => s[2] !== 'w').length + ' series' : ''}</b><span>${esc(e.n)}</span></div>`).join('')}${ex.length > 3 ? `<div class="mut xs">Ver ${ex.length - 3} ejercicio${ex.length - 3 === 1 ? '' : 's'} más</div>` : ''}</div>` : ''}
     </button>`;
   }
@@ -2588,49 +2667,65 @@ function soActItem(a) {
   return `<div class="glass pad soact"><div class="row" style="gap:10px"><button class="soav-btn" data-a="soprof" data-id="${a.user_id}">${soAv(p, 40)}</button>
     <div class="grow" style="min-width:0"><button class="lnkb" data-a="soprof" data-id="${a.user_id}"><b>${esc(p.name || '')}</b></button><div class="xs mut">${soAgo(a.created_at)}</div></div></div>
     <div style="margin-top:10px">${body}</div>
-    <div class="soacts"><button class="mini sofire ${mine ? 'on' : ''}" data-a="sofire" data-id="${a.id}" aria-pressed="${mine}">🔥 ${n || ''}</button>${a.kind === 'workout' ? `<button class="mini" data-a="sodet" data-id="${a.id}">💬 ${nc || ''}</button>` : ''}</div></div>`;
+    <div class="soacts"><button class="mini sofire ${mine ? 'on' : ''}" data-a="sofire" data-id="${a.id}" aria-pressed="${mine}">🔥 ${n || ''}</button>${a.kind === 'workout' ? `<button class="mini" data-a="sodet" data-id="${a.id}">💬 ${nc || ''}</button><button class="mini" data-a="soshareact" data-id="${a.id}" aria-label="Compartir entreno">${ICSHARE}</button>` : ''}</div></div>`;
 }
-const SOACT = 'id,kind,data,created_at,user_id,profiles(username,name,avatar_url),reactions(user_id),comments(count)';
+/* Gráfica de actividad de 12 semanas con selector, como Hevy */
+const GM = [['n', 'Entrenos'], ['min', 'Duración'], ['vol', 'Volumen'], ['reps', 'Reps']];
+function soGraph(w, own) {
+  if (!w || !w.length) return '';
+  const k = Math.max(0, GM.findIndex(g => g[0] === S.so.gm)), vals = w.map(x => Array.isArray(x) ? (x[k] || 0) : (k ? 0 : x)), mx = Math.max(1, ...vals), last = vals[vals.length - 1];
+  const fmt = v => k === 1 ? soMin(v) : k === 2 ? soVol(v) : String(v);
+  return `<div class="glass pad sograph"><div class="row between"><div><b class="bignum">${fmt(last)}</b><div class="xs mut">esta semana</div></div><span class="xs mut">Últimos 3 meses</span></div>
+    <div class="soweeks">${vals.map(v => `<div title="${fmt(v)}"><i style="height:${Math.round(v / mx * 100)}%"></i></div>`).join('')}</div>
+    <div class="chips sogm">${GM.map(([id, l]) => `<button class="chip ${S.so.gm === id ? 'on' : ''}" data-a="sogm" data-k="${id}">${l}</button>`).join('')}</div></div>`;
+}
+
+/* ---------- Pantalla Social (Inicio / Descubrir) ---------- */
 function vSocial() {
   if (!soOK()) return `<div class="narrow"><div class="glass pad empty"><h2>Social</h2><p class="mut">La parte social se está preparando.</p></div></div>`;
   const so = S.so;
   if (so.view) return vSoProfile();
+  if (so.page === 'search') return vSoSearch();
+  if (so.page === 'notif') return vSoNotif();
+  if (so.page === 'list') return vSoList();
   if (so.me === undefined) { soBoot(); return `<div class="narrow"><div class="glass pad empty"><p class="mut">Cargando…</p></div></div>`; }
   if (!so.sess) return `<div class="narrow"><div class="glass pad empty sohero"><h2>Entrena con tu gente</h2>
-    <p class="mut">Sigue a tus amigos, descubre gente de tu gimnasio o con tu nivel y mira su progreso. Tus entrenos completos siguen en tu hoja de Google; solo se comparte tu perfil.</p>
-    ${so.err ? `<p class="hint">${esc(so.err)}</p>` : ''}<button class="btn hot block" data-a="soconnect">Conectar con Google</button></div></div>`;
+    <p class="mut">Sigue a tus amigos, mira sus entrenos y récords, coméntalos y compárate con ellos. Tus entrenos completos siguen en tu hoja de Google.</p>
+    ${so.err ? `<p class="hint">${esc(so.err)}</p>` : ''}<button class="btn hot block" data-a="soconnect">Continuar con Google</button></div></div>`;
   if (!so.me) return soOnboard();
-  const tabs = [['feed', 'Actividad'], ['desc', 'Descubrir'], ['amigos', 'Amigos']];
+  const unseen = soUnseen();
+  const head = `<div class="sohead"><button class="sotitle" data-a="sohome" aria-haspopup="true">${so.feedKind === 'home' ? 'Inicio' : 'Descubrir'} <span aria-hidden="true">▾</span></button>
+    <div class="row" style="gap:6px"><button class="mini ic" data-a="sopage" data-p="search" aria-label="Buscar personas">${ICSEARCH}</button><button class="mini ic sobell" data-a="sopage" data-p="notif" aria-label="Notificaciones">${ICBELL}${unseen ? `<span class="sodot">${unseen > 9 ? '9+' : unseen}</span>` : ''}</button></div></div>`;
   let body = '';
-  if (so.tab === 'feed') { if (!so.feed) soLoadFeed(); body = !so.feed ? '<p class="mut">Cargando…</p>' : so.feed.length ? so.feed.map(soActItem).join('') : `<div class="glass pad empty"><h3>Aún no hay actividad</h3><p class="mut sm">Sigue a gente en Descubrir y aquí verás sus entrenos, récords y subidas de rango.</p><button class="btn ghost" data-a="sotab" data-t="desc">Descubrir gente</button></div>`; }
-  if (so.tab === 'desc') { if (!so.disc) soLoadDisc();
-    body = `<div class="sosearch"><input class="field" id="soq" type="search" placeholder="Buscar por nombre o @usuario" value="${esc(so.q)}" autocomplete="off" aria-label="Buscar personas"></div>
-      ${so.q && so.res ? `<div class="sec-t">Resultados</div>${so.res.length ? so.res.map(p => soUserRow(p)).join('') : '<p class="mut sm">Nadie con ese nombre.</p>'}` : ''}
-      <div class="sec-t">Gente que quizá conozcas</div>${!so.disc ? '<p class="mut">Buscando…</p>' : so.disc.length ? so.disc.map(p => soUserRow(p)).join('') : '<p class="mut sm">Todavía no hay más gente. Invita a tus amigos con tu enlace.</p>'}
-      <button class="btn ghost block" style="margin-top:12px" data-a="soshare">Invitar con mi enlace</button>
-      <div class="sec-t">Entrenos de la comunidad</div>${!S.so.comm ? (soLoadComm(), '<p class="mut">Cargando…</p>') : S.so.comm.length ? S.so.comm.map(soActItem).join('') : '<p class="mut sm">Aún no hay entrenos públicos.</p>'}`; }
-  if (so.tab === 'amigos') { if (!so.net) soLoadNet(); const n = so.net;
-    body = !n ? '<p class="mut">Cargando…</p>' : `
-      <div class="sec-t" style="margin-top:4px">Clasificación</div>${soBoardHtml()}
-      ${n.req.length ? `<div class="sec-t">Solicitudes (${n.req.length})</div>${n.req.map(p => soUserRow(p, `<div class="soreq"><button class="mini" data-a="sorej" data-id="${p.id}">Rechazar</button><button class="mini hot" data-a="soacc" data-id="${p.id}">Aceptar</button></div>`)).join('')}` : ''}
-      <div class="sec-t">Sigues (${n.ing.length})</div>${n.ing.length ? n.ing.map(p => soUserRow(p, p.status === 'pending' ? '<span class="xs mut" style="padding:0 12px 10px;display:block">Solicitud enviada</span>' : '')).join('') : '<p class="mut sm">Aún no sigues a nadie.</p>'}
-      <div class="sec-t">Te siguen (${n.ers.length})</div>${n.ers.length ? n.ers.map(p => soUserRow(p)).join('') : '<p class="mut sm">Comparte tu enlace para que te encuentren.</p>'}`; }
-  return `<div class="narrow">
-    <div class="glass pad row soMe" style="gap:12px">${soAv(so.me, 48)}<div class="grow" style="min-width:0"><b>${esc(so.me.name)}</b><div class="xs mut">@${esc(so.me.username)} · ${so.me.is_private ? '🔒 Privada' : 'Pública'}</div></div><button class="mini" data-a="soedit">Editar</button></div>
-    <div class="chips seg" style="margin:12px 0">${tabs.map(([k, l]) => `<button class="chip ${so.tab === k ? 'on' : ''}" data-a="sotab" data-t="${k}">${l}${k === 'amigos' && so.net && so.net.req.length ? ` <span class="badge">${so.net.req.length}</span>` : ''}</button>`).join('')}</div>
-    ${body}<div style="height:20px"></div></div>`;
+  if (so.feedKind === 'home') {
+    if (!so.feed) soLoadFeed();
+    body = `${soSugHtml()}${!so.feed ? '<p class="mut">Cargando…</p>' : so.feed.length ? so.feed.map(soActItem).join('') : `<div class="glass pad empty"><h3>Tu inicio está vacío</h3><p class="mut sm">Sigue a gente y aquí verás sus entrenos. Tus entrenos también salen aquí al guardarlos.</p><button class="btn ghost" data-a="sopage" data-p="search">Buscar personas</button></div>`}`;
+  } else {
+    if (!so.comm) soLoadComm();
+    body = `<div class="sec-t" style="margin-top:4px">Clasificación entre amigos</div>${soBoardHtml()}
+      <div class="sec-t">Entrenos de la comunidad</div>${!so.comm ? '<p class="mut">Cargando…</p>' : so.comm.length ? so.comm.map(soActItem).join('') : '<p class="mut sm">Aún no hay entrenos públicos de gente que no sigas.</p>'}`;
+  }
+  return `<div class="narrow">${head}${body}<div style="height:20px"></div></div>`;
+}
+/* Atletas sugeridos (carrusel del inicio, ocultable) */
+function soSugHtml() {
+  if (load('magma_so_hidesug') === 'si') return '';
+  if (!S.so.sug) { soLoadSug(); return ''; }
+  if (!S.so.sug.length) return '';
+  return `<div class="row between" style="margin:2px 2px 8px"><b class="sm">Atletas sugeridos</b><button class="lnkb xs mut" data-a="sohidesug">Ocultar</button></div>
+    <div class="sosug">${S.so.sug.slice(0, 12).map(p => `<div class="glass sosugc"><button class="soav-btn" data-a="soprof" data-id="${p.id}">${soAv(p, 56)}</button><b>${esc(p.name)}</b><span class="xs mut">${esc(p.reason || '@' + p.username)}</span><button class="btn hot sm" data-a="sofol" data-id="${p.id}">Seguir</button></div>`).join('')}</div>`;
 }
 let soBooting = false;
 async function soBoot() {
   if (soBooting) return; soBooting = true;
-  try { await soLoadMe(); if (S.so.me) { soLoadNet(); if (load('magma_sosync') !== today()) soSync(); } }
+  try { await soLoadMe(); if (S.so.me) { soLoadNet(); soLoadNotif(); if (load('magma_sosync') !== today()) soSync(); } }
   catch (e) { S.so.me = null; S.so.err = soErr(e); }
-  finally { soBooting = false; if (S.view === 'social') render(); }
+  finally { soBooting = false; if (S.view === 'social' || S.view === 'perfil') render(); }
 }
 function soOnboard() {
   const a = AJ(), g = load('magma_gprof') || {}, em = (g.email || load('magma_email') || '').split('@')[0];
   const un = (em || a.nombre || 'atleta').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9_.]/g, '').slice(0, 20) || 'atleta';
-  return `<div class="narrow"><div class="glass pad"><h2 style="margin-top:0">Crea tu perfil</h2><p class="sm mut">Así te encontrarán tus amigos y la gente de tu gimnasio. El peso corporal y las medidas nunca se comparten.</p>
+  return `<div class="narrow"><div class="glass pad"><h2 style="margin-top:0">Elige tu nombre de usuario</h2><p class="sm mut">Es como te encontrarán tus amigos. El peso corporal y las medidas nunca se comparten.</p>
     ${soFields({ username: un, name: a.nombre || g.name || '', gym: a.gimnasio || '', city: '', bio: '', is_private: false, show_nearby: false, avatar_url: g.pic || '' })}
     ${S.so.err ? `<p class="hint">${esc(S.so.err)}</p>` : ''}
     <button class="btn hot block" style="margin-top:14px" data-a="socreate">Crear perfil</button></div></div>`;
@@ -2639,12 +2734,12 @@ function soFields(p) {
   return `<div class="stack" style="margin-top:12px">
     <div><label class="flabel" for="so_un">Nombre de usuario</label><div class="soun"><span>@</span><input class="field" id="so_un" value="${esc(p.username)}" maxlength="20" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div class="xs mut" style="margin-top:4px">3 a 20 letras minúsculas, números, punto o guion bajo.</div></div>
     <div><label class="flabel" for="so_nm">Nombre</label><input class="field" id="so_nm" value="${esc(p.name)}" maxlength="40"></div>
-    <div><label class="flabel" for="so_bio">Frase</label><input class="field" id="so_bio" value="${esc(p.bio || '')}" maxlength="140" placeholder="Ej.: Subiendo la banca a 100 kg"></div>
+    <div><label class="flabel" for="so_bio">Biografía</label><input class="field" id="so_bio" value="${esc(p.bio || '')}" maxlength="140" placeholder="Ej.: Subiendo la banca a 100 kg"></div>
     <div class="grid2"><div><label class="flabel" for="so_gym">Gimnasio</label><input class="field" id="so_gym" value="${esc(p.gym || '')}" maxlength="60"></div>
     <div><label class="flabel" for="so_city">Ciudad</label><input class="field" id="so_city" value="${esc(p.city || '')}" maxlength="40"></div></div>
     <input type="hidden" id="so_av" value="${esc(p.avatar_url || '')}">
-    <div class="row between"><div><h3>Cuenta privada</h3><div class="xs mut">Tu progreso y tus entrenos solo los ve quien aceptes.</div></div><button class="toggle ${p.is_private ? 'on' : ''}" data-a="sotg" id="so_priv" aria-pressed="${!!p.is_private}" aria-label="Cuenta privada"></button></div>
-    <div class="row between"><div><h3>Mostrar series y pesos</h3><div class="xs mut">Al abrir tus entrenos se ven los pesos y repeticiones de cada serie, como en Hevy.</div></div><button class="toggle ${soShowSets() ? 'on' : ''}" data-a="sotg" id="so_sets" aria-pressed="${soShowSets()}" aria-label="Mostrar series y pesos"></button></div>
+    <div class="row between"><div><h3>Perfil privado</h3><div class="xs mut">Para seguirte tendrán que pedírtelo, y solo tus seguidores verán tus entrenos.</div></div><button class="toggle ${p.is_private ? 'on' : ''}" data-a="sotg" id="so_priv" aria-pressed="${!!p.is_private}" aria-label="Perfil privado"></button></div>
+    <div class="row between"><div><h3>Mostrar series y pesos</h3><div class="xs mut">Al abrir tus entrenos se ven los pesos y repeticiones de cada serie.</div></div><button class="toggle ${soShowSets() ? 'on' : ''}" data-a="sotg" id="so_sets" aria-pressed="${soShowSets()}" aria-label="Mostrar series y pesos"></button></div>
     <div class="row between"><div><h3>Aparecer a gente cercana</h3><div class="xs mut">Usa tu zona aproximada (unos 10 km). Nadie ve tu ubicación.</div></div><button class="toggle ${p.show_nearby ? 'on' : ''}" data-a="sotg" id="so_near" aria-pressed="${!!p.show_nearby}" aria-label="Aparecer a gente cercana"></button></div>
   </div>`;
 }
@@ -2673,58 +2768,119 @@ async function soSaveProfile(create) {
   busy(true);
   try {
     const sb = await sbLoad(), id = S.so.sess.user.id;
-    if (create) { soQ(await sb.from('profiles').insert({ id, ...p })); }
+    if (create) soQ(await sb.from('profiles').insert({ id, ...p }));
     else soQ(await sb.from('profiles').update(p).eq('id', id));
     S.so.me = soQ(await sb.from('profiles').select('*').eq('id', id).single());
     await soGeo(p.show_nearby);
     await soSync();
-    S.so.err = ''; S.so.disc = null; close(); render();
-    toast(create ? '¡Perfil creado! Ya puedes buscar gente' : 'Perfil actualizado');
+    S.so.err = ''; S.so.sug = null; close(); render();
+    toast(create ? '¡Perfil creado! Sigue a tus amigos' : 'Perfil actualizado');
   } catch (e) { const m = /duplicate|unique/i.test(soErr(e)) ? 'Ese nombre de usuario ya está cogido. Prueba otro.' : soErr(e); if (create) { S.so.err = m; render(); } else toast(m, true); }
   finally { busy(false); }
 }
 function soEdit() {
-  sheet(`<h2>Perfil social</h2>${soFields(S.so.me)}
+  sheet(`<h2>Editar perfil</h2>${soFields(S.so.me)}
     <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="sosave">Guardar</button></div>
     <button class="btn ghost block sm" style="margin-top:10px" data-a="soout">Borrar mi perfil social</button>`);
 }
-function soFind(id) { return [].concat(S.so.feed || [], (S.so.prof && S.so.prof.acts) || [], S.so.comm || []).find(x => String(x.id) === String(id)); }
-const TSET = { w: 'C', d: 'D', f: 'F' };
-async function soDetail(id) {
-  const a = soFind(id); if (!a) return;
-  const d = a.data || {}, p = a.profiles || {}, me = S.so.sess && S.so.sess.user.id;
-  const draw = cs => sheet(`<div class="row" style="gap:10px">${soAv(p, 40)}<div class="grow"><b>${esc(p.name || '')}</b><div class="xs mut">${soAgo(a.created_at)}</div></div></div>
-    <h2 style="margin:12px 0 0;color:${esc(d.color || 'var(--c)')}">${esc(d.dia)}</h2>${d.nota ? `<p class="sm">${esc(d.nota)}</p>` : ''}
-    <div class="sostats"><div><span>Tiempo</span><b>${d.min ? d.min + ' min' : '—'}</b></div><div><span>Volumen</span><b>${d.vol ? soVol(d.vol) : '—'}</b></div><div><span>Series</span><b>${d.series}</b></div></div>
-    ${(d.prs || []).length ? `<div class="soprs" style="margin-top:10px">${d.prs.map(x => `<span>🏆 ${esc(x.ex)}: ${esc(x.v)}</span>`).join('')}</div>` : ''}
-    <div class="sodet">${(d.ex || []).map(e => `<div class="sodex"><b>${esc(e.n)}</b>${d.sets !== false ? `<ol>${e.s.map((s, k) => `<li><span class="sn">${TSET[s[2]] || (e.s.slice(0, k + 1).filter(z => z[2] !== 'w').length)}</span>${s[0] ? kg(s[0]) + ' kg × ' : ''}${s[1]} reps</li>`).join('')}</ol>` : `<div class="xs mut">${e.s.length} series</div>`}</div>`).join('') || (d.ejs || []).map(x => `<div class="sodex"><b>${esc(x)}</b></div>`).join('')}</div>
-    <div class="sec-t">Comentarios</div>
-    <div class="socoms">${cs == null ? '<p class="mut sm">Cargando…</p>' : cs.length ? cs.map(c => `<div class="socom">${soAv(c.profiles || {}, 30)}<div class="grow"><b>${esc((c.profiles || {}).name || '')}</b> <span class="xs mut">${soAgo(c.created_at)}</span><div class="sm">${esc(c.body)}</div></div>${c.user_id === me || a.user_id === me ? `<button class="mini ic" data-a="socdel" data-id="${c.id}" data-act="${a.id}" aria-label="Borrar comentario">${ICX}</button>` : ''}</div>`).join('') : '<p class="mut sm">Sé el primero en comentar.</p>'}</div>
-    ${S.so.me ? `<div class="row" style="gap:8px;margin-top:10px"><input class="field grow" id="socin" maxlength="500" placeholder="Escribe un comentario" aria-label="Comentario"><button class="btn hot sm" data-a="socsend" data-id="${a.id}">Enviar</button></div>` : ''}
-    <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button></div>`);
-  draw(null);
-  try { const sb = await sbLoad(); const cs = soQ(await sb.from('comments').select('id,body,created_at,user_id,profiles(username,name,avatar_url)').eq('activity_id', +id).order('created_at', { ascending: true }).limit(100));
-    a.comments = [{ count: cs.length }]; if ($('#scrim')) draw(cs); }
-  catch (e) { toast(soErr(e), true); }
+
+/* ---------- Cargas ---------- */
+async function soLoadFeed() {
+  if (S.so._lf) return; S.so._lf = true;
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    const fl = soQ(await sb.from('follows').select('following').eq('follower', me).eq('status', 'accepted'));
+    S.so.feed = soQ(await sb.from('activities').select(SOACT).in('user_id', [me, ...fl.map(x => x.following)]).order('created_at', { ascending: false }).limit(40));
+  } catch (e) { S.so.feed = []; toast(soErr(e), true); }
+  finally { S.so._lf = false; if (S.view === 'social') render(); }
 }
-async function soComment(id) {
-  const inp = $('#socin'), body = inp ? inp.value.trim() : ''; if (!body) return;
-  try { const sb = await sbLoad(); soQ(await sb.from('comments').insert({ activity_id: +id, body })); await soDetail(id); render(); }
-  catch (e) { toast(soErr(e), true); }
+async function soLoadSug() {
+  if (S.so._ls) return; S.so._ls = true;
+  try { const sb = await sbLoad(); S.so.sug = soQ(await sb.rpc('discover', { lim: 20 })); }
+  catch (e) { S.so.sug = []; }
+  finally { S.so._ls = false; if (S.view === 'social') render(); }
 }
-async function soCommDel(cid, aid) {
-  try { const sb = await sbLoad(); soQ(await sb.from('comments').delete().eq('id', +cid)); await soDetail(aid); render(); }
-  catch (e) { toast(soErr(e), true); }
-}
-/* Entrenos recientes de gente que no sigues (cuentas públicas) */
 async function soLoadComm() {
   if (S.so._lc) return; S.so._lc = true;
   try { const sb = await sbLoad(), me = S.so.me.id;
     const fl = soQ(await sb.from('follows').select('following').eq('follower', me)).map(x => x.following);
     const rows = soQ(await sb.from('activities').select(SOACT).eq('kind', 'workout').neq('user_id', me).order('created_at', { ascending: false }).limit(40));
-    S.so.comm = rows.filter(r => !fl.includes(r.user_id)).slice(0, 15);
+    S.so.comm = rows.filter(r => !fl.includes(r.user_id)).slice(0, 20);
   } catch (e) { S.so.comm = []; }
   finally { S.so._lc = false; if (S.view === 'social') render(); }
+}
+async function soLoadNet() {
+  if (S.so._ln) return; S.so._ln = true;
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    const ing = soQ(await sb.from('follows').select(`status,p:profiles!follows_following_fkey(${SOCOLS})`).eq('follower', me));
+    const ers = soQ(await sb.from('follows').select(`p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'accepted'));
+    S.so.net = { ing: ing.filter(x => x.p).map(x => ({ ...x.p, status: x.status })), ers: ers.map(x => x.p).filter(Boolean) };
+  } catch (e) { S.so.net = { ing: [], ers: [] }; }
+  finally { S.so._ln = false; if (S.view === 'social' || S.view === 'perfil') render(); }
+}
+/* Notificaciones: solicitudes, nuevos seguidores, 🔥 y comentarios en tus entrenos */
+async function soLoadNotif() {
+  if (S.so._lno) return; S.so._lno = true;
+  try { const sb = await sbLoad(), me = S.so.me.id, P = 'profiles(username,name,avatar_url)';
+    const req = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'pending'));
+    const fol = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'accepted').order('created_at', { ascending: false }).limit(20));
+    const lk = soQ(await sb.from('reactions').select(`created_at,user_id,activity_id,${P},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
+    const cm = soQ(await sb.from('comments').select(`id,body,created_at,user_id,activity_id,${P},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
+    S.so.notif = { req: req.filter(x => x.p), items: [
+      ...fol.filter(x => x.p).map(x => ({ t: 'fol', at: x.created_at, p: x.p, id: x.follower })),
+      ...lk.map(x => ({ t: 'like', at: x.created_at, p: x.profiles || {}, id: x.user_id, act: x.activity_id, d: (x.activities || {}).data || {} })),
+      ...cm.map(x => ({ t: 'com', at: x.created_at, p: x.profiles || {}, id: x.user_id, act: x.activity_id, d: (x.activities || {}).data || {}, body: x.body }))
+    ].sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 50) };
+  } catch (e) { S.so.notif = { req: [], items: [] }; }
+  finally { S.so._lno = false; if (S.view === 'social') render(); }
+}
+function soUnseen() { const n = S.so.notif; if (!n) return 0; const seen = load('magma_so_seen') || ''; return n.req.length + n.items.filter(x => String(x.at) > seen).length; }
+function vSoNotif() {
+  const n = S.so.notif; if (!n) soLoadNotif();
+  const seen = load('magma_so_seen') || ''; setTimeout(() => store('magma_so_seen', new Date().toISOString()), 1500);
+  const txt = x => x.t === 'fol' ? 'ha empezado a seguirte' : x.t === 'like' ? `le ha dado 🔥 a tu entreno <b>${esc(x.d.dia || '')}</b>` : `ha comentado en <b>${esc(x.d.dia || '')}</b>: “${esc(String(x.body).slice(0, 80))}”`;
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Notificaciones</b><span style="width:70px"></span></div>
+    ${!n ? '<p class="mut">Cargando…</p>' : `
+    ${n.req.length ? `<div class="sec-t">Solicitudes para seguirte (${n.req.length})</div>${n.req.map(r => soUserRow(r.p, `<div class="soreq"><button class="mini" data-a="sorej" data-id="${r.follower}">Rechazar</button><button class="mini hot" data-a="soacc" data-id="${r.follower}">Aceptar</button></div>`)).join('')}` : ''}
+    ${n.items.length ? `<div class="glass sonot">${n.items.map(x => `<button class="sonot-r ${String(x.at) > seen ? 'new' : ''}" data-a="${x.act ? 'sodetid' : 'soprof'}" data-id="${x.act || x.id}">${soAv(x.p, 38)}<span class="grow"><b>${esc(x.p.name || '')}</b> ${txt(x)}<span class="xs mut" style="display:block">${soAgo(x.at)}</span></span></button>`).join('')}</div>`
+      : !n.req.length ? '<div class="glass pad empty"><p class="mut">No tienes notificaciones todavía.</p></div>' : ''}`}
+    <div style="height:20px"></div></div>`;
+}
+/* Buscar personas */
+function vSoSearch() {
+  const so = S.so; if (!so.sug) soLoadSug();
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Buscar</b><span style="width:70px"></span></div>
+    <div class="sosearch"><input class="field" id="soq" type="search" placeholder="Busca por nombre o @usuario" value="${esc(so.q)}" autocomplete="off" aria-label="Buscar personas"></div>
+    ${so.q && so.res ? `<div class="sec-t">Resultados</div>${so.res.length ? so.res.map(p => soUserRow(p)).join('') : '<p class="mut sm">Nadie con ese nombre.</p>'}` : ''}
+    <div class="sec-t">Atletas sugeridos</div>${!so.sug ? '<p class="mut">Buscando…</p>' : so.sug.length ? so.sug.map(p => soUserRow(p)).join('') : '<p class="mut sm">Todavía no hay más gente. Invita a tus amigos.</p>'}
+    <button class="btn ghost block" style="margin-top:12px" data-a="soshare">Invitar amigos</button><div style="height:20px"></div></div>`;
+}
+let soQT = null;
+function soSearch(q) {
+  S.so.q = q; clearTimeout(soQT);
+  if (q.trim().length < 2) { S.so.res = null; return; }
+  soQT = setTimeout(async () => {
+    try { const sb = await sbLoad(), s = q.trim().replace(/^@/, '').replace(/[%,()*\\]/g, '');
+      S.so.res = soQ(await sb.from('profiles').select(SOCOLS).or(`username.ilike.%${s}%,name.ilike.%${s}%`).neq('id', S.so.me.id).limit(20));
+      const el = document.activeElement, pos = el && el.id === 'soq' ? el.selectionStart : null; render();
+      if (pos != null) { const n = $('#soq'); n.focus(); n.setSelectionRange(pos, pos); }
+    } catch (e) { toast(soErr(e), true); }
+  }, 300);
+}
+/* Listas de seguidores / seguidos */
+async function soOpenList(kind, id) {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list });
+  S.so.page = 'list'; S.so.view = null; S.so.list = { kind, id, rows: null }; render(); window.scrollTo(0, 0);
+  try { const sb = await sbLoad();
+    const rows = kind === 'ers' ? soQ(await sb.from('follows').select(`p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', id).eq('status', 'accepted'))
+      : soQ(await sb.from('follows').select(`p:profiles!follows_following_fkey(${SOCOLS})`).eq('follower', id).eq('status', 'accepted'));
+    S.so.list.rows = rows.map(x => x.p).filter(Boolean);
+  } catch (e) { S.so.list.rows = []; toast(soErr(e), true); }
+  render();
+}
+function vSoList() {
+  const L = S.so.list || {};
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">${L.kind === 'ers' ? 'Seguidores' : 'Seguidos'}</b><span style="width:70px"></span></div>
+    ${!L.rows ? '<p class="mut">Cargando…</p>' : L.rows.length ? L.rows.map(p => soUserRow(p)).join('') : '<p class="mut sm">Nadie todavía.</p>'}</div>`;
 }
 /* Clasificación entre tú y la gente que sigues */
 async function soLoadBoard() {
@@ -2741,63 +2897,57 @@ function soBoardHtml() {
   const b = S.so.board; if (!b) { soLoadBoard(); return '<p class="mut">Cargando…</p>'; }
   if (b.length < 2) return '<p class="mut sm">Sigue a tus amigos para competir con ellos.</p>';
   const by = S.so.bk || 'level', rows = b.slice().sort((x, y) => by === 'level' ? y.level - x.level : by === 'week' ? (y.st.workouts_week || 0) - (x.st.workouts_week || 0) : (y.st.streak || 0) - (x.st.streak || 0));
-  return `<div class="chips" style="margin-bottom:8px">${[['level', 'Rango'], ['week', 'Esta semana'], ['streak', 'Racha']].map(([k, l]) => `<button class="chip ${by === k ? 'on' : ''}" data-a="sobk" data-k="${k}">${l}</button>`).join('')}</div>
+  return `<div class="chips sorngc" style="margin-bottom:8px">${[['level', 'Rango'], ['week', 'Esta semana'], ['streak', 'Racha']].map(([k, l]) => `<button class="chip ${by === k ? 'on' : ''}" data-a="sobk" data-k="${k}">${l}</button>`).join('')}</div>
     <div class="glass soboard">${rows.map((p, i) => `<button class="soboard-r ${p.id === S.so.me.id ? 'me' : ''}" data-a="soprof" data-id="${p.id}"><span class="pos">${i + 1}</span>${soAv(p, 34)}<span class="grow nm">${esc(p.name)}</span>${by === 'level' ? soRank(p) : `<b>${by === 'week' ? (p.st.workouts_week ?? '—') + ' entrenos' : (p.st.streak ?? '—') + ' sem.'}</b>`}</button>`).join('')}</div>`;
 }
-/* Comparar (como Hevy y Symmetry) */
-function soCompare() {
-  const P = S.so.prof; if (!P || !P.st) return;
-  const mine = soStats(), th = P.st, me = S.so.me;
-  const row = (l, a, b) => `<div class="socmp-r"><b class="${a > b ? 'win' : ''}">${a}</b><span>${l}</span><b class="${b > a ? 'win' : ''}">${b}</b></div>`;
-  const mus = RK_GROUPS.map(g => { const a = mine.ranks[g], b = th.ranks[g], ra = rankOf(a ? a.s : 0), rb = rankOf(b ? b.s : 0);
-    return `<div class="socmp-r"><span class="rk" style="color:${ra.color}">${a ? esc(a.r) : '—'}</span><span>${esc(g)}</span><span class="rk" style="color:${rb.color}">${b ? esc(b.r) : '—'}</span></div>`; }).join('');
-  sheet(`<h2>Comparar</h2><div class="socmp-h"><div>${soAv(me, 44)}<b>Tú</b></div><span>vs</span><div>${soAv(P.p, 44)}<b>${esc(P.p.name)}</b></div></div>
-    <div class="glass pad">${row('Entrenos', mine.workouts_total, th.workouts_total)}${row('Esta semana', mine.workouts_week, th.workouts_week)}${row('Racha (semanas)', mine.streak, th.streak)}</div>
-    <div class="sec-t">Rangos por músculo</div><div class="glass pad">${mus}</div>
-    <div class="acts"><button class="btn hot" data-a="close">Cerrar</button></div>`);
+
+/* ---------- Detalle del entreno + comentarios ---------- */
+function soFind(id) { return [].concat(S.so.feed || [], (S.so.prof && S.so.prof.acts) || [], S.so.comm || [], S.so.extraActs || []).find(x => String(x.id) === String(id)); }
+const TSET = { w: 'C', d: 'D', f: 'F' };
+async function soDetailById(id) {
+  if (!soFind(id)) { try { const sb = await sbLoad(); const a = soQ(await sb.from('activities').select(SOACT).eq('id', +id).maybeSingle()); if (!a) return toast('Este entreno ya no está disponible', true); S.so.extraActs = [a]; } catch (e) { return toast(soErr(e), true); } }
+  soDetail(id);
 }
-const soWeeks = w => { if (!w || !w.length) return ''; const mx = Math.max(1, ...w); return `<div class="sec-t">Actividad (12 semanas)</div><div class="glass pad soweeks">${w.map((n, i) => `<div title="${n} entrenos"><i style="height:${Math.round(n / mx * 100)}%"></i></div>`).join('')}</div><div class="xs mut" style="margin:4px 2px 0">Entrenos por semana. La última barra es esta semana.</div>`; };
-async function soLoadFeed() {
-  if (S.so._lf) return; S.so._lf = true;
-  try { const sb = await sbLoad(), me = S.so.me.id;
-    const fl = soQ(await sb.from('follows').select('following').eq('follower', me).eq('status', 'accepted'));
-    const ids = [me, ...fl.map(x => x.following)];
-    S.so.feed = soQ(await sb.from('activities').select(SOACT).in('user_id', ids).order('created_at', { ascending: false }).limit(40));
-  } catch (e) { S.so.feed = []; toast(soErr(e), true); }
-  finally { S.so._lf = false; if (S.view === 'social') render(); }
+async function soDetail(id) {
+  const a = soFind(id); if (!a) return;
+  const d = a.data || {}, p = a.profiles || {}, me = S.so.sess && S.so.sess.user.id;
+  const draw = cs => sheet(`<div class="row" style="gap:10px"><button class="soav-btn" data-a="soprof" data-id="${a.user_id}">${soAv(p, 40)}</button><div class="grow"><b>${esc(p.name || '')}</b><div class="xs mut">${soAgo(a.created_at)}</div></div></div>
+    <h2 style="margin:12px 0 0;color:${esc(d.color || 'var(--c)')}">${esc(d.dia)}</h2>${d.nota ? `<p class="sm">${esc(d.nota)}</p>` : ''}
+    <div class="sostats"><div><span>Tiempo</span><b>${soMin(d.min)}</b></div><div><span>Volumen</span><b>${d.vol ? soVol(d.vol) : '—'}</b></div><div><span>Series</span><b>${d.series}</b></div></div>
+    ${d.mus && Object.keys(d.mus).length ? `<div class="sec-t">Reparto muscular</div><div class="somsplit">${Object.entries(d.mus).sort((x, y) => y[1] - x[1]).map(([g, n]) => `<div><span>${esc(g)}</span><i style="width:${Math.round(n / Math.max(...Object.values(d.mus)) * 100)}%"></i><b>${n}</b></div>`).join('')}</div>` : ''}
+    ${(d.prs || []).length ? `<div class="soprs" style="margin-top:10px">${d.prs.map(x => `<span>🏆 ${esc(x.ex)}: ${esc(x.v)}</span>`).join('')}</div>` : ''}
+    <div class="sec-t">Ejercicios</div>
+    <div class="sodet">${(d.ex || []).map(e => `<div class="sodex"><b>${esc(e.n)}</b>${d.sets !== false ? `<ol>${e.s.map((s, k) => `<li><span class="sn">${TSET[s[2]] || (e.s.slice(0, k + 1).filter(z => z[2] !== 'w').length)}</span>${s[0] ? kg(s[0]) + ' kg × ' : ''}${s[1]} reps</li>`).join('')}</ol>` : `<div class="xs mut">${e.s.length} series</div>`}</div>`).join('') || (d.ejs || []).map(x => `<div class="sodex"><b>${esc(x)}</b></div>`).join('')}</div>
+    <div class="sec-t">Comentarios</div>
+    <div class="socoms">${cs == null ? '<p class="mut sm">Cargando…</p>' : cs.length ? cs.map(c => `<div class="socom">${soAv(c.profiles || {}, 30)}<div class="grow"><b>${esc((c.profiles || {}).name || '')}</b> <span class="xs mut">${soAgo(c.created_at)}</span><div class="sm">${esc(c.body)}</div>${S.so.me ? `<button class="lnkb xs mut" data-a="soreply" data-u="${esc((c.profiles || {}).username || '')}">Responder</button>` : ''}</div>${c.user_id === me || a.user_id === me ? `<button class="mini ic" data-a="socdel" data-id="${c.id}" data-act="${a.id}" aria-label="Borrar comentario">${ICX}</button>` : ''}</div>`).join('') : '<p class="mut sm">Sé el primero en comentar.</p>'}</div>
+    ${S.so.me ? `<div class="row" style="gap:8px;margin-top:10px"><input class="field grow" id="socin" maxlength="500" placeholder="Escribe un comentario" aria-label="Comentario"><button class="btn hot sm" data-a="socsend" data-id="${a.id}">Enviar</button></div>` : ''}
+    <div class="acts"><button class="btn ghost" data-a="soshareact" data-id="${a.id}">Compartir</button><button class="btn hot" data-a="close">Cerrar</button></div>`);
+  draw(null);
+  try { const sb = await sbLoad(); const cs = soQ(await sb.from('comments').select('id,body,created_at,user_id,profiles(username,name,avatar_url)').eq('activity_id', +id).order('created_at', { ascending: true }).limit(100));
+    a.comments = [{ count: cs.length }]; if ($('#scrim')) draw(cs); }
+  catch (e) { toast(soErr(e), true); }
 }
-async function soLoadDisc() {
-  if (S.so._ld) return; S.so._ld = true;
-  try { const sb = await sbLoad(); S.so.disc = soQ(await sb.rpc('discover', { lim: 30 })); }
-  catch (e) { S.so.disc = []; toast(soErr(e), true); }
-  finally { S.so._ld = false; if (S.view === 'social') render(); }
+async function soComment(id) {
+  const inp = $('#socin'), body = inp ? inp.value.trim() : ''; if (!body) return;
+  try { const sb = await sbLoad(); soQ(await sb.from('comments').insert({ activity_id: +id, body })); await soDetail(id); render(); }
+  catch (e) { toast(soErr(e), true); }
 }
-const SOCOLS = 'id,username,name,avatar_url,gym,city,is_private,level,rank_label';
-async function soLoadNet() {
-  if (S.so._ln) return; S.so._ln = true;
-  try { const sb = await sbLoad(), me = S.so.me.id;
-    const req = soQ(await sb.from('follows').select(`p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'pending'));
-    const ing = soQ(await sb.from('follows').select(`status,p:profiles!follows_following_fkey(${SOCOLS})`).eq('follower', me));
-    const ers = soQ(await sb.from('follows').select(`p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'accepted'));
-    S.so.net = { req: req.map(x => x.p).filter(Boolean), ing: ing.filter(x => x.p).map(x => ({ ...x.p, status: x.status })), ers: ers.map(x => x.p).filter(Boolean) };
-  } catch (e) { S.so.net = { req: [], ing: [], ers: [] }; toast(soErr(e), true); }
-  finally { S.so._ln = false; if (S.view === 'social') render(); }
+async function soCommDel(cid, aid) {
+  try { const sb = await sbLoad(); soQ(await sb.from('comments').delete().eq('id', +cid)); await soDetail(aid); render(); }
+  catch (e) { toast(soErr(e), true); }
 }
-let soQT = null;
-function soSearch(q) {
-  S.so.q = q; clearTimeout(soQT);
-  if (q.trim().length < 2) { S.so.res = null; return; }
-  soQT = setTimeout(async () => {
-    try { const sb = await sbLoad(), s = q.trim().replace(/^@/, '').replace(/[%,()*\\]/g, '');
-      S.so.res = soQ(await sb.from('profiles').select(SOCOLS).or(`username.ilike.%${s}%,name.ilike.%${s}%`).neq('id', S.so.me.id).limit(20));
-      const el = document.activeElement, pos = el && el.id === 'soq' ? el.selectionStart : null; render();
-      if (pos != null) { const n = $('#soq'); n.focus(); n.setSelectionRange(pos, pos); }
-    } catch (e) { toast(soErr(e), true); }
-  }, 300);
+async function soShareAct(id) {
+  const a = soFind(id); if (!a) return; const d = a.data || {}, p = a.profiles || {};
+  const text = `${p.name || 'Alguien'} ha entrenado ${d.dia} en MAGMA: ${d.series} series${d.vol ? ', ' + soVol(d.vol) : ''}${d.min ? ', ' + soMin(d.min) : ''}${(d.prs || []).length ? ' y ' + d.prs.length + ' récord' + (d.prs.length > 1 ? 's' : '') + ' 🏆' : ''}.`;
+  const url = location.origin + location.pathname + (p.username ? '?u=' + encodeURIComponent(p.username) : '');
+  try { if (navigator.share) { await navigator.share({ title: 'MAGMA', text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + ' ' + url); toast('Copiado para compartir'); } catch (e) { toast(text); }
 }
-/* ---------- Perfil de otra persona ---------- */
+
+/* ---------- Perfil de otra persona (estructura de Hevy) ---------- */
 async function soOpen(id) {
-  S.so.view = id; S.so.prof = null; S.view = 'social'; render(); window.scrollTo(0, 0);
+  if (S.so.view !== id) S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list });
+  S.so.view = id; S.so.page = null; S.so.prof = null; S.view = 'social'; close(); render(); window.scrollTo(0, 0);
   try {
     const sb = await sbLoad(); if (S.so.me === undefined) await soLoadMe();
     const me = S.so.sess && S.so.sess.user.id;
@@ -2805,59 +2955,101 @@ async function soOpen(id) {
     if (!p) { S.so.prof = { gone: true }; return; }
     const st = soQ(await sb.from('profile_stats').select('*').eq('id', id).maybeSingle());
     const rel = me ? soQ(await sb.from('follows').select('status').eq('follower', me).eq('following', id).maybeSingle()) : null;
-    const back = me ? soQ(await sb.from('follows').select('status').eq('follower', id).eq('following', me).maybeSingle()) : null;
     const ers = await sb.from('follows').select('follower', { count: 'exact', head: true }).eq('following', id).eq('status', 'accepted');
     const ing = await sb.from('follows').select('following', { count: 'exact', head: true }).eq('follower', id).eq('status', 'accepted');
+    let mutual = [];
+    if (me && me !== id) { const mine = soQ(await sb.from('follows').select('following').eq('follower', me).eq('status', 'accepted')).map(x => x.following);
+      if (mine.length) mutual = soQ(await sb.from('follows').select(`p:profiles!follows_follower_fkey(id,name,username,avatar_url)`).eq('following', id).eq('status', 'accepted').in('follower', mine).limit(3)).map(x => x.p).filter(Boolean); }
     const acts = st ? soQ(await sb.from('activities').select(SOACT).eq('user_id', id).order('created_at', { ascending: false }).limit(10)) : [];
-    S.so.prof = { p, st, rel: rel && rel.status, back: back && back.status, ers: ers.count || 0, ing: ing.count || 0, acts };
+    S.so.prof = { p, st, rel: rel && rel.status, ers: ers.count || 0, ing: ing.count || 0, mutual, acts };
   } catch (e) { S.so.prof = { err: soErr(e) }; }
   finally { if (S.so.view === id && S.view === 'social') render(); }
 }
+const RNG = [['d30', '30 días'], ['d90', '3 meses'], ['d365', '1 año'], ['all', 'Siempre']];
+function soCompareHtml(th) {
+  const mx = soExtra(), r = S.so.rng, a = mx.rng[r] || {}, b = (th.extra && th.extra.rng && th.extra.rng[r]) || {};
+  const row = (l, x, y, f) => `<div class="socmp-r"><b class="${x > y ? 'win' : ''}">${f(x || 0)}</b><span>${l}</span><b class="${y > x ? 'win' : ''}">${f(y || 0)}</b></div>`;
+  const gs = RK_GROUPS.filter(g => (a.mus || {})[g] || (b.mus || {})[g]), mm = Math.max(1, ...gs.map(g => Math.max((a.mus || {})[g] || 0, (b.mus || {})[g] || 0)));
+  const common = Object.keys(mx.best).filter(n => th.extra && th.extra.best && th.extra.best[n]).slice(0, 10);
+  return `<div class="sec-t">Compárate</div>
+    <div class="chips sorngc" style="margin-bottom:8px">${RNG.map(([k, l]) => `<button class="chip ${r === k ? 'on' : ''}" data-a="sorng" data-k="${k}">${l}</button>`).join('')}</div>
+    <div class="glass pad"><div class="socmp-r head"><b>Tú</b><span></span><b>${esc(S.so.prof.p.name.split(' ')[0])}</b></div>
+      ${row('Entrenos', a.n, b.n, String)}${row('Tiempo', a.min, b.min, v => Math.round(v / 60) + ' h')}${row('Volumen', a.vol, b.vol, soVol)}</div>
+    ${gs.length ? `<div class="sec-t">Reparto muscular (series)</div><div class="glass pad socmpm">${gs.map(g => `<div class="cm-r"><div class="cm-b l"><i style="width:${Math.round(((a.mus || {})[g] || 0) / mm * 100)}%"></i><b>${(a.mus || {})[g] || 0}</b></div><span>${esc(g)}</span><div class="cm-b"><i style="width:${Math.round(((b.mus || {})[g] || 0) / mm * 100)}%"></i><b>${(b.mus || {})[g] || 0}</b></div></div>`).join('')}</div>` : ''}
+    ${common.length ? `<div class="sec-t">Ejercicios en común</div><div class="glass pad">${common.map(n => { const x = mx.best[n], y = th.extra.best[n]; return `<div class="socmp-r"><b class="${x[2] > y[2] ? 'win' : ''}">${x[0] ? kg(x[0]) + '×' : ''}${x[1]}</b><span>${esc(n)}</span><b class="${y[2] > x[2] ? 'win' : ''}">${y[0] ? kg(y[0]) + '×' : ''}${y[1]}</b></div>`; }).join('')}<div class="xs mut" style="margin-top:6px">Mejor serie de cada uno (gana el 1RM estimado más alto).</div></div>` : ''}`;
+}
+function soRoutinesHtml(st, self) {
+  const rut = st.extra && st.extra.rut; if (!rut || !rut.length) return '';
+  return `<div class="sec-t">Rutinas</div>${rut.map((d, i) => `<div class="glass pad sorut"><div class="row between"><b style="color:${esc(d.c)}">${esc(d.n)}</b>${self ? '' : `<button class="mini" data-a="socopy" data-i="${i}">Guardar</button>`}</div>
+    <div class="xs mut" style="margin-top:4px">${d.ej.map(e => esc(e.s + '× ' + e.n)).join(' · ')}</div></div>`).join('')}`;
+}
 function vSoProfile() {
-  const P = S.so.prof, back = `<button class="btn ghost sm" data-a="soback">← Volver</button>`;
+  const P = S.so.prof, back = `<div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button>${P && P.p ? `<b class="sotitle-s">@${esc(P.p.username)}</b><div class="row" style="gap:6px"><button class="mini ic" data-a="soshareu" aria-label="Compartir perfil">${ICSHARE}</button>${S.so.me && P.p.id !== S.so.me.id ? `<button class="mini ic" data-a="somore" data-id="${P.p.id}" aria-label="Más opciones">⋯</button>` : ''}</div>` : ''}</div>`;
   if (!P) return `<div class="narrow">${back}<p class="mut" style="margin-top:16px">Cargando…</p></div>`;
   if (P.gone || P.err) return `<div class="narrow">${back}<div class="glass pad empty" style="margin-top:12px"><p class="mut">${P.err ? esc(P.err) : 'Este perfil no existe o no está disponible.'}</p></div></div>`;
-  const p = P.p, st = P.st, self = S.so.me && p.id === S.so.me.id, r = rankOf(+p.level || 0);
-  const btn = self ? `<button class="btn ghost" data-a="soedit">Editar perfil</button>`
-    : !S.so.me ? `<button class="btn hot" data-a="sotab" data-t="feed">Crea tu perfil para seguir</button>`
-    : P.rel === 'accepted' ? `<button class="btn ghost" data-a="sounf" data-id="${p.id}">Siguiendo</button>`
-    : P.rel === 'pending' ? `<button class="btn ghost" data-a="sounf" data-id="${p.id}">Solicitud enviada</button>`
-    : `<button class="btn hot" data-a="sofol" data-id="${p.id}">${P.back === 'accepted' ? 'Seguir también' : 'Seguir'}</button>`;
-  const ranks = st ? RK_GROUPS.map(g => { const x = st.ranks[g]; const rr = rankOf(x ? x.s : 0); return `<div class="somus" style="--rc:${rr.color}">${emblem(rr, 26)}<b>${esc(g)}</b><span>${x ? esc(x.r) : '—'}</span></div>`; }).join('') : '';
+  const p = P.p, st = P.st, self = S.so.me && p.id === S.so.me.id, r = soRankOf(p);
+  const btn = self ? `<button class="btn ghost block" data-a="soedit">Editar perfil</button>`
+    : !S.so.me ? `<button class="btn hot block" data-a="gosocial">Crea tu perfil para seguir</button>`
+    : P.rel === 'accepted' ? `<button class="btn ghost block" data-a="sounf" data-id="${p.id}">Siguiendo</button>`
+    : P.rel === 'pending' ? `<button class="btn ghost block" data-a="sounf" data-id="${p.id}">Solicitado</button>`
+    : `<button class="btn hot block" data-a="sofol" data-id="${p.id}">Seguir</button>`;
+  const ranks = st ? RK_GROUPS.map(g => { const x = st.ranks[g]; const rr = rankOf(x ? x.s : 0); rr.div = x ? (String(x.r).split(' ')[1] || '') : rr.div; return `<div class="somus" style="--rc:${rr.color}">${emblem(rr, 26)}<b>${esc(g)}</b><span>${x ? esc(x.r) : '—'}</span></div>`; }).join('') : '';
   return `<div class="narrow">${back}
-    <div class="glass pad soph" style="margin-top:12px">${soAv(p, 76)}<h1>${esc(p.name)}</h1><div class="sm mut">@${esc(p.username)}${p.is_private ? ' · 🔒' : ''}</div>
-      ${p.bio ? `<p class="sm" style="margin:8px 0 0">${esc(p.bio)}</p>` : ''}
-      ${p.gym || p.city ? `<div class="xs mut" style="margin-top:6px">${esc([p.gym, p.city].filter(Boolean).join(' · '))}</div>` : ''}
-      <div class="sorank big" style="--rc:${r.color};margin-top:10px">${emblem(r, 26)} ${esc(p.rank_label || rkLabel(r))}</div>
-      <div class="socount"><div><b>${P.ers}</b><span>seguidores</span></div><div><b>${P.ing}</b><span>siguiendo</span></div>${st ? `<div><b>${st.workouts_total}</b><span>entrenos</span></div>` : ''}</div>
-      <div class="btn-row" style="margin-top:12px">${btn}${self ? '<button class="btn ghost" data-a="soshare">Compartir</button>' : `${st && S.so.me ? '<button class="btn ghost" data-a="socmp">Comparar</button>' : ''}<button class="mini ic" data-a="somore" data-id="${p.id}" aria-label="Más opciones">⋯</button>`}</div></div>
-    ${!st ? `<div class="glass pad empty" style="margin-top:12px"><h3>🔒 Cuenta privada</h3><p class="mut sm">Sigue a ${esc(p.name)} para ver su progreso y sus entrenos cuando te acepte.</p></div>` : `
-      <div class="stats" style="margin-top:12px"><div class="glass stat"><b>${st.streak}</b><span>semanas de racha</span></div><div class="glass stat"><b>${st.workouts_week}</b><span>entrenos esta semana</span></div></div>
-      ${soWeeks(st.ranks && st.ranks._w)}
+    <div class="glass pad sohp"><div class="row" style="gap:14px">${soAv(p, 76)}<div class="grow" style="min-width:0"><h1>${esc(p.name)}</h1>
+      <div class="socount"><button data-a="${st ? 'soscroll' : ''}" data-t="soworks"><b>${st ? st.workouts_total : '—'}</b><span>Entrenos</span></button><button data-a="solist" data-k="ers" data-id="${p.id}"><b>${P.ers}</b><span>Seguidores</span></button><button data-a="solist" data-k="ing" data-id="${p.id}"><b>${P.ing}</b><span>Seguidos</span></button></div></div></div>
+      ${p.bio ? `<p class="sm" style="margin:12px 0 0">${esc(p.bio)}</p>` : ''}
+      ${p.gym || p.city ? `<div class="xs mut" style="margin-top:4px">${esc([p.gym, p.city].filter(Boolean).join(' · '))}</div>` : ''}
+      <div class="sorank big" style="--rc:${r.color};margin-top:10px">${emblem(r, 24)} ${esc(p.rank_label || rkLabel(r))}${p.is_private ? ' <span class="xs mut">· 🔒 Privado</span>' : ''}</div>
+      <div style="margin-top:12px">${btn}</div>
+      ${P.mutual && P.mutual.length ? `<div class="somut">${P.mutual.map(m => soAv(m, 22)).join('')}<span class="xs mut">Le sigue${P.mutual.length > 1 ? 'n' : ''} ${P.mutual.map(m => esc(m.name.split(' ')[0])).join(', ')}</span></div>` : ''}</div>
+    ${!st ? `<div class="glass pad empty" style="margin-top:12px"><h3>🔒 Este perfil es privado</h3><p class="mut sm">Sigue a ${esc(p.name)} para ver sus entrenos cuando acepte tu solicitud.</p></div>` : `
+      ${soGraph(st.extra && st.extra.w || (st.ranks && st.ranks._w))}
+      ${!self && S.so.me ? soCompareHtml(st) : ''}
       <div class="sec-t">Rangos por músculo</div><div class="somusg">${ranks}</div>
       ${(st.prs || []).length ? `<div class="sec-t">Mejores marcas</div><div class="glass pad">${st.prs.map(x => `<div class="row between soprrow"><span>${esc(x.ex)}</span><b>${x.kg ? kg(x.kg) + ' kg × ' : ''}${x.reps}</b></div>`).join('')}</div>` : ''}
-      <div class="sec-t">Últimos entrenos</div>${P.acts.length ? P.acts.map(soActItem).join('') : '<p class="mut sm">Todavía no ha compartido entrenos.</p>'}`}
+      ${soRoutinesHtml(st, self)}
+      <div class="sec-t" id="soworks">Entrenos</div>${P.acts.length ? P.acts.map(soActItem).join('') : '<p class="mut sm">Todavía no ha compartido entrenos.</p>'}`}
     <div style="height:20px"></div></div>`;
+}
+/* Guardar una rutina ajena en las tuyas (como Hevy) */
+async function soCopyRoutine(i) {
+  const P = S.so.prof, d = P && P.st && P.st.extra && P.st.extra.rut && P.st.extra.rut[+i]; if (!d) return;
+  if (!await ask({ title: 'Guardar rutina', text: `Se añadirá "${d.n}" a tus rutinas con ${d.ej.length} ejercicios. Luego podrás elegir sus días y cambiarla.`, ok: 'Guardar' })) return;
+  const rd = draftFrom(), byName = n => Object.values(S.ix.ej).find(e => String(e.nombre).toLowerCase() === String(n).toLowerCase());
+  const items = d.ej.map(e => { let id = S.ix.ej[e.id] ? e.id : (byName(e.n) || {}).id;
+    if (!id) { const nu = rd.nuevos.find(x => x.nombre === e.n); id = nu ? nu.id : 'e_' + rid(); if (!nu) rd.nuevos.push({ id, nombre: e.n, grupo: e.g || 'Pecho', secundario: '', equipo: '', salto: '', notas: '' }); }
+    return { uid: rid(), ejercicio_id: id, descanso_seg: AJ().descanso, nota: '', sets: Array.from({ length: Math.max(1, Math.min(10, +e.s || 3)) }, () => ({ tipo: 'n', peso: '', reps: e.r || '8-12' })) }; });
+  rd.dias.push({ id: 'd_' + rid(), nombre: d.n.slice(0, 40), color: d.c || PALETA[rd.dias.length % PALETA.length], semana: [], items });
+  await saveRutina(rd, `"${d.n}" guardada en tus rutinas. Elige sus días en Rutinas`);
 }
 async function soAct(a, el) {
   const sb = await sbLoad(), id = el.dataset.id, me = S.so.me && S.so.me.id;
   try {
-    if (a === 'sofol') { soQ(await sb.from('follows').insert({ follower: me, following: id })); S.so.net = null; S.so.disc = null; S.so.feed = null; await soOpen(id); toast(S.so.prof && S.so.prof.rel === 'pending' ? 'Solicitud enviada' : 'Ahora le sigues'); }
-    if (a === 'sounf') { if (!await ask({ title: 'Dejar de seguir', text: '¿Dejas de seguir a esta persona?', ok: 'Dejar de seguir', danger: true })) return; soQ(await sb.from('follows').delete().eq('follower', me).eq('following', id)); S.so.net = null; S.so.feed = null; await soOpen(id); }
-    if (a === 'soacc') { soQ(await sb.from('follows').update({ status: 'accepted' }).eq('follower', id).eq('following', me)); S.so.net = null; await soLoadNet(); toast('Solicitud aceptada'); }
-    if (a === 'sorej') { soQ(await sb.from('follows').delete().eq('follower', id).eq('following', me)); S.so.net = null; await soLoadNet(); }
+    if (a === 'sofol') { soQ(await sb.from('follows').insert({ follower: me, following: id })); S.so.net = null; S.so.sug = (S.so.sug || []).filter(x => x.id !== id); S.so.feed = null; S.so.board = null;
+      if (S.so.view === id) await soOpen(id); else { render(); toast('Ahora le sigues'); } if (S.so.prof && S.so.prof.rel === 'pending') toast('Solicitud enviada'); soLoadNet(); }
+    if (a === 'sounf') { if (!await ask({ title: 'Dejar de seguir', text: '¿Dejas de seguir a esta persona?', ok: 'Dejar de seguir', danger: true })) return; soQ(await sb.from('follows').delete().eq('follower', me).eq('following', id)); S.so.net = null; S.so.feed = null; S.so.board = null; await soOpen(id); }
+    if (a === 'soacc') { soQ(await sb.from('follows').update({ status: 'accepted' }).eq('follower', id).eq('following', me)); S.so.notif = null; await soLoadNotif(); soLoadNet(); toast('Solicitud aceptada'); }
+    if (a === 'sorej') { soQ(await sb.from('follows').delete().eq('follower', id).eq('following', me)); S.so.notif = null; await soLoadNotif(); }
     if (a === 'sofire') { const it = soFind(id); if (!it) return;
       const mine = (it.reactions || []).some(r => r.user_id === me);
       if (mine) { soQ(await sb.from('reactions').delete().eq('activity_id', +id).eq('user_id', me)); it.reactions = it.reactions.filter(r => r.user_id !== me); }
       else { soQ(await sb.from('reactions').insert({ activity_id: +id })); (it.reactions = it.reactions || []).push({ user_id: me }); }
       render(); }
-    if (a === 'somore') sheet(`<h2>Opciones</h2><div class="stack" style="margin-top:12px"><button class="btn ghost block" data-a="soblock" data-id="${id}">Bloquear</button><button class="btn ghost block" data-a="soreport" data-id="${id}">Denunciar</button><button class="btn ghost block" data-a="close">Cancelar</button></div>`);
-    if (a === 'soblock') { close(); if (!await ask({ title: 'Bloquear', text: 'No podrá ver tu perfil ni seguirte, y dejaréis de seguiros.', ok: 'Bloquear', danger: true })) return; soQ(await sb.from('blocks').insert({ blocker: me, blocked: id })); S.so.view = null; S.so.net = S.so.disc = S.so.feed = null; render(); toast('Bloqueado'); }
-    if (a === 'soreport') { close(); const v = await ask({ title: 'Denunciar perfil', text: 'Cuéntanos qué pasa. Lo revisaremos.', ok: 'Enviar', fields: [{ label: 'Motivo', value: '' }] }); if (!v) return; soQ(await sb.from('reports').insert({ reported: id, reason: String(v[0] || '').slice(0, 300) })); toast('Denuncia enviada. Gracias'); }
+    if (a === 'somore') { const P = S.so.prof; sheet(`<h2>Opciones</h2><div class="stack" style="margin-top:12px">${P && P.rel ? `<button class="btn ghost block" data-a="sounf" data-id="${id}">Dejar de seguir</button>` : ''}<button class="btn ghost block" data-a="soreport" data-id="${id}">Denunciar</button><button class="btn ghost block" data-a="soblock" data-id="${id}">Bloquear</button><button class="btn ghost block" data-a="close">Cancelar</button></div>`); }
+    if (a === 'soblock') { close(); if (!await ask({ title: 'Bloquear', text: 'No podrá ver tu perfil ni seguirte, y dejaréis de seguiros.', ok: 'Bloquear', danger: true })) return; soQ(await sb.from('blocks').insert({ blocker: me, blocked: id })); S.so.view = null; S.so.stack = []; S.so.net = S.so.sug = S.so.feed = S.so.comm = S.so.board = null; render(); toast('Bloqueado'); }
+    if (a === 'soreport') { close(); const v = await ask({ title: 'Denunciar', text: 'Cuéntanos qué pasa. Lo revisaremos.', ok: 'Enviar', fields: [{ label: 'Motivo', value: '' }] }); if (!v) return; soQ(await sb.from('reports').insert({ reported: id, reason: String(v[0] || '').slice(0, 300) })); toast('Denuncia enviada. Gracias'); }
   } catch (e) { toast(soErr(e), true); }
 }
-async function soShare() {
-  const u = S.so.me ? S.so.me.username : '', url = location.origin + location.pathname + (u ? '?u=' + encodeURIComponent(u) : '');
+function soBack() {
+  const prev = S.so.stack.pop();
+  if (prev) { S.so.view = prev.view; S.so.page = prev.page; S.so.list = prev.list; if (prev.view) return soOpen(prev.view); }
+  else { S.so.view = null; S.so.page = null; }
+  if (S.so.page === 'notif') S.so.notif = null;
+  render(); window.scrollTo(0, 0);
+}
+async function soShare(u) {
+  u = u || (S.so.me ? S.so.me.username : '');
+  const url = location.origin + location.pathname + (u ? '?u=' + encodeURIComponent(u) : '');
   const text = u ? `Sígueme en MAGMA: @${u}` : 'Entrena conmigo en MAGMA';
   try { if (navigator.share) { await navigator.share({ title: 'MAGMA', text, url }); return; } } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text + ' ' + url); toast('Enlace copiado'); } catch (e) { ask({ title: 'Tu enlace', text: url, ok: 'Cerrar' }); }
@@ -2869,16 +3061,35 @@ async function soOpenUser(u) {
 async function soDelete() {
   close();
   if (!await ask({ title: 'Borrar perfil social', text: 'Se borrarán tu perfil, tu actividad y tus seguidores. Tus entrenos en Google Sheets no se tocan.', ok: 'Borrar', danger: true })) return;
-  try { const sb = await sbLoad(); soQ(await sb.from('profiles').delete().eq('id', S.so.me.id)); S.so.me = null; S.so.feed = S.so.net = S.so.disc = null; render(); toast('Perfil social borrado'); }
+  try { const sb = await sbLoad(); soQ(await sb.from('profiles').delete().eq('id', S.so.me.id)); S.so.me = null; S.so.feed = S.so.net = S.so.sug = S.so.comm = null; render(); toast('Perfil social borrado'); }
   catch (e) { toast(soErr(e), true); }
 }
-function soPerfilCard() {
-  if (!soOK()) return '';
-  const me = S.so.me;
-  if (me === undefined) { soBoot(); return ''; }
-  if (!me) return `<div class="glass pad row between" style="margin-top:12px;gap:12px"><div><h3 style="margin:0">Perfil social</h3><div class="xs mut">Crea tu @usuario para que te sigan tus amigos.</div></div><button class="btn hot sm" data-a="gosocial">Crear</button></div>`;
-  return `<div class="glass pad" style="margin-top:12px"><div class="row" style="gap:12px">${soAv(me, 44)}<div class="grow" style="min-width:0"><b>@${esc(me.username)}</b><div class="xs mut">${me.is_private ? '🔒 Cuenta privada' : 'Cuenta pública'}${S.so.net ? ` · ${S.so.net.ers.length} seguidores · ${S.so.net.ing.length} siguiendo` : ''}</div></div></div>
-    <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm grow" data-a="soself">Ver mi perfil</button><button class="btn ghost sm grow" data-a="soshare">Compartir</button></div></div>`;
+
+/* ---------- Tu perfil (pestaña de perfil), con la estructura de Hevy ---------- */
+function soMyHead(a, br, av, avc) {
+  const me = soOK() ? S.so.me : null;
+  if (soOK() && me === undefined) soBoot();
+  const n = S.so.net, nE = S.data.sesiones.length;
+  const avHtml = me && me.avatar_url ? soAv(me, 76) : `<div class="avbig" style="background:${avc};color:${a.avcolor ? inkFor(a.avcolor) : 'var(--c-ink)'}">${esc(av)}</div>`;
+  return `<div class="glass pad sohp"><div class="row" style="gap:14px">${avHtml}<div class="grow" style="min-width:0"><h1>${esc((me && me.name) || a.nombre || 'Tu perfil')}</h1>
+      ${me ? `<div class="xs mut">@${esc(me.username)}${me.is_private ? ' · 🔒' : ''}</div>` : ''}
+      <div class="socount"><button data-a="soscroll" data-t="myworks"><b>${nE}</b><span>Entrenos</span></button>${me ? `<button data-a="solist" data-k="ers" data-id="${me.id}"><b>${n ? n.ers.length : '—'}</b><span>Seguidores</span></button><button data-a="solist" data-k="ing" data-id="${me.id}"><b>${n ? n.ing.filter(x => x.status === 'accepted').length : '—'}</b><span>Seguidos</span></button>` : ''}</div></div></div>
+    ${me && me.bio ? `<p class="sm" style="margin:12px 0 0">${esc(me.bio)}</p>` : ''}
+    ${a.gimnasio || (me && me.city) ? `<div class="xs mut" style="margin-top:4px">${esc([a.gimnasio || (me && me.gym), me && me.city].filter(Boolean).join(' · '))}</div>` : ''}
+    <button class="rkpill" data-a="gorank" style="--rc:${br.color};margin-top:10px">${emblem(br, 22)} ${rkLabel(br)}</button>
+    <div class="btn-row" style="margin-top:12px"><button class="btn ghost" data-a="${me ? 'soedit' : 'editprof'}">Editar perfil</button>${me ? '<button class="btn ghost" data-a="soshare">Compartir perfil</button>' : soOK() ? '<button class="btn hot" data-a="gosocial">Activar perfil social</button>' : ''}</div>
+    </div>
+  ${soGraph(soWeekRows(), true)}
+  <div class="sec-t">Panel</div>
+  <div class="sopanel"><button class="glass" data-a="gotab" data-v="progreso">📈<b>Estadísticas</b></button><button class="glass" data-a="gotab" data-v="progreso">🏋️<b>Ejercicios</b></button><button class="glass" data-a="goweight">📏<b>Medidas</b></button><button class="glass" data-a="gotab" data-v="historial">📅<b>Calendario</b></button></div>
+  <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-a="editprof">Datos personales</button><button class="btn ghost" data-a="appsettings">Ajustes de la app</button></div>`;
+}
+function soMyWorkouts() {
+  const ss = S.ix.sesiones.slice(0, 10); if (!ss.length) return '';
+  return `<div class="sec-t" id="myworks">Entrenos</div>${ss.map(s => { const sr = (S.ix.bySes[s.id] || []), wk = sr.filter(work), ex = []; sr.forEach(z => { let e = ex.find(x => x.n === z.ejercicio); if (!e) ex.push(e = { n: z.ejercicio, k: 0 }); if (z.tipo !== 'w') e.k++; });
+    return `<div class="glass pad soact"><button class="soact-body" data-a="gotoday" data-f="${s.fecha}"><div class="row between"><div class="soact-title" style="--dc:${sesColor(s)}">${esc(s.dia_nombre || 'Entreno libre')}</div><span class="xs mut">${fDate(s.fecha)}</span></div>
+      <div class="sostats"><div><span>Tiempo</span><b>${soMin(+s.duracion_min || 0)}</b></div><div><span>Volumen</span><b>${soVol(sesVol(s.id))}</b></div><div><span>Series</span><b>${wk.length}</b></div></div>
+      <div class="soexl">${ex.slice(0, 3).map(e => `<div><b>${e.k} series</b><span>${esc(e.n)}</span></div>`).join('')}${ex.length > 3 ? `<div class="mut xs">Ver ${ex.length - 3} ejercicio${ex.length - 3 === 1 ? '' : 's'} más</div>` : ''}</div></button></div>`; }).join('')}`;
 }
 
 (async function boot() {
