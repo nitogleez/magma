@@ -2579,7 +2579,7 @@ async function soLoadMe() {
   return S.so.me;
 }
 const SOCOLS = 'id,username,name,avatar_url,bio,gym,city,is_private,level,rank_label';
-const SOACT = 'id,kind,data,created_at,user_id,profiles(username,name,avatar_url),reactions(user_id),comments(count)';
+const SOACT = 'id,kind,data,created_at,user_id,profiles!activities_user_id_fkey(username,name,avatar_url),reactions(user_id),comments(count)';
 
 /* ---------- Lo que se comparte (nunca peso corporal ni medidas) ---------- */
 function soWeekRows(sesFilter) {
@@ -2820,11 +2820,11 @@ async function soLoadNet() {
 /* Notificaciones: solicitudes, nuevos seguidores, 🔥 y comentarios en tus entrenos */
 async function soLoadNotif() {
   if (S.so._lno) return; S.so._lno = true;
-  try { const sb = await sbLoad(), me = S.so.me.id, P = 'profiles(username,name,avatar_url)';
+  try { const sb = await sbLoad(), me = S.so.me.id, PR = 'profiles!reactions_user_id_fkey(username,name,avatar_url)', PC = 'profiles!comments_user_id_fkey(username,name,avatar_url)';
     const req = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'pending'));
     const fol = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'accepted').order('created_at', { ascending: false }).limit(20));
-    const lk = soQ(await sb.from('reactions').select(`created_at,user_id,activity_id,${P},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
-    const cm = soQ(await sb.from('comments').select(`id,body,created_at,user_id,activity_id,${P},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
+    const lk = soQ(await sb.from('reactions').select(`created_at,user_id,activity_id,${PR},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
+    const cm = soQ(await sb.from('comments').select(`id,body,created_at,user_id,activity_id,${PC},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
     S.so.notif = { req: req.filter(x => x.p), items: [
       ...fol.filter(x => x.p).map(x => ({ t: 'fol', at: x.created_at, p: x.p, id: x.follower })),
       ...lk.map(x => ({ t: 'like', at: x.created_at, p: x.profiles || {}, id: x.user_id, act: x.activity_id, d: (x.activities || {}).data || {} })),
@@ -2923,7 +2923,7 @@ async function soDetail(id) {
     ${S.so.me ? `<div class="row" style="gap:8px;margin-top:10px"><input class="field grow" id="socin" maxlength="500" placeholder="Escribe un comentario" aria-label="Comentario"><button class="btn hot sm" data-a="socsend" data-id="${a.id}">Enviar</button></div>` : ''}
     <div class="acts"><button class="btn ghost" data-a="soshareact" data-id="${a.id}">Compartir</button><button class="btn hot" data-a="close">Cerrar</button></div>`);
   draw(null);
-  try { const sb = await sbLoad(); const cs = soQ(await sb.from('comments').select('id,body,created_at,user_id,profiles(username,name,avatar_url)').eq('activity_id', +id).order('created_at', { ascending: true }).limit(100));
+  try { const sb = await sbLoad(); const cs = soQ(await sb.from('comments').select('id,body,created_at,user_id,profiles!comments_user_id_fkey(username,name,avatar_url)').eq('activity_id', +id).order('created_at', { ascending: true }).limit(100));
     a.comments = [{ count: cs.length }]; if ($('#scrim')) draw(cs); }
   catch (e) { toast(soErr(e), true); }
 }
