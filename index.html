@@ -589,6 +589,53 @@ body.login #nav,body.login header{display:none}
 .socmp-r.head b{font-size:13px;color:var(--mut)}
 .sorut{margin-bottom:8px}
 .chip .badge{font-size:12px;padding:1px 6px;margin-left:4px;background:var(--c);color:var(--c-ink)}
+
+.sopost{font-size:16px;line-height:1.45;white-space:normal;word-break:break-word}
+.somention{color:var(--c);font-weight:600}
+.somedia{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:10px;border-radius:12px}
+.somedia img:not([src]){visibility:hidden}
+.somedia img,.somedia video{flex:none;width:100%;max-height:520px;object-fit:cover;border-radius:12px;background:var(--s2);scroll-snap-align:center;aspect-ratio:4/5;height:auto}
+.somedia.multi img,.somedia.multi video{width:88%}
+.soactmenu{margin-left:auto;flex:none}
+.sothumbs{display:flex;gap:8px;flex-wrap:wrap}
+.sothumb{position:relative;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--s2);display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);color:var(--mut)}
+.sothumb img{width:100%;height:100%;object-fit:cover}
+.sothumb .mini{position:absolute;top:2px;right:2px;padding:2px;min-width:0;min-height:0;width:24px;height:24px}
+.sothumb.add{cursor:pointer}
+.socom.sub{margin-left:34px}
+.sofired{color:#ff8a3d}
+.sogymrow{display:flex;align-items:center;gap:12px;width:100%;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sogymic{font-size:26px;width:44px;height:44px;border-radius:12px;background:var(--s2);display:flex;align-items:center;justify-content:center;flex:none}
+.sogymh{text-align:center;display:flex;flex-direction:column;align-items:center}
+.sogymh h1{margin:8px 0 2px}
+.sochal{display:block;width:100%;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer;margin-bottom:8px}
+.solive{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px}
+.soliveb{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--text);font:inherit;width:84px;cursor:pointer}
+.soliveb b{font-size:13px}
+.soliveb .xs{text-align:center;line-height:1.2}
+.soliveb .ring{display:inline-flex;border-radius:50%;margin:5px}
+.soliveb .ring .soav{box-shadow:0 0 0 3px var(--bg,#0d0d0f),0 0 0 6px #19d27a}
+.sologros{display:flex;flex-wrap:wrap;gap:6px}
+.sologros span{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--s1,rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.07);font-size:13px}
+.sologros i{font-style:normal}
+.soclip{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sogrp{background:var(--s2);font-size:20px}
+.sochatv{display:flex;flex-direction:column;min-height:calc(100dvh - 190px)}
+.sochathead{display:flex;align-items:center;gap:8px;font-size:16px}
+.somsgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 12px;max-height:calc(100dvh - 300px)}
+.somsg{display:flex;flex-direction:column;align-items:flex-start;max-width:80%}
+.somsg.me{align-self:flex-end;align-items:flex-end}
+.somsg .bub{padding:9px 13px;border-radius:16px;background:var(--s2);font-size:15px;line-height:1.35;word-break:break-word}
+.somsg.me .bub{background:var(--c);color:var(--c-ink)}
+.somsg.me .somention{color:inherit;text-decoration:underline}
+.soday{align-self:center;font-size:12px;color:var(--mut);margin:6px 0}
+.socompose{display:flex;gap:8px;position:sticky;bottom:calc(var(--navh,72px) + 8px);padding-top:8px;background:var(--bg,#0d0d0f)}
+.sopick{display:flex;flex-direction:column;gap:4px;margin-top:12px;max-height:50vh;overflow-y:auto}
+.sopick-r{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:none;border:0;color:var(--text);font:inherit;text-align:left;cursor:pointer}
+.sopick-r input{width:22px;height:22px;accent-color:var(--c)}
+.soqr{background:#fff;border-radius:16px;padding:16px;margin:14px auto;max-width:260px}
+.soqr svg{width:100%;height:auto;display:block}
+.soresolved{opacity:.55}
 @media (min-width:900px){
   body,body.has-timer{padding-bottom:40px;padding-left:96px}
   body.has-timer{padding-bottom:110px}
@@ -1385,7 +1432,7 @@ function startWorkout(diaId, fecha) {
   const d = diaId ? S.data.dias.find(x => x.id === diaId) : null;
   const past = !!fecha && fecha !== today();
   S.w = { id: 's_' + Date.now().toString(36) + rid().slice(0, 4), dia_id: d ? d.id : '', dia_nombre: d ? d.nombre : 'Entreno libre', libre: !d, fecha: fecha || today(), start: Date.now(), dur: past ? '60' : '', past, notas: '', edit: false, cur: 0, mode: 'foco', ex: d ? itemsDe(d.id).map(it => mkEx(it.ejercicio_id, it, planDe(d.id, it.orden))) : [] };
-  saveW(); if (!past) { unlockAudio(); wake(true); } S.pickDia = null; S.view = 'hoy'; render(); window.scrollTo(0, 0);
+  saveW(); if (!past) { unlockAudio(); wake(true); setTimeout(() => soLive(true), 300); } S.pickDia = null; S.view = 'hoy'; render(); window.scrollTo(0, 0);
 }
 function editSession(id) {
   const se = S.data.sesiones.find(s => s.id === id); if (!se) return;
@@ -1466,7 +1513,9 @@ async function finish() {
   w.ex.forEach(x => { let n = 0; x.sets.forEach(s => { const r = num(s.reps); if (s.done && r) series.push({ ejercicio_id: x.ejercicio_id, ejercicio: x.nombre, serie: ++n, tipo: s.tipo || 'n', peso: num(s.peso) || 0, reps: r, drops: s.tipo === 'd' ? dropsStr(s.drops) : '' }); }); });
   if (!series.length) { if (await ask({ title: 'Nada que guardar', text: 'No has marcado ninguna serie con ✓. ¿Descartas la sesión?', ok: 'Descartar', danger: true })) dropW(); return; }
   const pend = w.ex.reduce((a, x) => a + x.sets.filter(s => !s.done).length, 0);
-  if (!await ask({ title: w.edit ? 'Guardar cambios' : 'Terminar entreno', text: pend ? `Hay ${pend} series sin marcar y no se guardarán.` : 'Se guardará en tu Google Sheet.', ok: 'Guardar' })) return;
+  let pub = null;
+  if (!w.edit && !w.past && soReady()) { pub = await soPublishAsk(w, pend); if (!pub) return; if (pub.nota) w.notas = pub.nota; }
+  else if (!await ask({ title: w.edit ? 'Guardar cambios' : 'Terminar entreno', text: pend ? `Hay ${pend} series sin marcar y no se guardarán.` : 'Se guardará en tu Google Sheet.', ok: 'Guardar' })) return;
   const prs = w.edit ? [] : findPRs(series, w.id);
   const st = new Date(w.start), end = new Date();
   const dur = num(w.dur) || (w.past ? null : Math.max(1, Math.round((end - st) / 60000)));
@@ -1475,7 +1524,7 @@ async function finish() {
   busy(true);
   try { const d = await api('saveSession', p); const edit = w.edit; dropW(true); setData(d);
     const ups = []; RK_GROUPS.forEach(g => { const r = rankOf(S.rk.mus[g]); if (r.i > before.mus[g]) ups.push([g, r]); }); const b = rankOf(S.rk.body); if (b.i > before.body) ups.unshift(['Cuerpo completo', b]);
-    if (edit) toast('Sesión actualizada'); else { summary(p, prs, ups); soPublish(p, prs, ups); } }
+    if (edit) toast('Sesión actualizada'); else { summary(p, prs, ups); soPublish(p, prs, ups, pub); } }
   catch (e) { toast('No se ha guardado: ' + errMsg(e) + '. La sesión sigue aquí; vuelve a intentarlo.', true); }
   finally { busy(false); }
 }
@@ -1516,7 +1565,7 @@ async function sessionToPlan(p) {
   d.items.forEach(it => { const ss = p.series.filter(s => s.ejercicio_id === it.ejercicio_id); if (ss.length) it.sets = ss.map(s => ({ tipo: s.tipo, peso: s.peso || '', reps: String(s.reps) })); });
   await saveRutina(rd, 'Plan de ' + p.dia_nombre + ' actualizado');
 }
-function dropW(keepMsg) { S.w = null; store('fz_w3', null); stopTimer(); wake(false); lockSend(true); if (!keepMsg) render(); }
+function dropW(keepMsg) { const wasLive = S.w && !S.w.past; S.w = null; store('fz_w3', null); stopTimer(); wake(false); lockSend(true); if (wasLive) soLive(false); if (!keepMsg) render(); }
 
 /* ---------- Temporizador ---------- */
 let actx = null;
@@ -2336,7 +2385,7 @@ document.addEventListener('click', async ev => {
     case 'sogm': S.so.gm = el.dataset.k; render(); break;
     case 'sorng': S.so.rng = el.dataset.k; render(); break;
     case 'socopy': soCopyRoutine(el.dataset.i); break;
-    case 'soreply': { const n = $('#socin'); if (n) { n.value = '@' + el.dataset.u + ' '; n.focus(); } break; }
+    case 'soreply': { S.so.replyTo = +id || null; if (S.so.redrawDetail) S.so.redrawDetail((S.so.lastComs || {}).cs); const n = $('#socin'); if (n) { n.value = '@' + el.dataset.u + ' '; n.focus(); } break; }
     case 'sohidesug': store('magma_so_hidesug', 'si'); render(); toast('Sugerencias ocultas. Puedes buscar gente con la lupa'); break;
     case 'soshareact': soShareAct(id); break;
     case 'soshareu': if (S.so.prof && S.so.prof.p) soShare(S.so.prof.p.username); break;
@@ -2347,13 +2396,59 @@ document.addEventListener('click', async ev => {
     case 'sosave': soSaveProfile(false); break;
     case 'socreate': soSaveProfile(true); break;
     case 'sotg': el.classList.toggle('on'); el.setAttribute('aria-pressed', el.classList.contains('on')); break;
-    case 'soshare': soShare(); break;
+    case 'soshare': if (S.so.page === 'chal' && S.so.chal) soShare(S.so.me.username); else soShareSheet(); break;
     case 'soout': soDelete(); break;
     case 'sodet': soDetail(id); break;
+    case 'socompose': soCompose(); break;
+    case 'sopost': soPost(); break;
+    case 'soupd': soUpdate(id); break;
+    case 'soeditact': close(); soCompose(id); break;
+    case 'sodelact': close(); soDelAct(id); break;
+    case 'soactmenu': soActMenu(id); break;
+    case 'sosave1': soToggleSave(id); break;
+    case 'socopyw': soCopyWorkout(id); break;
+    case 'sosendact': soSendAct(id); break;
+    case 'sosendto': { close(); const c = el.dataset.c; await soOpenChat(c); await soSendMsg('Mira este entreno 💪', +id); break; }
+    case 'socard': soShareCard(id); break;
+    case 'somute': soMute(el.dataset.u); break;
+    case 'soreportact': soReportAct(id, el.dataset.u); break;
+    case 'sovis': el.parentNode.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', b === el)); break;
+    case 'sofadd': soPickFiles(fs => { soPubFiles = soPubFiles.concat(fs).slice(0, 6); if (soPubRedraw) soPubRedraw(); }); break;
+    case 'sofrm': soPubFiles.splice(+el.dataset.k, 1); if (soPubRedraw) soPubRedraw(); break;
+    case 'socfire': { const sb = await sbLoad(), cs = (S.so.lastComs || {}).cs || [], c = cs.find(x => String(x.id) === id), me = S.so.me.id; if (!c) break;
+      try { if ((c.comment_reactions || []).some(r => r.user_id === me)) { soQ(await sb.from('comment_reactions').delete().eq('comment_id', +id).eq('user_id', me)); c.comment_reactions = c.comment_reactions.filter(r => r.user_id !== me); }
+        else { soQ(await sb.from('comment_reactions').insert({ comment_id: +id })); (c.comment_reactions = c.comment_reactions || []).push({ user_id: me }); }
+        if (S.so.redrawDetail) S.so.redrawDetail(cs); } catch (e) { toast(soErr(e), true); } break; }
+    case 'soreplyx': S.so.replyTo = null; if (S.so.redrawDetail) S.so.redrawDetail((S.so.lastComs || {}).cs); break;
+    case 'sougo': close(); soOpenUser(el.dataset.u); break;
+    case 'sodm': close(); soDM(id); break;
+    case 'sopagego': S.view = 'social'; S.so.view = null; S.so.stack = []; S.so.page = el.dataset.p; render(); window.scrollTo(0, 0); break;
+    case 'sochtab': S.so.chatTab = el.dataset.k; render(); break;
+    case 'sochat': soOpenChat(id); break;
+    case 'somsgsend': soSendMsg(); break;
+    case 'sogroupnew': soPeoplePicker('Nuevo grupo', 'sogroupmk'); break;
+    case 'sogroupmk': soGroupMake(); break;
+    case 'sogroupadd': soPeoplePicker('Añadir al grupo', 'sogroupadd2'); break;
+    case 'sogroupadd2': soGroupAdd(); break;
+    case 'sogym': close(); soOpenGym(id); break;
+    case 'sogymjoin': { const sb = await sbLoad(); try { soQ(await sb.from('gym_members').upsert({ user_id: S.so.me.id, gym_id: +id })); S.so.myGym = S.so.gym.g; soQ(await sb.from('profiles').update({ gym: S.so.gym.g.name }).eq('id', S.so.me.id)); S.so.me.gym = S.so.gym.g.name; S.so.stack.pop(); soOpenGym(id); toast('Ahora entrenas aquí'); } catch (e) { toast(soErr(e), true); } break; }
+    case 'sogymleave': { const sb = await sbLoad(); try { soQ(await sb.from('gym_members').delete().eq('user_id', S.so.me.id)); S.so.myGym = null; const g = S.so.gym.id; S.so.stack.pop(); soOpenGym(g); } catch (e) { toast(soErr(e), true); } break; }
+    case 'sochnew': soChallengeNew(el.dataset.gym || (S.so.myGym && S.so.myGym.id) || ''); break;
+    case 'sochmk': soChallengeMake(el.dataset.gym); break;
+    case 'sochal': soOpenChallenge(id); break;
+    case 'sochjoin': { const sb = await sbLoad(); try { soQ(await sb.from('challenge_members').insert({ challenge_id: +id })); await soSyncChallenges(); S.so.challenges = null; S.so.stack.pop(); soOpenChallenge(id); toast('¡Dentro del reto!'); } catch (e) { toast(soErr(e), true); } break; }
+    case 'sochleave': { if (!await ask({ title: 'Salir del reto', text: 'Perderás tu puesto en la clasificación.', ok: 'Salir', danger: true })) break; const sb = await sbLoad(); try { soQ(await sb.from('challenge_members').delete().eq('challenge_id', +id).eq('user_id', S.so.me.id)); S.so.challenges = null; S.so.stack.pop(); soOpenChallenge(id); } catch (e) { toast(soErr(e), true); } break; }
+    case 'sochdel': { if (!await ask({ title: 'Borrar reto', text: 'Se borrará para todos los participantes.', ok: 'Borrar', danger: true })) break; const sb = await sbLoad(); try { soQ(await sb.from('challenges').delete().eq('id', +id)); S.so.challenges = null; soBack(); } catch (e) { toast(soErr(e), true); } break; }
+    case 'soboardby': S.so[el.dataset.key + 'By'] = el.dataset.k; render(); break;
+    case 'soqr': soShareSheet(); break;
+    case 'soshare2': close(); soShare(el.dataset.u); break;
+    case 'sosaved': soOpenSaved(); break;
+    case 'soadmin': soOpenAdmin(); break;
+    case 'soadmdel': case 'soadmban': case 'soadmok': soAdmin(a, el); break;
     case 'socsend': soComment(id); break;
     case 'socdel': soCommDel(id, el.dataset.act); break;
     case 'sobk': S.so.bk = el.dataset.k; render(); break;
-    case 'sofol': case 'sounf': case 'soacc': case 'sorej': case 'sofire': case 'somore': case 'soblock': case 'soreport': soAct(a, el); break;
+    case 'sofol': case 'sounf': case 'soacc': case 'sorej': case 'sofire': case 'somore': case 'soblock': case 'soreport': case 'sosub': case 'sounmute': soAct(a, el); break;
     case 'lockperm': { await lockEnable(); const b = $('#lockst'); if (b) b.innerHTML = lockStatus(); const tg = $('[data-a=slock]'); if (tg) tg.classList.toggle('on', lockOn()); break; }
     case 'locktest': lockTest(); break;
     case 'lockno': store('fz_lock_ask', 'no'); render(); break;
@@ -2409,6 +2504,8 @@ document.addEventListener('click', async ev => {
       saveRutina(S.rd); break; }
   }
 });
+document.addEventListener('keydown', ev => { if (ev.key !== 'Enter' || ev.shiftKey) return; const t = ev.target; if (t.id === 'somsgin') { ev.preventDefault(); soSendMsg(); } else if (t.id === 'socin') { ev.preventDefault(); const b = $('[data-a=socsend]'); if (b) soComment(b.dataset.id); } });
+document.addEventListener('change', ev => { const t = ev.target; if (t.dataset && t.dataset.soex) { S.so[t.dataset.soex + 'Ex'] = t.value; render(); } });
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'soq') { soSearch(t.value); return; }
@@ -2539,7 +2636,7 @@ function loginScreen(msg) {
 /* =================== MAGMA social (Supabase), con la estructura de Hevy =================== */
 const SB_URL = 'https://kfbffilatmtyvbkinpbz.supabase.co', SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtmYmZmaWxhdG10eXZia2lucGJ6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0ODU1MjEsImV4cCI6MjExMjA2MTUyMX0.V_kj0Jjx3i-ys1OqbXfGe_YSqZ1TGQXDgr-QcGkvk30';
 const soOK = () => MODE === 'g' && /^https:\/\//.test(SB_URL) && SB_KEY.length > 20;
-S.so = { feedKind: 'home', me: undefined, sess: null, feed: null, comm: null, sug: null, q: '', res: null, net: null, prof: null, view: null, page: null, stack: [], notif: null, rng: 'd30', gm: 'n', err: '' };
+S.so = { saved: [], muted: [], feedKind: 'home', me: undefined, sess: null, feed: null, comm: null, sug: null, q: '', res: null, net: null, prof: null, view: null, page: null, stack: [], notif: null, rng: 'd30', gm: 'n', err: '' };
 let SB = null, sbLoading = null;
 function sbLoad() {
   if (SB) return Promise.resolve(SB);
@@ -2579,7 +2676,7 @@ async function soLoadMe() {
   return S.so.me;
 }
 const SOCOLS = 'id,username,name,avatar_url,bio,gym,city,is_private,level,rank_label';
-const SOACT = 'id,kind,data,created_at,user_id,profiles!activities_user_id_fkey(username,name,avatar_url),reactions(user_id),comments(count)';
+const SOACT = 'id,kind,data,visibility,media,created_at,updated_at,user_id,profiles!activities_user_id_fkey(username,name,avatar_url),reactions(user_id),comments(count)';
 
 /* ---------- Lo que se comparte (nunca peso corporal ni medidas) ---------- */
 function soWeekRows(sesFilter) {
@@ -2598,7 +2695,8 @@ function soExtra() {
   Object.entries(S.ix.hist || {}).forEach(([id, hs]) => { let b = null; hs.forEach(h => h.sets.filter(work).forEach(s => { const e = e1rm(s.peso, s.reps); if (!b || e > b[2]) b = [s.peso || 0, s.reps || 0, Math.round(e * 10) / 10]; })); if (b) best[exName(id)] = b; });
   const top = Object.fromEntries(Object.entries(best).sort((x, y) => y[1][2] - x[1][2]).slice(0, 40));
   const rut = S.data.dias.map(d => ({ n: d.nombre, c: diaColor(d), ej: itemsDe(d.id).map(r => { const e = S.ix.ej[r.ejercicio_id] || {}, pl = planDe(d.id, r.orden); return { id: r.ejercicio_id, n: exName(r.ejercicio_id), g: e.grupo || '', s: pl.length || 3, r: (pl[0] && pl[0].reps) || '' }; }) })).filter(d => d.ej.length).slice(0, 8);
-  return { w: soWeekRows(), rng: { d30: soRange(30), d90: soRange(90), d365: soRange(365), all: soRange(0) }, best: top, rut };
+  const sl = stats(), logros = LOGROS.filter(l => { try { return l[3](sl); } catch (e) { return false; } }).map(l => [l[0], l[1]]);
+  return { logros, w: soWeekRows(), rng: { d30: soRange(30), d90: soRange(90), d365: soRange(365), all: soRange(0) }, best: top, rut };
 }
 function soStats() {
   const ranks = {}; RK_GROUPS.forEach(g => { const v = S.rk.mus[g] || 0; if (v > 0) ranks[g] = { s: Math.round(v * 1000) / 1000, r: rkLabel(rankOf(v)) }; });
@@ -2619,17 +2717,22 @@ async function soSync() {
   } catch (e) { console.warn('soSync', e); }
 }
 const soShowSets = () => load('magma_so_sets') !== 'no';
-async function soPublish(p, prs, ups) {
+async function soPublish(p, prs, ups, pub) {
   if (!soOK()) return;
   try {
     if (S.so.me === undefined) await soLoadMe();
     if (!S.so.me) return;
     const sb = await sbLoad(), d = S.data.dias.find(x => x.id === p.dia_id), wk = p.series.filter(work);
+    pub = pub || { title: p.dia_nombre, nota: p.notas, vis: soVisDef(), files: [] };
+    const media = (pub.files || []).length ? await soUpload(pub.files) : [];
     const vol = wk.reduce((a, s) => a + s.peso * s.reps + (s.tipo === 'd' ? dropsOf(s).reduce((b, x) => b + x.peso * x.reps, 0) : 0), 0);
     const ex = []; p.series.forEach(s => { let e = ex.find(x => x.n === s.ejercicio); if (!e) ex.push(e = { n: s.ejercicio, s: [] }); e.s.push(soShowSets() ? [s.peso || 0, s.reps || 0, s.tipo || 'n'] : [0, 0, s.tipo || 'n']); });
     const mus = {}; wk.forEach(s => { const e = S.ix.ej[s.ejercicio_id]; if (e && e.grupo) mus[e.grupo] = (mus[e.grupo] || 0) + 1; });
-    soQ(await sb.from('activities').insert({ kind: 'workout', data: { dia: p.dia_nombre || 'Entreno libre', color: d ? diaColor(d) : '#8a8a93', series: wk.length, reps: wk.reduce((a, s) => a + (s.reps || 0), 0), vol: Math.round(vol), min: p.duracion_min || null, nota: String(p.notas || '').slice(0, 280), sets: soShowSets(), mus, ex: ex.slice(0, 15), prs: (prs || []).map(([e, tt, v]) => ({ ex: e, t: tt, v })) } }));
-    for (const [g, r] of (ups || [])) soQ(await sb.from('activities').insert({ kind: 'rank', data: { g, r: rkLabel(r), color: r.color, i: r.i } }));
+    const row = { kind: 'workout', visibility: pub.vis || 'public', media, data: { dia: pub.title || p.dia_nombre || 'Entreno libre', color: d ? diaColor(d) : '#8a8a93', series: wk.length, reps: wk.reduce((a, s) => a + (s.reps || 0), 0), vol: Math.round(vol), min: p.duracion_min || null, nota: String(pub.nota || '').slice(0, 280), sets: soShowSets(), mus, ex: ex.slice(0, 15), prs: (prs || []).map(([e, tt, v]) => ({ ex: e, t: tt, v })) } };
+    soQ(await sb.from('activities').insert(row));
+    S.so.lastCard = { ...row, created_at: new Date().toISOString(), profiles: S.so.me };
+    if (pub.vis !== 'private') for (const [g, r] of (ups || [])) soQ(await sb.from('activities').insert({ kind: 'rank', visibility: pub.vis, data: { g, r: rkLabel(r), color: r.color, i: r.i } }));
+    soLive(false); soSyncChallenges();
     S.so.feed = null;
     await soSync();
   } catch (e) { console.warn('soPublish', e); }
@@ -2654,20 +2757,21 @@ function soActItem(a) {
   const p = a.profiles || {}, d = a.data || {}, me = S.so.sess && S.so.sess.user.id, mine = (a.reactions || []).some(r => r.user_id === me), n = (a.reactions || []).length;
   const nc = a.comments && a.comments[0] ? a.comments[0].count || 0 : 0;
   let body = '';
+  if (a.kind === 'post') body = `${d.texto ? `<div class="sopost">${soTxt(d.texto)}</div>` : ''}${soMediaHtml(a)}`;
   if (a.kind === 'workout') {
     const ex = d.ex || (d.ejs || []).map(x => ({ n: x, s: [] }));
     body = `<button class="soact-body" data-a="sodet" data-id="${a.id}">
       <div class="soact-title" style="--dc:${esc(d.color || 'var(--c)')}">${esc(d.dia)}</div>
-      ${d.nota ? `<p class="sm" style="margin:4px 0 0">${esc(d.nota)}</p>` : ''}
+      ${d.nota ? `<p class="sm" style="margin:4px 0 0">${soTxt(d.nota)}</p>` : ''}
       <div class="sostats"><div><span>Tiempo</span><b>${soMin(d.min)}</b></div><div><span>Volumen</span><b>${d.vol ? soVol(d.vol) : '—'}</b></div><div><span>Récords</span><b>${(d.prs || []).length ? '🏆 ' + d.prs.length : '0'}</b></div></div>
       ${ex.length ? `<div class="soexl">${ex.slice(0, 3).map(e => `<div><b>${e.s.length ? e.s.filter(s => s[2] !== 'w').length + ' series' : ''}</b><span>${esc(e.n)}</span></div>`).join('')}${ex.length > 3 ? `<div class="mut xs">Ver ${ex.length - 3} ejercicio${ex.length - 3 === 1 ? '' : 's'} más</div>` : ''}</div>` : ''}
-    </button>`;
+    </button>${soMediaHtml(a)}`;
   }
   else if (a.kind === 'rank') { const r = { i: d.i || 1, name: (RANKS[d.i || 1] || [''])[0], color: d.color, div: String(d.r || '').split(' ')[1] || '' }; body = `<div class="soact-t">Ha subido de rango en <b>${esc(d.g)}</b></div><div class="sorank big" style="--rc:${esc(d.color)};margin-top:6px">${emblem(r, 22)} ${esc(d.r)}</div>`; }
   return `<div class="glass pad soact"><div class="row" style="gap:10px"><button class="soav-btn" data-a="soprof" data-id="${a.user_id}">${soAv(p, 40)}</button>
-    <div class="grow" style="min-width:0"><button class="lnkb" data-a="soprof" data-id="${a.user_id}"><b>${esc(p.name || '')}</b></button><div class="xs mut">${soAgo(a.created_at)}</div></div></div>
+    <div class="grow" style="min-width:0"><button class="lnkb" data-a="soprof" data-id="${a.user_id}"><b>${esc(p.name || '')}</b></button><div class="xs mut">${soAgo(a.created_at)}${a.visibility && a.visibility !== 'public' ? ' · ' + VIS[a.visibility][0] : ''}${a.updated_at ? ' · editado' : ''}</div></div><button class="mini ic soactmenu" data-a="soactmenu" data-id="${a.id}" aria-label="Opciones">${ICDOTS}</button></div>
     <div style="margin-top:10px">${body}</div>
-    <div class="soacts"><button class="mini sofire ${mine ? 'on' : ''}" data-a="sofire" data-id="${a.id}" aria-pressed="${mine}">🔥 ${n || ''}</button>${a.kind === 'workout' ? `<button class="mini" data-a="sodet" data-id="${a.id}">💬 ${nc || ''}</button><button class="mini" data-a="soshareact" data-id="${a.id}" aria-label="Compartir entreno">${ICSHARE}</button>` : ''}</div></div>`;
+    <div class="soacts"><button class="mini sofire ${mine ? 'on' : ''}" data-a="sofire" data-id="${a.id}" aria-pressed="${mine}">🔥 ${n || ''}</button>${a.kind !== 'rank' ? `<button class="mini" data-a="sodet" data-id="${a.id}">💬 ${nc || ''}</button><button class="mini" data-a="soshareact" data-id="${a.id}" aria-label="Compartir">${ICSHARE}</button>` : ''}${(S.so.saved || []).includes(a.id) ? '<span class="xs mut" style="margin-left:auto">🔖 Guardado</span>' : ''}</div></div>`;
 }
 /* Gráfica de actividad de 12 semanas con selector, como Hevy */
 const GM = [['n', 'Entrenos'], ['min', 'Duración'], ['vol', 'Volumen'], ['reps', 'Reps']];
@@ -2688,6 +2792,12 @@ function vSocial() {
   if (so.page === 'search') return vSoSearch();
   if (so.page === 'notif') return vSoNotif();
   if (so.page === 'list') return vSoList();
+  if (so.page === 'chats') return vSoChats();
+  if (so.page === 'chat') return vSoChat();
+  if (so.page === 'gym') return vSoGym();
+  if (so.page === 'chal') return vSoChallenge();
+  if (so.page === 'saved') return vSoSaved();
+  if (so.page === 'admin') return vSoAdmin();
   if (so.me === undefined) { soBoot(); return `<div class="narrow"><div class="glass pad empty"><p class="mut">Cargando…</p></div></div>`; }
   if (!so.sess) return `<div class="narrow"><div class="glass pad empty sohero"><h2>Entrena con tu gente</h2>
     <p class="mut">Sigue a tus amigos, mira sus entrenos y récords, coméntalos y compárate con ellos. Tus entrenos completos siguen en tu hoja de Google.</p>
@@ -2695,14 +2805,20 @@ function vSocial() {
   if (!so.me) return soOnboard();
   const unseen = soUnseen();
   const head = `<div class="sohead"><button class="sotitle" data-a="sohome" aria-haspopup="true">${so.feedKind === 'home' ? 'Inicio' : 'Descubrir'} <span aria-hidden="true">▾</span></button>
-    <div class="row" style="gap:6px"><button class="mini ic" data-a="sopage" data-p="search" aria-label="Buscar personas">${ICSEARCH}</button><button class="mini ic sobell" data-a="sopage" data-p="notif" aria-label="Notificaciones">${ICBELL}${unseen ? `<span class="sodot">${unseen > 9 ? '9+' : unseen}</span>` : ''}</button></div></div>`;
+    <div class="row" style="gap:6px"><button class="mini ic" data-a="socompose" aria-label="Publicar">${ICPLUS}</button><button class="mini ic" data-a="sopage" data-p="search" aria-label="Buscar personas">${ICSEARCH}</button><button class="mini ic sobell" data-a="sopage" data-p="chats" aria-label="Mensajes">${ICCHAT}${soChatUnread() ? `<span class="sodot">${soChatUnread() > 9 ? '9+' : soChatUnread()}</span>` : ''}</button><button class="mini ic sobell" data-a="sopage" data-p="notif" aria-label="Notificaciones">${ICBELL}${unseen ? `<span class="sodot">${unseen > 9 ? '9+' : unseen}</span>` : ''}</button></div></div>`;
   let body = '';
   if (so.feedKind === 'home') {
     if (!so.feed) soLoadFeed();
-    body = `${soSugHtml()}${!so.feed ? '<p class="mut">Cargando…</p>' : so.feed.length ? so.feed.map(soActItem).join('') : `<div class="glass pad empty"><h3>Tu inicio está vacío</h3><p class="mut sm">Sigue a gente y aquí verás sus entrenos. Tus entrenos también salen aquí al guardarlos.</p><button class="btn ghost" data-a="sopage" data-p="search">Buscar personas</button></div>`}`;
+    const fd = so.feed && so.feed.filter(a => !(so.muted || []).includes(a.user_id)); soNeedUrls(fd); if (!so.live) { so.live = []; soLoadLive(); }
+    body = `${soLiveHtml()}${soSugHtml()}${!fd ? '<p class="mut">Cargando…</p>' : fd.length ? fd.map(soActItem).join('') : `<div class="glass pad empty"><h3>Tu inicio está vacío</h3><p class="mut sm">Sigue a gente y aquí verás sus entrenos. Tus entrenos también salen aquí al guardarlos.</p><button class="btn ghost" data-a="sopage" data-p="search">Buscar personas</button></div>`}`;
   } else {
     if (!so.comm) soLoadComm();
-    body = `<div class="sec-t" style="margin-top:4px">Clasificación entre amigos</div>${soBoardHtml()}
+    if (!so.challenges) soLoadChallenges(); soNeedUrls(so.comm);
+    const mineCh = (so.challenges || []).filter(c => c.joined && c.ends >= today()), openCh = (so.challenges || []).filter(c => !c.joined && c.ends >= today());
+    body = `${so.myGym ? `<button class="glass pad sogymrow" data-a="sogym" data-id="${so.myGym.id}"><span class="sogymic">🏋️</span><span class="grow"><b>${esc(so.myGym.name)}</b><span class="xs mut" style="display:block">Tu gimnasio · clasificaciones, retos y actividad</span></span>›</button>` : `<button class="glass pad sogymrow" data-a="soedit"><span class="sogymic">🏋️</span><span class="grow"><b>Añade tu gimnasio</b><span class="xs mut" style="display:block">Compite con la gente que entrena donde tú</span></span>›</button>`}
+      <div class="row between"><div class="sec-t" style="margin-top:14px">Retos</div><button class="mini" data-a="sochnew">Crear reto</button></div>
+      ${!so.challenges ? '<p class="mut">Cargando…</p>' : mineCh.length || openCh.length ? mineCh.concat(openCh.slice(0, 6)).map(soChallengeCard).join('') : '<p class="mut sm">No hay retos activos. ¡Crea el primero!</p>'}
+      <div class="sec-t">Clasificación entre amigos</div>${soBoardHtml()}
       <div class="sec-t">Entrenos de la comunidad</div>${!so.comm ? '<p class="mut">Cargando…</p>' : so.comm.length ? so.comm.map(soActItem).join('') : '<p class="mut sm">Aún no hay entrenos públicos de gente que no sigas.</p>'}`;
   }
   return `<div class="narrow">${head}${body}<div style="height:20px"></div></div>`;
@@ -2715,10 +2831,14 @@ function soSugHtml() {
   return `<div class="row between" style="margin:2px 2px 8px"><b class="sm">Atletas sugeridos</b><button class="lnkb xs mut" data-a="sohidesug">Ocultar</button></div>
     <div class="sosug">${S.so.sug.slice(0, 12).map(p => `<div class="glass sosugc"><button class="soav-btn" data-a="soprof" data-id="${p.id}">${soAv(p, 56)}</button><b>${esc(p.name)}</b><span class="xs mut">${esc(p.reason || '@' + p.username)}</span><button class="btn hot sm" data-a="sofol" data-id="${p.id}">Seguir</button></div>`).join('')}</div>`;
 }
+function soAfterMe() {
+  soLoadNet(); soLoadNotif(); soLoadChats(); soLoadSaved(); soLoadMutes(); soCheckAdmin(); soLoadGym().then(() => { if (S.view === 'social' || S.view === 'perfil') render(); }); soRealtime(); soSyncChallenges();
+  if (load('magma_push') === 'si') soPushEnable(false); if (load('magma_sosync') !== today()) soSync();
+}
 let soBooting = false;
 async function soBoot() {
   if (soBooting) return; soBooting = true;
-  try { await soLoadMe(); if (S.so.me) { soLoadNet(); soLoadNotif(); if (load('magma_sosync') !== today()) soSync(); } }
+  try { await soLoadMe(); if (S.so.me) soAfterMe(); }
   catch (e) { S.so.me = null; S.so.err = soErr(e); }
   finally { soBooting = false; if (S.view === 'social' || S.view === 'perfil') render(); }
 }
@@ -2740,6 +2860,7 @@ function soFields(p) {
     <input type="hidden" id="so_av" value="${esc(p.avatar_url || '')}">
     <div class="row between"><div><h3>Perfil privado</h3><div class="xs mut">Para seguirte tendrán que pedírtelo, y solo tus seguidores verán tus entrenos.</div></div><button class="toggle ${p.is_private ? 'on' : ''}" data-a="sotg" id="so_priv" aria-pressed="${!!p.is_private}" aria-label="Perfil privado"></button></div>
     <div class="row between"><div><h3>Mostrar series y pesos</h3><div class="xs mut">Al abrir tus entrenos se ven los pesos y repeticiones de cada serie.</div></div><button class="toggle ${soShowSets() ? 'on' : ''}" data-a="sotg" id="so_sets" aria-pressed="${soShowSets()}" aria-label="Mostrar series y pesos"></button></div>
+    <div class="row between"><div><h3>Notificaciones en el móvil</h3><div class="xs mut">Te avisa cuando te siguen, comentan, mencionan o escriben${isIOS() ? ' (en iPhone, con MAGMA en la pantalla de inicio)' : ''}.</div></div><button class="toggle ${load('magma_push') === 'si' ? 'on' : ''}" data-a="sotg" id="so_push" aria-pressed="${load('magma_push') === 'si'}" aria-label="Notificaciones en el móvil"></button></div>
     <div class="row between"><div><h3>Aparecer a gente cercana</h3><div class="xs mut">Usa tu zona aproximada (unos 10 km). Nadie ve tu ubicación.</div></div><button class="toggle ${p.show_nearby ? 'on' : ''}" data-a="sotg" id="so_near" aria-pressed="${!!p.show_nearby}" aria-label="Aparecer a gente cercana"></button></div>
   </div>`;
 }
@@ -2772,8 +2893,10 @@ async function soSaveProfile(create) {
     else soQ(await sb.from('profiles').update(p).eq('id', id));
     S.so.me = soQ(await sb.from('profiles').select('*').eq('id', id).single());
     await soGeo(p.show_nearby);
+    if (p.gym) { try { await soJoinGymByName(p.gym, p.city); } catch (e) {} } else if (S.so.myGym) { await sb.from('gym_members').delete().eq('user_id', id); S.so.myGym = null; }
+    const pu = $('#so_push'); if (pu) { if (pu.classList.contains('on') && load('magma_push') !== 'si') { if (!await soPushEnable(true)) toast('No se pudieron activar las notificaciones en este móvil', true); } else if (!pu.classList.contains('on') && load('magma_push') === 'si') await soPushDisable(); }
     await soSync();
-    S.so.err = ''; S.so.sug = null; close(); render();
+    S.so.err = ''; S.so.sug = null; close(); render(); if (create) soAfterMe();
     toast(create ? '¡Perfil creado! Sigue a tus amigos' : 'Perfil actualizado');
   } catch (e) { const m = /duplicate|unique/i.test(soErr(e)) ? 'Ese nombre de usuario ya está cogido. Prueba otro.' : soErr(e); if (create) { S.so.err = m; render(); } else toast(m, true); }
   finally { busy(false); }
@@ -2816,34 +2939,6 @@ async function soLoadNet() {
     S.so.net = { ing: ing.filter(x => x.p).map(x => ({ ...x.p, status: x.status })), ers: ers.map(x => x.p).filter(Boolean) };
   } catch (e) { S.so.net = { ing: [], ers: [] }; }
   finally { S.so._ln = false; if (S.view === 'social' || S.view === 'perfil') render(); }
-}
-/* Notificaciones: solicitudes, nuevos seguidores, 🔥 y comentarios en tus entrenos */
-async function soLoadNotif() {
-  if (S.so._lno) return; S.so._lno = true;
-  try { const sb = await sbLoad(), me = S.so.me.id, PR = 'profiles!reactions_user_id_fkey(username,name,avatar_url)', PC = 'profiles!comments_user_id_fkey(username,name,avatar_url)';
-    const req = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'pending'));
-    const fol = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'accepted').order('created_at', { ascending: false }).limit(20));
-    const lk = soQ(await sb.from('reactions').select(`created_at,user_id,activity_id,${PR},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
-    const cm = soQ(await sb.from('comments').select(`id,body,created_at,user_id,activity_id,${PC},activities!inner(user_id,data)`).eq('activities.user_id', me).neq('user_id', me).order('created_at', { ascending: false }).limit(30));
-    S.so.notif = { req: req.filter(x => x.p), items: [
-      ...fol.filter(x => x.p).map(x => ({ t: 'fol', at: x.created_at, p: x.p, id: x.follower })),
-      ...lk.map(x => ({ t: 'like', at: x.created_at, p: x.profiles || {}, id: x.user_id, act: x.activity_id, d: (x.activities || {}).data || {} })),
-      ...cm.map(x => ({ t: 'com', at: x.created_at, p: x.profiles || {}, id: x.user_id, act: x.activity_id, d: (x.activities || {}).data || {}, body: x.body }))
-    ].sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 50) };
-  } catch (e) { S.so.notif = { req: [], items: [] }; }
-  finally { S.so._lno = false; if (S.view === 'social') render(); }
-}
-function soUnseen() { const n = S.so.notif; if (!n) return 0; const seen = load('magma_so_seen') || ''; return n.req.length + n.items.filter(x => String(x.at) > seen).length; }
-function vSoNotif() {
-  const n = S.so.notif; if (!n) soLoadNotif();
-  const seen = load('magma_so_seen') || ''; setTimeout(() => store('magma_so_seen', new Date().toISOString()), 1500);
-  const txt = x => x.t === 'fol' ? 'ha empezado a seguirte' : x.t === 'like' ? `le ha dado 🔥 a tu entreno <b>${esc(x.d.dia || '')}</b>` : `ha comentado en <b>${esc(x.d.dia || '')}</b>: “${esc(String(x.body).slice(0, 80))}”`;
-  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Notificaciones</b><span style="width:70px"></span></div>
-    ${!n ? '<p class="mut">Cargando…</p>' : `
-    ${n.req.length ? `<div class="sec-t">Solicitudes para seguirte (${n.req.length})</div>${n.req.map(r => soUserRow(r.p, `<div class="soreq"><button class="mini" data-a="sorej" data-id="${r.follower}">Rechazar</button><button class="mini hot" data-a="soacc" data-id="${r.follower}">Aceptar</button></div>`)).join('')}` : ''}
-    ${n.items.length ? `<div class="glass sonot">${n.items.map(x => `<button class="sonot-r ${String(x.at) > seen ? 'new' : ''}" data-a="${x.act ? 'sodetid' : 'soprof'}" data-id="${x.act || x.id}">${soAv(x.p, 38)}<span class="grow"><b>${esc(x.p.name || '')}</b> ${txt(x)}<span class="xs mut" style="display:block">${soAgo(x.at)}</span></span></button>`).join('')}</div>`
-      : !n.req.length ? '<div class="glass pad empty"><p class="mut">No tienes notificaciones todavía.</p></div>' : ''}`}
-    <div style="height:20px"></div></div>`;
 }
 /* Buscar personas */
 function vSoSearch() {
@@ -2888,7 +2983,7 @@ async function soLoadBoard() {
   try { const sb = await sbLoad(), me = S.so.me.id;
     const ids = [me, ...soQ(await sb.from('follows').select('following').eq('follower', me).eq('status', 'accepted')).map(x => x.following)];
     const ps = soQ(await sb.from('profiles').select(SOCOLS).in('id', ids));
-    const st = soQ(await sb.from('profile_stats').select('id,workouts_week,streak').in('id', ids));
+    const st = soQ(await sb.from('profile_stats').select('id,workouts_week,streak,extra').in('id', ids));
     S.so.board = ps.map(p => ({ ...p, st: st.find(s => s.id === p.id) || {} }));
   } catch (e) { S.so.board = []; }
   finally { S.so._lb = false; if (S.view === 'social') render(); }
@@ -2896,9 +2991,8 @@ async function soLoadBoard() {
 function soBoardHtml() {
   const b = S.so.board; if (!b) { soLoadBoard(); return '<p class="mut">Cargando…</p>'; }
   if (b.length < 2) return '<p class="mut sm">Sigue a tus amigos para competir con ellos.</p>';
-  const by = S.so.bk || 'level', rows = b.slice().sort((x, y) => by === 'level' ? y.level - x.level : by === 'week' ? (y.st.workouts_week || 0) - (x.st.workouts_week || 0) : (y.st.streak || 0) - (x.st.streak || 0));
-  return `<div class="chips sorngc" style="margin-bottom:8px">${[['level', 'Rango'], ['week', 'Esta semana'], ['streak', 'Racha']].map(([k, l]) => `<button class="chip ${by === k ? 'on' : ''}" data-a="sobk" data-k="${k}">${l}</button>`).join('')}</div>
-    <div class="glass soboard">${rows.map((p, i) => `<button class="soboard-r ${p.id === S.so.me.id ? 'me' : ''}" data-a="soprof" data-id="${p.id}"><span class="pos">${i + 1}</span>${soAv(p, 34)}<span class="grow nm">${esc(p.name)}</span>${by === 'level' ? soRank(p) : `<b>${by === 'week' ? (p.st.workouts_week ?? '—') + ' entrenos' : (p.st.streak ?? '—') + ' sem.'}</b>`}</button>`).join('')}</div>`;
+  const st = b.map(p => ({ id: p.id, ...p.st })), exs = [...new Set(st.flatMap(s => Object.keys((s.extra && s.extra.best) || {})))].sort();
+  return soBoardPicker('fr', exs) + soBoardRows(b, st, S.so.frBy || 'level', S.so.frEx || exs[0]);
 }
 
 /* ---------- Detalle del entreno + comentarios ---------- */
@@ -2912,24 +3006,31 @@ async function soDetail(id) {
   const a = soFind(id); if (!a) return;
   const d = a.data || {}, p = a.profiles || {}, me = S.so.sess && S.so.sess.user.id;
   const draw = cs => sheet(`<div class="row" style="gap:10px"><button class="soav-btn" data-a="soprof" data-id="${a.user_id}">${soAv(p, 40)}</button><div class="grow"><b>${esc(p.name || '')}</b><div class="xs mut">${soAgo(a.created_at)}</div></div></div>
-    <h2 style="margin:12px 0 0;color:${esc(d.color || 'var(--c)')}">${esc(d.dia)}</h2>${d.nota ? `<p class="sm">${esc(d.nota)}</p>` : ''}
+    ${a.kind === 'post' ? `<div class="sopost" style="margin-top:10px">${soTxt(d.texto)}</div>${soMediaHtml(a)}` : `<h2 style="margin:12px 0 0;color:${esc(d.color || 'var(--c)')}">${esc(d.dia)}</h2>${d.nota ? `<p class="sm">${soTxt(d.nota)}</p>` : ''}${soMediaHtml(a)}
     <div class="sostats"><div><span>Tiempo</span><b>${soMin(d.min)}</b></div><div><span>Volumen</span><b>${d.vol ? soVol(d.vol) : '—'}</b></div><div><span>Series</span><b>${d.series}</b></div></div>
     ${d.mus && Object.keys(d.mus).length ? `<div class="sec-t">Reparto muscular</div><div class="somsplit">${Object.entries(d.mus).sort((x, y) => y[1] - x[1]).map(([g, n]) => `<div><span>${esc(g)}</span><i style="width:${Math.round(n / Math.max(...Object.values(d.mus)) * 100)}%"></i><b>${n}</b></div>`).join('')}</div>` : ''}
     ${(d.prs || []).length ? `<div class="soprs" style="margin-top:10px">${d.prs.map(x => `<span>🏆 ${esc(x.ex)}: ${esc(x.v)}</span>`).join('')}</div>` : ''}
     <div class="sec-t">Ejercicios</div>
     <div class="sodet">${(d.ex || []).map(e => `<div class="sodex"><b>${esc(e.n)}</b>${d.sets !== false ? `<ol>${e.s.map((s, k) => `<li><span class="sn">${TSET[s[2]] || (e.s.slice(0, k + 1).filter(z => z[2] !== 'w').length)}</span>${s[0] ? kg(s[0]) + ' kg × ' : ''}${s[1]} reps</li>`).join('')}</ol>` : `<div class="xs mut">${e.s.length} series</div>`}</div>`).join('') || (d.ejs || []).map(x => `<div class="sodex"><b>${esc(x)}</b></div>`).join('')}</div>
-    <div class="sec-t">Comentarios</div>
-    <div class="socoms">${cs == null ? '<p class="mut sm">Cargando…</p>' : cs.length ? cs.map(c => `<div class="socom">${soAv(c.profiles || {}, 30)}<div class="grow"><b>${esc((c.profiles || {}).name || '')}</b> <span class="xs mut">${soAgo(c.created_at)}</span><div class="sm">${esc(c.body)}</div>${S.so.me ? `<button class="lnkb xs mut" data-a="soreply" data-u="${esc((c.profiles || {}).username || '')}">Responder</button>` : ''}</div>${c.user_id === me || a.user_id === me ? `<button class="mini ic" data-a="socdel" data-id="${c.id}" data-act="${a.id}" aria-label="Borrar comentario">${ICX}</button>` : ''}</div>`).join('') : '<p class="mut sm">Sé el primero en comentar.</p>'}</div>
-    ${S.so.me ? `<div class="row" style="gap:8px;margin-top:10px"><input class="field grow" id="socin" maxlength="500" placeholder="Escribe un comentario" aria-label="Comentario"><button class="btn hot sm" data-a="socsend" data-id="${a.id}">Enviar</button></div>` : ''}
-    <div class="acts"><button class="btn ghost" data-a="soshareact" data-id="${a.id}">Compartir</button><button class="btn hot" data-a="close">Cerrar</button></div>`);
-  draw(null);
-  try { const sb = await sbLoad(); const cs = soQ(await sb.from('comments').select('id,body,created_at,user_id,profiles!comments_user_id_fkey(username,name,avatar_url)').eq('activity_id', +id).order('created_at', { ascending: true }).limit(100));
-    a.comments = [{ count: cs.length }]; if ($('#scrim')) draw(cs); }
+    `}<div class="sec-t">Comentarios</div>
+    <div class="socoms">${cs == null ? '<p class="mut sm">Cargando…</p>' : cs.length ? soThread(cs, a, me) : '<p class="mut sm">Sé el primero en comentar.</p>'}</div>
+    ${S.so.me ? `<div class="row" style="gap:8px;margin-top:10px"><input class="field grow" id="socin" maxlength="500" placeholder="${S.so.replyTo ? 'Respondiendo…' : 'Escribe un comentario'}" aria-label="Comentario"><button class="btn hot sm" data-a="socsend" data-id="${a.id}">Enviar</button></div>${S.so.replyTo ? `<button class="lnkb xs mut" data-a="soreplyx">Cancelar respuesta</button>` : ''}` : ''}
+    <div class="acts"><button class="btn ghost" data-a="soactmenu" data-id="${a.id}">Opciones</button><button class="btn hot" data-a="close">Cerrar</button></div>`);
+  S.so.redrawDetail = draw; draw(S.so.lastComs && S.so.lastComs.id === id ? S.so.lastComs.cs : null); soNeedUrls([a]);
+  try { const sb = await sbLoad(); const cs = soQ(await sb.from('comments').select('id,body,created_at,user_id,parent_id,profiles!comments_user_id_fkey(username,name,avatar_url),comment_reactions(user_id)').eq('activity_id', +id).order('created_at', { ascending: true }).limit(200));
+    a.comments = [{ count: cs.length }]; S.so.lastComs = { id, cs }; if ($('#scrim')) { draw(cs); soPaintMedia(); } }
   catch (e) { toast(soErr(e), true); }
+}
+function soThread(cs, a, me) {
+  const one = (c, sub) => { const fired = (c.comment_reactions || []).some(r => r.user_id === me), nf = (c.comment_reactions || []).length;
+    return `<div class="socom ${sub ? 'sub' : ''}">${soAv(c.profiles || {}, sub ? 24 : 30)}<div class="grow"><b>${esc((c.profiles || {}).name || '')}</b> <span class="xs mut">${soAgo(c.created_at)}</span><div class="sm">${soTxt(c.body)}</div>
+      ${S.so.me ? `<div class="row" style="gap:12px;margin-top:2px"><button class="lnkb xs ${fired ? 'sofired' : 'mut'}" data-a="socfire" data-id="${c.id}" data-act="${a.id}">🔥${nf ? ' ' + nf : ''}</button><button class="lnkb xs mut" data-a="soreply" data-id="${sub ? c.parent_id : c.id}" data-u="${esc((c.profiles || {}).username || '')}">Responder</button></div>` : ''}</div>
+      ${c.user_id === me || a.user_id === me || S.so.admin ? `<button class="mini ic" data-a="socdel" data-id="${c.id}" data-act="${a.id}" aria-label="Borrar comentario">${ICX}</button>` : ''}</div>`; };
+  return cs.filter(c => !c.parent_id).map(c => one(c) + cs.filter(r => r.parent_id === c.id).map(r => one(r, true)).join('')).join('');
 }
 async function soComment(id) {
   const inp = $('#socin'), body = inp ? inp.value.trim() : ''; if (!body) return;
-  try { const sb = await sbLoad(); soQ(await sb.from('comments').insert({ activity_id: +id, body })); await soDetail(id); render(); }
+  try { const sb = await sbLoad(); soQ(await sb.from('comments').insert({ activity_id: +id, body, parent_id: S.so.replyTo || null })); S.so.replyTo = null; await soDetail(id); render(); }
   catch (e) { toast(soErr(e), true); }
 }
 async function soCommDel(cid, aid) {
@@ -2960,8 +3061,10 @@ async function soOpen(id) {
     let mutual = [];
     if (me && me !== id) { const mine = soQ(await sb.from('follows').select('following').eq('follower', me).eq('status', 'accepted')).map(x => x.following);
       if (mine.length) mutual = soQ(await sb.from('follows').select(`p:profiles!follows_follower_fkey(id,name,username,avatar_url)`).eq('following', id).eq('status', 'accepted').in('follower', mine).limit(3)).map(x => x.p).filter(Boolean); }
-    const acts = st ? soQ(await sb.from('activities').select(SOACT).eq('user_id', id).order('created_at', { ascending: false }).limit(10)) : [];
-    S.so.prof = { p, st, rel: rel && rel.status, ers: ers.count || 0, ing: ing.count || 0, mutual, acts };
+    const acts = st ? soQ(await sb.from('activities').select(SOACT).eq('user_id', id).order('created_at', { ascending: false }).limit(15)) : [];
+    const gm = soQ(await sb.from('gym_members').select('g:gyms(id,name,city)').eq('user_id', id).maybeSingle());
+    const sub = me && me !== id ? !!soQ(await sb.from('workout_subs').select('target').eq('target', id).maybeSingle()) : false;
+    S.so.prof = { p, st, rel: rel && rel.status, ers: ers.count || 0, ing: ing.count || 0, mutual, acts, gym: gm && gm.g, sub }; soNeedUrls(acts);
   } catch (e) { S.so.prof = { err: soErr(e) }; }
   finally { if (S.so.view === id && S.view === 'social') render(); }
 }
@@ -2993,6 +3096,7 @@ function vSoProfile() {
     : P.rel === 'accepted' ? `<button class="btn ghost block" data-a="sounf" data-id="${p.id}">Siguiendo</button>`
     : P.rel === 'pending' ? `<button class="btn ghost block" data-a="sounf" data-id="${p.id}">Solicitado</button>`
     : `<button class="btn hot block" data-a="sofol" data-id="${p.id}">Seguir</button>`;
+  const msgBtn = !self && S.so.me ? `<button class="btn ghost" data-a="sodm" data-id="${p.id}">Mensaje</button>` : '';
   const ranks = st ? RK_GROUPS.map(g => { const x = st.ranks[g]; const rr = rankOf(x ? x.s : 0); rr.div = x ? (String(x.r).split(' ')[1] || '') : rr.div; return `<div class="somus" style="--rc:${rr.color}">${emblem(rr, 26)}<b>${esc(g)}</b><span>${x ? esc(x.r) : '—'}</span></div>`; }).join('') : '';
   return `<div class="narrow">${back}
     <div class="glass pad sohp"><div class="row" style="gap:14px">${soAv(p, 76)}<div class="grow" style="min-width:0"><h1>${esc(p.name)}</h1>
@@ -3000,13 +3104,14 @@ function vSoProfile() {
       ${p.bio ? `<p class="sm" style="margin:12px 0 0">${esc(p.bio)}</p>` : ''}
       ${p.gym || p.city ? `<div class="xs mut" style="margin-top:4px">${esc([p.gym, p.city].filter(Boolean).join(' · '))}</div>` : ''}
       <div class="sorank big" style="--rc:${r.color};margin-top:10px">${emblem(r, 24)} ${esc(p.rank_label || rkLabel(r))}${p.is_private ? ' <span class="xs mut">· 🔒 Privado</span>' : ''}</div>
-      <div style="margin-top:12px">${btn}</div>
+      <div class="btn-row" style="margin-top:12px">${btn}${msgBtn}</div>${P.gym ? `<button class="lnkb xs mut" data-a="sogym" data-id="${P.gym.id}" style="margin-top:8px">🏋️ ${esc(P.gym.name)}</button>` : ''}
       ${P.mutual && P.mutual.length ? `<div class="somut">${P.mutual.map(m => soAv(m, 22)).join('')}<span class="xs mut">Le sigue${P.mutual.length > 1 ? 'n' : ''} ${P.mutual.map(m => esc(m.name.split(' ')[0])).join(', ')}</span></div>` : ''}</div>
     ${!st ? `<div class="glass pad empty" style="margin-top:12px"><h3>🔒 Este perfil es privado</h3><p class="mut sm">Sigue a ${esc(p.name)} para ver sus entrenos cuando acepte tu solicitud.</p></div>` : `
       ${soGraph(st.extra && st.extra.w || (st.ranks && st.ranks._w))}
       ${!self && S.so.me ? soCompareHtml(st) : ''}
       <div class="sec-t">Rangos por músculo</div><div class="somusg">${ranks}</div>
       ${(st.prs || []).length ? `<div class="sec-t">Mejores marcas</div><div class="glass pad">${st.prs.map(x => `<div class="row between soprrow"><span>${esc(x.ex)}</span><b>${x.kg ? kg(x.kg) + ' kg × ' : ''}${x.reps}</b></div>`).join('')}</div>` : ''}
+      ${(st.extra && st.extra.logros || []).length ? `<div class="sec-t">Logros (${st.extra.logros.length})</div><div class="sologros">${st.extra.logros.map(l => `<span title="${esc(l[1])}"><i>${l[0]}</i>${esc(l[1])}</span>`).join('')}</div>` : ''}
       ${soRoutinesHtml(st, self)}
       <div class="sec-t" id="soworks">Entrenos</div>${P.acts.length ? P.acts.map(soActItem).join('') : '<p class="mut sm">Todavía no ha compartido entrenos.</p>'}`}
     <div style="height:20px"></div></div>`;
@@ -3035,8 +3140,10 @@ async function soAct(a, el) {
       if (mine) { soQ(await sb.from('reactions').delete().eq('activity_id', +id).eq('user_id', me)); it.reactions = it.reactions.filter(r => r.user_id !== me); }
       else { soQ(await sb.from('reactions').insert({ activity_id: +id })); (it.reactions = it.reactions || []).push({ user_id: me }); }
       render(); }
-    if (a === 'somore') { const P = S.so.prof; sheet(`<h2>Opciones</h2><div class="stack" style="margin-top:12px">${P && P.rel ? `<button class="btn ghost block" data-a="sounf" data-id="${id}">Dejar de seguir</button>` : ''}<button class="btn ghost block" data-a="soreport" data-id="${id}">Denunciar</button><button class="btn ghost block" data-a="soblock" data-id="${id}">Bloquear</button><button class="btn ghost block" data-a="close">Cancelar</button></div>`); }
+    if (a === 'somore') { const P = S.so.prof; sheet(`<h2>Opciones</h2><div class="stack" style="margin-top:12px">${P && P.st ? `<button class="btn ghost block" data-a="sosub" data-id="${id}">${P.sub ? '🔕 No avisarme cuando entrene' : '🔔 Avisarme cuando entrene'}</button>` : ''}<button class="btn ghost block" data-a="sodm" data-id="${id}">Enviar mensaje</button>${(S.so.muted || []).includes(id) ? `<button class="btn ghost block" data-a="sounmute" data-id="${id}">Dejar de silenciar</button>` : `<button class="btn ghost block" data-a="somute" data-u="${id}">Silenciar</button>`}${P && P.rel ? `<button class="btn ghost block" data-a="sounf" data-id="${id}">Dejar de seguir</button>` : ''}<button class="btn ghost block" data-a="soreport" data-id="${id}">Denunciar</button><button class="btn ghost block" data-a="soblock" data-id="${id}">Bloquear</button><button class="btn ghost block" data-a="close">Cancelar</button></div>`); }
     if (a === 'soblock') { close(); if (!await ask({ title: 'Bloquear', text: 'No podrá ver tu perfil ni seguirte, y dejaréis de seguiros.', ok: 'Bloquear', danger: true })) return; soQ(await sb.from('blocks').insert({ blocker: me, blocked: id })); S.so.view = null; S.so.stack = []; S.so.net = S.so.sug = S.so.feed = S.so.comm = S.so.board = null; render(); toast('Bloqueado'); }
+    if (a === 'sosub') { close(); const P = S.so.prof; if (P.sub) soQ(await sb.from('workout_subs').delete().eq('target', id)); else soQ(await sb.from('workout_subs').insert({ target: id })); P.sub = !P.sub; toast(P.sub ? 'Te avisaremos cuando entrene' : 'Avisos desactivados'); if (P.sub && load('magma_push') !== 'si') soPushEnable(true); render(); }
+    if (a === 'sounmute') { close(); soQ(await sb.from('mutes').delete().eq('muted', id)); S.so.muted = (S.so.muted || []).filter(x => x !== id); toast('Ya no está silenciado'); render(); }
     if (a === 'soreport') { close(); const v = await ask({ title: 'Denunciar', text: 'Cuéntanos qué pasa. Lo revisaremos.', ok: 'Enviar', fields: [{ label: 'Motivo', value: '' }] }); if (!v) return; soQ(await sb.from('reports').insert({ reported: id, reason: String(v[0] || '').slice(0, 300) })); toast('Denuncia enviada. Gracias'); }
   } catch (e) { toast(soErr(e), true); }
 }
@@ -3077,12 +3184,15 @@ function soMyHead(a, br, av, avc) {
     ${me && me.bio ? `<p class="sm" style="margin:12px 0 0">${esc(me.bio)}</p>` : ''}
     ${a.gimnasio || (me && me.city) ? `<div class="xs mut" style="margin-top:4px">${esc([a.gimnasio || (me && me.gym), me && me.city].filter(Boolean).join(' · '))}</div>` : ''}
     <button class="rkpill" data-a="gorank" style="--rc:${br.color};margin-top:10px">${emblem(br, 22)} ${rkLabel(br)}</button>
+    ${me && (stats().n) ? `<div class="sologros sm" style="margin-top:10px">${LOGROS.filter(l => { try { return l[3](stats()); } catch (e) { return false; } }).slice(0, 8).map(l => `<span title="${esc(l[1])}"><i>${l[0]}</i>${esc(l[1])}</span>`).join('')}</div>` : ''}
     <div class="btn-row" style="margin-top:12px"><button class="btn ghost" data-a="${me ? 'soedit' : 'editprof'}">Editar perfil</button>${me ? '<button class="btn ghost" data-a="soshare">Compartir perfil</button>' : soOK() ? '<button class="btn hot" data-a="gosocial">Activar perfil social</button>' : ''}</div>
     </div>
   ${soGraph(soWeekRows(), true)}
   <div class="sec-t">Panel</div>
   <div class="sopanel"><button class="glass" data-a="gotab" data-v="progreso">📈<b>Estadísticas</b></button><button class="glass" data-a="gotab" data-v="progreso">🏋️<b>Ejercicios</b></button><button class="glass" data-a="goweight">📏<b>Medidas</b></button><button class="glass" data-a="gotab" data-v="historial">📅<b>Calendario</b></button></div>
-  <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-a="editprof">Datos personales</button><button class="btn ghost" data-a="appsettings">Ajustes de la app</button></div>`;
+  ${me ? `<div class="sopanel" style="margin-top:8px"><button class="glass" data-a="sosaved">🔖<b>Guardados</b></button><button class="glass" data-a="sopagego" data-p="chats">💬<b>Mensajes</b></button>${S.so.myGym ? `<button class="glass" data-a="sogym" data-id="${S.so.myGym.id}">🏋️<b>${esc(S.so.myGym.name)}</b></button>` : ''}<button class="glass" data-a="soqr">🔳<b>Mi código QR</b></button>${S.so.admin ? '<button class="glass" data-a="soadmin">🛡️<b>Moderación</b></button>' : ''}</div>` : ''}
+  <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-a="editprof">Datos personales</button><button class="btn ghost" data-a="appsettings">Ajustes de la app</button></div>
+  ${me && (S.so.me.live || S.w) ? '' : ''}`;
 }
 function soMyWorkouts() {
   const ss = S.ix.sesiones.slice(0, 10); if (!ss.length) return '';
@@ -3092,7 +3202,527 @@ function soMyWorkouts() {
       <div class="soexl">${ex.slice(0, 3).map(e => `<div><b>${e.k} series</b><span>${esc(e.n)}</span></div>`).join('')}${ex.length > 3 ? `<div class="mut xs">Ver ${ex.length - 3} ejercicio${ex.length - 3 === 1 ? '' : 's'} más</div>` : ''}</div></button></div>`; }).join('')}`;
 }
 
+
+/* =================== MAGMA social: módulos completos =================== */
+const soReady = () => soOK() && !!S.so.me;
+const ICCHAT = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+const ICDOTS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+const VIS = { public: ['🌍', 'Todos'], followers: ['👥', 'Seguidores'], private: ['🔒', 'Solo yo'] };
+const soVisDef = () => load('magma_so_vis') || 'public';
+
+/* ---------- Texto con @menciones enlazadas ---------- */
+const soTxt = s => esc(s || '').replace(/@([a-zA-Z0-9_.]{3,20})/g, (m, u) => `<button class="lnkb somention" data-a="sougo" data-u="${u.toLowerCase()}">@${u}</button>`).replace(/\n/g, '<br>');
+
+/* ---------- Fotos y vídeos ---------- */
+S.so.urls = {};
+async function soCompress(file) {
+  if (!/^image\//.test(file.type) || file.type === 'image/gif') return { blob: file, type: file.type, w: 0, h: 0 };
+  const bmp = await createImageBitmap(file).catch(() => null);
+  if (!bmp) return { blob: file, type: file.type, w: 0, h: 0 };
+  const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height)), w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .82));
+  return { blob, type: 'image/jpeg', w, h };
+}
+async function soUpload(files) {
+  const sb = await sbLoad(), uid = S.so.sess.user.id, out = [];
+  for (const f of files.slice(0, 6)) {
+    const isV = /^video\//.test(f.type);
+    if (isV && f.size > 25 * 1024 * 1024) { toast('El vídeo pasa de 25 MB y no se ha subido', true); continue; }
+    const c = isV ? { blob: f, type: f.type, w: 0, h: 0 } : await soCompress(f);
+    const ext = isV ? (f.type.split('/')[1] || 'mp4').replace('quicktime', 'mov') : 'jpg';
+    const path = `${uid}/${Date.now().toString(36)}-${rid()}.${ext}`;
+    const r = await sb.storage.from('media').upload(path, c.blob, { contentType: c.type, upsert: false });
+    if (r.error) { toast('No se pudo subir un archivo: ' + soErr(r.error), true); continue; }
+    out.push({ p: path, t: isV ? 'v' : 'i', w: c.w, h: c.h });
+  }
+  return out;
+}
+/* Pide enlaces temporales para las fotos de lo que hay en pantalla */
+let soUrlT = null;
+function soNeedUrls(acts) {
+  const need = []; (acts || []).forEach(a => (a.media || []).forEach(m => { const u = S.so.urls[m.p]; if (!u || u.exp < Date.now()) need.push(m.p); }));
+  if (!need.length) return;
+  need.forEach(p => S.so.urls[p] = { url: '', exp: Date.now() + 60000 });
+  clearTimeout(soUrlT);
+  soUrlT = setTimeout(async () => {
+    try { const sb = await sbLoad(), all = Object.entries(S.so.urls).filter(([, v]) => !v.url).map(([k]) => k);
+      for (let i = 0; i < all.length; i += 50) { const r = await sb.storage.from('media').createSignedUrls(all.slice(i, i + 50), 3600);
+        (r.data || []).forEach(x => { if (x.signedUrl) S.so.urls[x.path] = { url: x.signedUrl, exp: Date.now() + 3500e3 }; }); }
+      soPaintMedia();
+    } catch (e) {}
+  }, 60);
+}
+function soPaintMedia() { document.querySelectorAll('[data-mp]').forEach(el => { const u = S.so.urls[el.dataset.mp]; if (u && u.url && el.getAttribute('src') !== u.url) el.setAttribute('src', u.url); }); }
+function soMediaHtml(a) {
+  const m = a.media || []; if (!m.length) return '';
+  const src = x => { const u = S.so.urls[x.p]; return u && u.url ? ` src="${esc(u.url)}"` : ''; };
+  const it = x => x.t === 'v' ? `<video data-mp="${esc(x.p)}"${src(x)} controls playsinline preload="metadata"></video>` : `<img data-mp="${esc(x.p)}"${src(x)} alt="" loading="lazy" ${x.w ? `width="${x.w}" height="${x.h}"` : ''}>`;
+  return `<div class="somedia ${m.length > 1 ? 'multi' : ''}">${m.map(it).join('')}</div>${m.length > 1 ? `<div class="xs mut" style="text-align:center;margin-top:4px">${m.length} archivos · desliza</div>` : ''}`;
+}
+function soPickFiles(cb) {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*,video/*'; i.multiple = true;
+  i.onchange = () => cb([...i.files]); i.click();
+}
+function soThumbs(files) {
+  return files.map((f, k) => `<div class="sothumb">${/^video/.test(f.type) ? '<span>🎬</span>' : `<img src="${URL.createObjectURL(f)}" alt="">`}<button class="mini ic" data-a="sofrm" data-k="${k}" aria-label="Quitar">${ICX}</button></div>`).join('');
+}
+
+/* ---------- Guardar entreno con título, texto, fotos y visibilidad (como Hevy) ---------- */
+let soPubFiles = [];
+function soPublishAsk(w, pend) {
+  soPubFiles = [];
+  return new Promise(res => {
+    const draw = () => {
+      const v = ($('#sp_vis .chip.on') || {}).dataset ? $('#sp_vis .chip.on').dataset.vv : soVisDef();
+      const t = $('#sp_t') ? $('#sp_t').value : w.dia_nombre, n = $('#sp_n') ? $('#sp_n').value : (w.notas || '');
+      sheet(`<h2>Guardar entreno</h2>${pend ? `<p class="hint">Hay ${pend} series sin marcar y no se guardarán.</p>` : ''}
+        <div class="stack" style="margin-top:10px">
+          <div><label class="flabel" for="sp_t">Título</label><input class="field" id="sp_t" maxlength="60" value="${esc(t)}"></div>
+          <div><label class="flabel" for="sp_n">Descripción</label><textarea class="field" id="sp_n" rows="3" maxlength="280" placeholder="¿Qué tal ha ido? Puedes mencionar con @usuario">${esc(n)}</textarea></div>
+          <div><span class="flabel">Fotos o vídeo</span><div class="sothumbs">${soThumbs(soPubFiles)}<button class="sothumb add" data-a="sofadd" aria-label="Añadir fotos o vídeo">${ICPLUS}</button></div></div>
+          <div><span class="flabel">Quién lo ve</span><div class="chips sorngc" id="sp_vis">${Object.entries(VIS).map(([k, [ic, l]]) => `<button type="button" class="chip ${v === k ? 'on' : ''}" data-a="sovis" data-vv="${k}">${ic} ${l}</button>`).join('')}</div></div>
+        </div>
+        <div class="acts"><button class="btn ghost" id="sp_no">Seguir entrenando</button><button class="btn hot" id="sp_ok">Guardar</button></div>`);
+      $('#sp_no').onclick = () => { close(); res(null); };
+      $('#sp_ok').onclick = () => { const r = { title: $('#sp_t').value.trim() || w.dia_nombre, nota: $('#sp_n').value.trim(), vis: ($('#sp_vis .chip.on') || { dataset: { vv: 'public' } }).dataset.vv, files: soPubFiles.slice() }; store('magma_so_vis', r.vis); close(); res(r); };
+    };
+    soPubRedraw = draw; draw();
+  });
+}
+let soPubRedraw = null;
+
+/* ---------- Publicar sin entreno (foto de progreso, PR en vídeo…) ---------- */
+function soCompose(edit) {
+  if (!edit) soPubFiles = [];
+  const a = edit ? soFind(edit) : null, d = a ? a.data || {} : {};
+  const draw = () => {
+    const v = ($('#sp_vis .chip.on') || {}).dataset ? $('#sp_vis .chip.on').dataset.vv : (a ? a.visibility : soVisDef());
+    const tx = $('#sp_n') ? $('#sp_n').value : (a ? (d.texto || d.nota || '') : '');
+    sheet(`<h2>${a ? 'Editar publicación' : 'Nueva publicación'}</h2>
+      <div class="stack" style="margin-top:10px">
+        <div><label class="flabel" for="sp_n">${a && a.kind === 'workout' ? 'Descripción' : 'Texto'}</label><textarea class="field" id="sp_n" rows="4" maxlength="500" placeholder="Foto de progreso, un PR, una duda… Menciona con @usuario">${esc(tx)}</textarea></div>
+        ${a ? '' : `<div><span class="flabel">Fotos o vídeo</span><div class="sothumbs">${soThumbs(soPubFiles)}<button class="sothumb add" data-a="sofadd" aria-label="Añadir fotos o vídeo">${ICPLUS}</button></div></div>`}
+        <div><span class="flabel">Quién lo ve</span><div class="chips sorngc" id="sp_vis">${Object.entries(VIS).map(([k, [ic, l]]) => `<button type="button" class="chip ${v === k ? 'on' : ''}" data-a="sovis" data-vv="${k}">${ic} ${l}</button>`).join('')}</div></div>
+      </div>
+      <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="${a ? 'soupd' : 'sopost'}" ${a ? `data-id="${a.id}"` : ''}>${a ? 'Guardar' : 'Publicar'}</button></div>`);
+  };
+  soPubRedraw = draw; draw();
+}
+async function soPost() {
+  const tx = $('#sp_n').value.trim(), vis = ($('#sp_vis .chip.on') || { dataset: { vv: 'public' } }).dataset.vv, files = soPubFiles.slice();
+  if (!tx && !files.length) return toast('Escribe algo o añade una foto', true);
+  busy(true);
+  try { const sb = await sbLoad(), media = files.length ? await soUpload(files) : [];
+    soQ(await sb.from('activities').insert({ kind: 'post', visibility: vis, media, data: { texto: tx.slice(0, 500) } }));
+    store('magma_so_vis', vis); close(); S.so.feed = null; S.so.feedKind = 'home'; S.view = 'social'; S.so.view = null; S.so.page = null; render(); toast('Publicado');
+  } catch (e) { toast(soErr(e), true); } finally { busy(false); }
+}
+async function soUpdate(id) {
+  const a = soFind(id); if (!a) return;
+  const tx = $('#sp_n').value.trim(), vis = ($('#sp_vis .chip.on') || { dataset: { vv: a.visibility } }).dataset.vv;
+  try { const sb = await sbLoad(), data = { ...a.data }; if (a.kind === 'workout') data.nota = tx.slice(0, 280); else data.texto = tx.slice(0, 500);
+    soQ(await sb.from('activities').update({ data, visibility: vis, updated_at: new Date().toISOString() }).eq('id', a.id));
+    a.data = data; a.visibility = vis; close(); render(); toast('Publicación actualizada');
+  } catch (e) { toast(soErr(e), true); }
+}
+async function soDelAct(id) {
+  const a = soFind(id); if (!a) return;
+  if (!await ask({ title: 'Borrar publicación', text: 'Se borrará de Social con sus fotos, comentarios y 🔥. Tu entreno sigue en tu hoja de Google.', ok: 'Borrar', danger: true })) return;
+  try { const sb = await sbLoad();
+    if ((a.media || []).length) await sb.storage.from('media').remove(a.media.map(m => m.p));
+    soQ(await sb.from('activities').delete().eq('id', a.id));
+    ['feed', 'comm'].forEach(k => { if (S.so[k]) S.so[k] = S.so[k].filter(x => x.id !== a.id); });
+    if (S.so.prof && S.so.prof.acts) S.so.prof.acts = S.so.prof.acts.filter(x => x.id !== a.id);
+    close(); render(); toast('Publicación borrada');
+  } catch (e) { toast(soErr(e), true); }
+}
+/* Menú ⋯ de una publicación */
+function soActMenu(id) {
+  const a = soFind(id); if (!a) return; const me = S.so.me && S.so.me.id, mine = a.user_id === me, saved = (S.so.saved || []).includes(a.id);
+  const b = (act, l, extra = '') => `<button class="btn ghost block" data-a="${act}" data-id="${a.id}" ${extra}>${l}</button>`;
+  sheet(`<h2>Opciones</h2><div class="stack" style="margin-top:12px">
+    ${b('sosave1', saved ? 'Quitar de guardados' : 'Guardar')}
+    ${a.kind === 'workout' && (a.data.ex || []).length ? b('socopyw', 'Copiar como rutina') : ''}
+    ${b('sosendact', 'Enviar por mensaje')}${a.kind === 'workout' ? b('socard', 'Compartir como imagen') : ''}
+    ${mine ? b('soeditact', 'Editar') + b('sodelact', 'Borrar') : b('somute', 'Silenciar a ' + esc((a.profiles || {}).name || 'esta persona'), `data-u="${a.user_id}"`) + b('soreportact', 'Denunciar publicación', `data-u="${a.user_id}"`)}
+    ${S.so.admin && !mine ? b('sodelact', 'Borrar (moderación)') : ''}
+    <button class="btn ghost block" data-a="close">Cancelar</button></div>`);
+}
+/* Guardados */
+async function soLoadSaved() { try { const sb = await sbLoad(); S.so.saved = soQ(await sb.from('bookmarks').select('activity_id')).map(x => x.activity_id); } catch (e) { S.so.saved = []; } }
+async function soToggleSave(id) {
+  const sb = await sbLoad(); id = +id; const on = (S.so.saved || []).includes(id);
+  try { if (on) soQ(await sb.from('bookmarks').delete().eq('activity_id', id)); else soQ(await sb.from('bookmarks').insert({ activity_id: id }));
+    S.so.saved = on ? S.so.saved.filter(x => x !== id) : [...(S.so.saved || []), id]; close(); toast(on ? 'Quitado de guardados' : 'Guardado'); } catch (e) { toast(soErr(e), true); }
+}
+async function soOpenSaved() {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list }); S.so.page = 'saved'; S.so.view = null; S.so.savedActs = null; S.view = 'social'; render();
+  try { const sb = await sbLoad(); await soLoadSaved(); S.so.savedActs = S.so.saved.length ? soQ(await sb.from('activities').select(SOACT).in('id', S.so.saved).order('created_at', { ascending: false })) : []; S.so.extraActs = S.so.savedActs; }
+  catch (e) { S.so.savedActs = []; } render();
+}
+function vSoSaved() {
+  const L = S.so.savedActs; soNeedUrls(L);
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Guardados</b><span style="width:70px"></span></div>
+    ${!L ? '<p class="mut">Cargando…</p>' : L.length ? L.map(soActItem).join('') : '<div class="glass pad empty"><p class="mut">Aún no has guardado nada. Usa ⋯ en un entreno para guardarlo.</p></div>'}</div>`;
+}
+/* Copiar el entreno de otro como rutina */
+async function soCopyWorkout(id) {
+  const a = soFind(id); if (!a) return; const d = a.data || {};
+  close(); if (!await ask({ title: 'Copiar como rutina', text: `Se creará la rutina "${d.dia}" con ${(d.ex || []).length} ejercicios y sus series. Luego podrás elegir sus días.`, ok: 'Copiar' })) return;
+  const rd = draftFrom(), byName = n => Object.values(S.ix.ej).find(e => String(e.nombre).toLowerCase() === String(n).toLowerCase());
+  const items = (d.ex || []).map(e => { let id2 = (byName(e.n) || {}).id;
+    if (!id2) { const nu = rd.nuevos.find(x => x.nombre === e.n); id2 = nu ? nu.id : 'e_' + rid(); if (!nu) rd.nuevos.push({ id: id2, nombre: e.n, grupo: 'Pecho', secundario: '', equipo: '', salto: '', notas: '' }); }
+    return { uid: rid(), ejercicio_id: id2, descanso_seg: AJ().descanso, nota: '', sets: e.s.map(s => ({ tipo: s[2] || 'n', peso: s[0] ? String(s[0]) : '', reps: s[1] ? String(s[1]) : '' })) }; });
+  rd.dias.push({ id: 'd_' + rid(), nombre: String(d.dia).slice(0, 40), color: d.color || PALETA[rd.dias.length % PALETA.length], semana: [], items });
+  await saveRutina(rd, `"${d.dia}" copiada a tus rutinas. Elige sus días en Rutinas`);
+}
+async function soMute(u) {
+  close(); if (!await ask({ title: 'Silenciar', text: 'Dejarás de ver sus publicaciones en tu inicio y no te llegarán sus avisos. No se entera y podéis seguir siguiéndoos.', ok: 'Silenciar' })) return;
+  try { const sb = await sbLoad(); soQ(await sb.from('mutes').insert({ muted: u })); (S.so.muted = S.so.muted || []).push(u); render(); toast('Silenciado'); } catch (e) { toast(soErr(e), true); }
+}
+async function soLoadMutes() { try { const sb = await sbLoad(); S.so.muted = soQ(await sb.from('mutes').select('muted')).map(x => x.muted); } catch (e) { S.so.muted = []; } }
+async function soReportAct(id, u) {
+  close(); const v = await ask({ title: 'Denunciar publicación', text: 'Cuéntanos qué pasa. Lo revisaremos.', ok: 'Enviar', fields: [{ label: 'Motivo', value: '' }] }); if (!v) return;
+  try { const sb = await sbLoad(); soQ(await sb.from('reports').insert({ reported: u, activity_id: +id, reason: String(v[0] || '').slice(0, 300) })); toast('Denuncia enviada. Gracias'); } catch (e) { toast(soErr(e), true); }
+}
+
+/* ---------- Notificaciones (tabla propia, en tiempo real) ---------- */
+const NOTXT = { follow: 'ha empezado a seguirte', follow_request: 'quiere seguirte', follow_accepted: 'ha aceptado tu solicitud', fire: 'le ha dado 🔥 a tu publicación', comment: 'ha comentado', reply: 'ha respondido a tu comentario', comment_fire: 'le ha dado 🔥 a tu comentario', mention: 'te ha mencionado', workout: 'ha terminado un entreno', post: 'ha publicado algo nuevo' };
+async function soLoadNotif() {
+  if (S.so._lno) return; S.so._lno = true;
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    const req = soQ(await sb.from('follows').select(`created_at,follower,p:profiles!follows_follower_fkey(${SOCOLS})`).eq('following', me).eq('status', 'pending'));
+    const items = soQ(await sb.from('notifications').select('id,kind,actor,activity_id,comment_id,data,read,created_at,p:profiles!notifications_actor_fkey(id,name,username,avatar_url)').neq('kind', 'message').order('created_at', { ascending: false }).limit(60));
+    S.so.notif = { req: req.filter(x => x.p), items: items.filter(x => x.kind !== 'follow_request') };
+  } catch (e) { S.so.notif = { req: [], items: [] }; }
+  finally { S.so._lno = false; if (S.view === 'social') render(); }
+}
+function soUnseen() { const n = S.so.notif; if (!n) return 0; return n.req.length + n.items.filter(x => !x.read).length; }
+function vSoNotif() {
+  const n = S.so.notif; if (!n) soLoadNotif();
+  if (n && n.items.some(x => !x.read)) setTimeout(async () => { try { const sb = await sbLoad(); await sb.from('notifications').update({ read: true }).eq('read', false).neq('kind', 'message'); n.items.forEach(x => x.read = true); } catch (e) {} }, 1500);
+  const txt = x => `${NOTXT[x.kind] || ''}${x.data && x.data.body ? `: “${esc(String(x.data.body).slice(0, 80))}”` : ''}`;
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Notificaciones</b><span style="width:70px"></span></div>
+    ${!n ? '<p class="mut">Cargando…</p>' : `
+    ${n.req.length ? `<div class="sec-t">Solicitudes para seguirte (${n.req.length})</div>${n.req.map(r => soUserRow(r.p, `<div class="soreq"><button class="mini" data-a="sorej" data-id="${r.follower}">Rechazar</button><button class="mini hot" data-a="soacc" data-id="${r.follower}">Aceptar</button></div>`)).join('')}` : ''}
+    ${n.items.length ? `<div class="glass sonot">${n.items.map(x => `<button class="sonot-r ${x.read ? '' : 'new'}" data-a="${x.activity_id ? 'sodetid' : 'soprof'}" data-id="${x.activity_id || x.actor}">${soAv(x.p || {}, 38)}<span class="grow"><b>${esc((x.p || {}).name || '')}</b> ${txt(x)}<span class="xs mut" style="display:block">${soAgo(x.created_at)}</span></span></button>`).join('')}</div>`
+      : !n.req.length ? '<div class="glass pad empty"><p class="mut">No tienes notificaciones todavía.</p></div>' : ''}`}
+    <div style="height:20px"></div></div>`;
+}
+/* Tiempo real: avisos y mensajes nuevos al momento */
+let soRT = null;
+async function soRealtime() {
+  if (soRT || !S.so.me) return;
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    soRT = sb.channel('magma-' + me)
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + me }, p => {
+        const r = p.new; if (r.kind === 'message') { S.so.chats = null; soLoadChats(); if (S.so.chat && S.so.chat.id === r.conv_id) soLoadMsgs(r.conv_id, true); return; }
+        S.so.notif = null; soLoadNotif();
+      })
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, p => { const r = p.new; if (S.so.chat && S.so.chat.id === r.conv_id) soLoadMsgs(r.conv_id, true); })
+      .subscribe();
+  } catch (e) { soRT = null; }
+}
+
+/* ---------- Mensajes ---------- */
+async function soLoadChats() {
+  if (S.so._lch) return; S.so._lch = true;
+  try { const sb = await sbLoad(); S.so.chats = soQ(await sb.rpc('my_conversations')); }
+  catch (e) { S.so.chats = []; }
+  finally { S.so._lch = false; if (S.view === 'social') render(); }
+}
+const soChatUnread = () => (S.so.chats || []).reduce((a, c) => a + (+c.unread || 0), 0);
+const soIsReq = c => !c.is_group && c.last_user && c.last_user !== S.so.me.id && !((S.so.net && S.so.net.ing) || []).some(p => p.status === 'accepted' && (c.members || []).some(m => m.id === p.id));
+function soChatName(c) { return c.is_group ? (c.title || 'Grupo') : ((c.members || [])[0] || {}).name || 'Chat'; }
+function vSoChats() {
+  if (!S.so.chats) soLoadChats(); if (!S.so.net) soLoadNet();
+  const all = S.so.chats || [], tab = S.so.chatTab || 'chats', reqs = all.filter(soIsReq), list = tab === 'req' ? reqs : all.filter(c => !soIsReq(c));
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Mensajes</b><button class="mini ic" data-a="sogroupnew" aria-label="Nuevo grupo">${ICPLUS}</button></div>
+    <div class="chips seg" style="margin-bottom:10px"><button class="chip ${tab === 'chats' ? 'on' : ''}" data-a="sochtab" data-k="chats">Chats</button><button class="chip ${tab === 'req' ? 'on' : ''}" data-a="sochtab" data-k="req">Solicitudes${reqs.length ? ` <span class="badge">${reqs.length}</span>` : ''}</button></div>
+    ${!S.so.chats ? '<p class="mut">Cargando…</p>' : list.length ? `<div class="glass sonot">${list.map(c => { const m = (c.members || [])[0] || {};
+      return `<button class="sonot-r ${+c.unread ? 'new' : ''}" data-a="sochat" data-id="${c.id}">${c.is_group ? `<span class="soav sogrp" style="width:44px;height:44px">👥</span>` : soAv(m, 44)}<span class="grow" style="min-width:0"><b>${esc(soChatName(c))}</b>${+c.unread ? ` <span class="badge">${c.unread}</span>` : ''}<span class="xs mut soclip">${c.last_body ? esc((c.last_user === S.so.me.id ? 'Tú: ' : '') + c.last_body) : 'Sin mensajes'} · ${soAgo(c.last_at)}</span></span></button>`; }).join('')}</div>`
+      : `<div class="glass pad empty"><p class="mut">${tab === 'req' ? 'No tienes solicitudes de mensaje.' : 'Aún no tienes chats. Abre un perfil y pulsa Mensaje, o crea un grupo con +.'}</p></div>`}
+    <div style="height:20px"></div></div>`;
+}
+async function soOpenChat(id) {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list }); S.so.page = 'chat'; S.so.view = null; S.view = 'social';
+  const c = (S.so.chats || []).find(x => x.id === id) || { id, members: [], is_group: false };
+  S.so.chat = { ...c, msgs: null }; render(); await soLoadMsgs(id); soRealtime();
+}
+async function soLoadMsgs(id, keepScroll) {
+  try { const sb = await sbLoad();
+    const rows = soQ(await sb.from('messages').select('id,body,created_at,user_id,activity_id,p:profiles!messages_user_id_fkey(name,username,avatar_url)').eq('conv_id', id).order('created_at', { ascending: false }).limit(80));
+    if (!S.so.chat || S.so.chat.id !== id) return;
+    S.so.chat.msgs = rows.reverse();
+    if (!(S.so.chat.members || []).length) { const all = soQ(await sb.rpc('my_conversations')); const c = all.find(x => x.id === id); if (c) Object.assign(S.so.chat, c); S.so.chats = all; }
+    sb.from('conversation_members').update({ last_read: new Date().toISOString() }).eq('conv_id', id).eq('user_id', S.so.me.id).then(() => { const c = (S.so.chats || []).find(x => x.id === id); if (c) c.unread = 0; });
+    if (S.view === 'social' && S.so.page === 'chat') { render(); const box = $('#somsgs'); if (box) box.scrollTop = box.scrollHeight; }
+  } catch (e) { toast(soErr(e), true); }
+}
+function vSoChat() {
+  const c = S.so.chat || {}, me = S.so.me.id, other = (c.members || [])[0] || {};
+  const head = c.is_group ? `<b class="sotitle-s">${esc(c.title || 'Grupo')}</b>` : `<button class="lnkb sochathead" data-a="soprof" data-id="${other.id || ''}">${soAv(other, 30)}<b>${esc(other.name || '')}</b></button>`;
+  return `<div class="narrow sochatv"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button>${head}${c.is_group ? `<button class="mini ic" data-a="sogroupadd" aria-label="Añadir al grupo">${ICPLUS}</button>` : '<span style="width:40px"></span>'}</div>
+    ${c.is_group ? `<div class="xs mut" style="margin:-6px 0 8px;text-align:center">${(c.members || []).map(m => esc(m.name.split(' ')[0])).join(', ')} y tú</div>` : ''}
+    <div class="somsgs" id="somsgs">${!c.msgs ? '<p class="mut">Cargando…</p>' : c.msgs.length ? c.msgs.map((m, i) => { const mine = m.user_id === me, prev = c.msgs[i - 1];
+      return `${!prev || String(prev.created_at).slice(0, 10) !== String(m.created_at).slice(0, 10) ? `<div class="soday">${fDate(String(m.created_at).slice(0, 10))}</div>` : ''}
+      <div class="somsg ${mine ? 'me' : ''}">${!mine && c.is_group ? `<span class="xs mut">${esc((m.p || {}).name || '')}</span>` : ''}<div class="bub">${soTxt(m.body)}${m.activity_id ? `<button class="mini" data-a="sodetid" data-id="${m.activity_id}" style="margin-top:6px">Ver entreno</button>` : ''}</div><span class="xs mut">${new Date(m.created_at).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' })}</span></div>`; }).join('')
+      : '<p class="mut sm" style="text-align:center">Escribe el primer mensaje.</p>'}</div>
+    <div class="socompose"><input class="field grow" id="somsgin" maxlength="2000" placeholder="Mensaje" aria-label="Mensaje" autocomplete="off"><button class="btn hot sm" data-a="somsgsend">Enviar</button></div></div>`;
+}
+async function soSendMsg(body, activityId) {
+  const inp = $('#somsgin'); body = body != null ? body : (inp ? inp.value.trim() : ''); if (!body || !S.so.chat) return;
+  try { const sb = await sbLoad(); if (inp) inp.value = '';
+    soQ(await sb.from('messages').insert({ conv_id: S.so.chat.id, body: body.slice(0, 2000), activity_id: activityId || null }));
+    await soLoadMsgs(S.so.chat.id); const n = $('#somsgin'); if (n) n.focus();
+  } catch (e) { toast(soErr(e), true); }
+}
+async function soDM(uid) {
+  try { const sb = await sbLoad(); const id = soQ(await sb.rpc('start_dm', { other: uid })); S.so.chats = null; await soOpenChat(id); }
+  catch (e) { toast(/blocked/.test(soErr(e)) ? 'No puedes escribir a esta persona' : soErr(e), true); }
+}
+function soPeoplePicker(title, okAct) {
+  const n = S.so.net || { ing: [], ers: [] }, seen = {}, ppl = [...n.ing.filter(p => p.status === 'accepted'), ...n.ers].filter(p => !seen[p.id] && (seen[p.id] = 1));
+  sheet(`<h2>${title}</h2>${okAct === 'sogroupmk' ? '<div style="margin-top:10px"><label class="flabel" for="sg_t">Nombre del grupo</label><input class="field" id="sg_t" maxlength="60" placeholder="Ej.: Los de la mañana"></div>' : ''}
+    <div class="sopick">${ppl.length ? ppl.map(p => `<label class="sopick-r">${soAv(p, 34)}<span class="grow">${esc(p.name)} <span class="xs mut">@${esc(p.username)}</span></span><input type="checkbox" value="${p.id}"></label>`).join('') : '<p class="mut sm">Sigue a gente o consigue seguidores para crear grupos.</p>'}</div>
+    <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="${okAct}">${okAct === 'sogroupmk' ? 'Crear grupo' : 'Añadir'}</button></div>`);
+}
+async function soGroupMake() {
+  const ids = [...document.querySelectorAll('.sopick input:checked')].map(i => i.value), t = ($('#sg_t') || {}).value || '';
+  if (!ids.length) return toast('Elige al menos una persona', true);
+  try { const sb = await sbLoad(); const id = soQ(await sb.rpc('create_group', { t, members: ids })); close(); S.so.chats = null; await soOpenChat(id); } catch (e) { toast(soErr(e), true); }
+}
+async function soGroupAdd() {
+  const ids = [...document.querySelectorAll('.sopick input:checked')].map(i => i.value); if (!ids.length) return close();
+  try { const sb = await sbLoad(); for (const m of ids) soQ(await sb.rpc('add_to_group', { c: S.so.chat.id, m })); close(); S.so.chat.members = []; await soLoadMsgs(S.so.chat.id); toast('Añadidos al grupo'); } catch (e) { toast(soErr(e), true); }
+}
+async function soSendAct(id) {
+  close(); if (!S.so.chats) await soLoadChats();
+  const cs = S.so.chats || [];
+  sheet(`<h2>Enviar a…</h2><div class="sopick">${cs.length ? cs.map(c => `<button class="sopick-r" data-a="sosendto" data-c="${c.id}" data-id="${id}">${c.is_group ? '<span class="soav sogrp" style="width:34px;height:34px">👥</span>' : soAv((c.members || [])[0] || {}, 34)}<span class="grow">${esc(soChatName(c))}</span></button>`).join('') : '<p class="mut sm">Aún no tienes chats. Abre un perfil y pulsa Mensaje.</p>'}</div><div class="acts"><button class="btn ghost" data-a="close">Cerrar</button></div>`);
+}
+
+/* ---------- Gimnasios ---------- */
+async function soLoadGym() {
+  try { const sb = await sbLoad(); const m = soQ(await sb.from('gym_members').select('gym_id,g:gyms(id,name,city)').eq('user_id', S.so.me.id).maybeSingle()); S.so.myGym = m ? m.g : null; } catch (e) { S.so.myGym = null; }
+}
+async function soJoinGymByName(name, city) {
+  name = String(name || '').trim(); if (name.length < 2) return;
+  const sb = await sbLoad();
+  let g = soQ(await sb.from('gyms').select('id,name,city').ilike('name', name.replace(/[%_]/g, '')).limit(10)).find(x => !city || !x.city || x.city.toLowerCase() === String(city).toLowerCase());
+  if (!g) { soQ(await sb.from('gyms').insert({ name: name.slice(0, 60), city: city ? String(city).slice(0, 40) : null })); g = soQ(await sb.from('gyms').select('id,name,city').ilike('name', name.replace(/[%_]/g, '')).limit(1))[0]; }
+  if (g) { soQ(await sb.from('gym_members').upsert({ user_id: S.so.me.id, gym_id: g.id })); S.so.myGym = g; }
+}
+async function soOpenGym(gid) {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list }); S.so.page = 'gym'; S.so.view = null; S.so.gym = { id: +gid, g: null }; S.view = 'social'; render(); window.scrollTo(0, 0);
+  try { const sb = await sbLoad();
+    const g = soQ(await sb.from('gyms').select('*').eq('id', +gid).single());
+    const mem = soQ(await sb.from('gym_members').select(`user_id,p:profiles!gym_members_user_id_fkey(${SOCOLS})`).eq('gym_id', +gid).limit(300)).map(x => x.p).filter(Boolean);
+    const ids = mem.map(p => p.id);
+    const st = ids.length ? soQ(await sb.from('profile_stats').select('id,workouts_week,streak,extra').in('id', ids)) : [];
+    const acts = ids.length ? soQ(await sb.from('activities').select(SOACT).in('user_id', ids).neq('visibility', 'private').order('created_at', { ascending: false }).limit(20)) : [];
+    const ch = soQ(await sb.from('challenges').select('*,challenge_members(user_id,progress)').eq('gym_id', +gid).gte('ends', today()).order('ends')).map(soChMap);
+    S.so.gym = { id: +gid, g, mem, st, acts, ch }; S.so.extraActs = acts;
+  } catch (e) { S.so.gym.err = soErr(e); } render();
+}
+function soBoardRows(people, stats, by, ex) {
+  const st = id => stats.find(s => s.id === id) || {};
+  const val = p => { const s = st(p.id); if (by === 'level') return +p.level || 0; if (by === 'week') return s.workouts_week || 0; if (by === 'vol') { const w = (s.extra && s.extra.w) || []; const l = w[w.length - 1]; return Array.isArray(l) ? l[2] || 0 : 0; } if (by === 'ex') { const b = s.extra && s.extra.best && s.extra.best[ex]; return b ? b[2] : -1; } return 0; };
+  const rows = people.map(p => ({ p, v: val(p) })).filter(r => by !== 'ex' || r.v >= 0).sort((a, b) => b.v - a.v);
+  if (!rows.length) return '<p class="mut sm">Nadie con marcas en este ejercicio todavía.</p>';
+  return `<div class="glass soboard">${rows.map((r, i) => { const s = st(r.p.id), b = by === 'ex' && s.extra && s.extra.best && s.extra.best[ex];
+    return `<button class="soboard-r ${S.so.me && r.p.id === S.so.me.id ? 'me' : ''}" data-a="soprof" data-id="${r.p.id}"><span class="pos">${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${soAv(r.p, 34)}<span class="grow nm">${esc(r.p.name)}</span>${by === 'level' ? soRank(r.p) : `<b>${by === 'week' ? r.v + ' entrenos' : by === 'vol' ? soVol(r.v) : b ? (b[0] ? kg(b[0]) + ' kg × ' : '') + b[1] : ''}</b>`}</button>`; }).join('')}</div>`;
+}
+function soBoardPicker(key, exs) {
+  const by = S.so[key + 'By'] || 'level', ex = S.so[key + 'Ex'] || exs[0] || '';
+  return `<div class="chips sorngc" style="margin-bottom:8px">${[['level', 'Rango'], ['week', 'Entrenos semana'], ['vol', 'Volumen semana'], ['ex', 'Por ejercicio']].map(([k, l]) => `<button class="chip ${by === k ? 'on' : ''}" data-a="soboardby" data-key="${key}" data-k="${k}">${l}</button>`).join('')}</div>
+    ${by === 'ex' ? `<select class="field" data-soex="${key}" style="margin-bottom:8px" aria-label="Ejercicio">${exs.map(n => `<option ${n === ex ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>` : ''}`;
+}
+function vSoGym() {
+  const G = S.so.gym || {}, back = `<div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Gimnasio</b><span style="width:70px"></span></div>`;
+  if (!G.g) return `<div class="narrow">${back}<p class="mut">${G.err ? esc(G.err) : 'Cargando…'}</p></div>`;
+  soNeedUrls(G.acts);
+  const mine = S.so.myGym && S.so.myGym.id === G.id, exs = [...new Set(G.st.flatMap(s => Object.keys((s.extra && s.extra.best) || {})))].sort(), by = S.so.gymBy || 'level';
+  return `<div class="narrow">${back}
+    <div class="glass pad sogymh"><span class="sogymic">🏋️</span><h1>${esc(G.g.name)}</h1><div class="sm mut">${esc(G.g.city || '')}${G.g.city ? ' · ' : ''}${G.mem.length} ${G.mem.length === 1 ? 'miembro' : 'miembros'}</div>
+      <div class="btn-row" style="margin-top:12px">${mine ? '<button class="btn ghost" data-a="sogymleave">Salir del gimnasio</button>' : `<button class="btn hot" data-a="sogymjoin" data-id="${G.id}">Entreno aquí</button>`}<button class="btn ghost" data-a="sochnew" data-gym="${G.id}">Crear reto</button></div></div>
+    ${G.ch.length ? `<div class="sec-t">Retos del gimnasio</div>${G.ch.map(soChallengeCard).join('')}` : ''}
+    <div class="sec-t">Clasificación</div>${soBoardPicker('gym', exs)}${soBoardRows(G.mem, G.st, by, S.so.gymEx || exs[0])}
+    <div class="sec-t">Actividad</div>${G.acts.length ? G.acts.map(soActItem).join('') : '<p class="mut sm">Aún no hay entrenos de este gimnasio.</p>'}
+    <div class="sec-t">Miembros</div>${G.mem.map(p => soUserRow(p)).join('')}<div style="height:20px"></div></div>`;
+}
+
+/* ---------- Retos ---------- */
+const soChMap = c => { const me = S.so.me && S.so.me.id, ms = c.challenge_members || []; return { ...c, joined: ms.some(m => m.user_id === me), mine: (ms.find(m => m.user_id === me) || {}).progress || 0, n: ms.length }; };
+const METR = { workouts: ['Entrenos', 'entrenos'], volume: ['Volumen', 'kg'], minutes: ['Minutos', 'min'], sets: ['Series', 'series'] };
+async function soLoadChallenges() {
+  if (S.so._lcha) return; S.so._lcha = true;
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    const all = soQ(await sb.from('challenges').select('*,challenge_members(user_id,progress)').gte('ends', addDays(today(), -7)).order('ends').limit(50));
+    S.so.challenges = all.map(soChMap);
+  } catch (e) { S.so.challenges = []; }
+  finally { S.so._lcha = false; if (S.view === 'social') render(); }
+}
+function soChallengeCard(c) {
+  const p = Math.min(1, (c.mine || 0) / c.target), m = METR[c.metric] || ['', ''], left = Math.max(0, Math.round((dt(c.ends) - dt(today())) / 864e5));
+  return `<button class="glass pad sochal" data-a="sochal" data-id="${c.id}"><div class="row between"><b>${esc(c.title)}</b><span class="xs mut">${c.ends < today() ? 'Terminado' : left === 0 ? 'Último día' : 'Quedan ' + left + ' d'}</span></div>
+    <div class="xs mut">${c.target.toLocaleString('es-ES')} ${m[1]} · ${fDate(c.starts)} – ${fDate(c.ends)} · ${c.n} ${c.n === 1 ? 'participante' : 'participantes'}</div>
+    ${c.joined ? `<div class="rkbar" style="margin-top:8px"><i style="width:${Math.round(p * 100)}%"></i></div><div class="xs mut" style="margin-top:4px">${Math.round(c.mine).toLocaleString('es-ES')} de ${c.target.toLocaleString('es-ES')} ${m[1]}${p >= 1 ? ' · ¡Conseguido! 🏆' : ''}</div>` : '<span class="mini hot" style="display:inline-block;margin-top:8px">Unirme</span>'}</button>`;
+}
+function soChallengeNew(gym) {
+  const t0 = today(), mEnd = iso(new Date(dt(t0).getFullYear(), dt(t0).getMonth() + 1, 0));
+  sheet(`<h2>Crear reto</h2><div class="stack" style="margin-top:10px">
+    <div><label class="flabel" for="ch_t">Nombre</label><input class="field" id="ch_t" maxlength="60" placeholder="Ej.: 20 entrenos en diciembre"></div>
+    <div><span class="flabel">Qué se cuenta</span><div class="chips sorngc" id="ch_m">${Object.entries(METR).map(([k, [l]], i) => `<button type="button" class="chip ${i ? '' : 'on'}" data-a="sovis" data-vv="${k}">${l}</button>`).join('')}</div></div>
+    <div><label class="flabel" for="ch_g">Objetivo</label><input class="field" id="ch_g" inputmode="decimal" placeholder="Ej.: 20"></div>
+    <div class="grid2"><div><label class="flabel" for="ch_s">Empieza</label><input class="field" id="ch_s" type="date" value="${t0}"></div><div><label class="flabel" for="ch_e">Termina</label><input class="field" id="ch_e" type="date" value="${mEnd}"></div></div>
+    <div><label class="flabel" for="ch_d">Descripción (opcional)</label><input class="field" id="ch_d" maxlength="300"></div>
+    <div class="row between"><div><h3>Abierto a todos</h3><div class="xs mut">Si lo quitas, solo lo verán tus seguidores${gym ? ' y tu gimnasio' : ''}.</div></div><button class="toggle on" data-a="sotg" id="ch_pub" aria-pressed="true" aria-label="Abierto a todos"></button></div>
+    </div><div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="sochmk" data-gym="${gym || ''}">Crear y unirme</button></div>`);
+}
+async function soChallengeMake(gym) {
+  const t = $('#ch_t').value.trim(), g = num($('#ch_g').value), s = $('#ch_s').value, e = $('#ch_e').value, m = ($('#ch_m .chip.on') || { dataset: { vv: 'workouts' } }).dataset.vv;
+  if (t.length < 3) return toast('Ponle nombre al reto', true); if (!g || g <= 0) return toast('Pon un objetivo', true); if (!s || !e || e < s) return toast('Revisa las fechas', true);
+  try { const sb = await sbLoad();
+    soQ(await sb.from('challenges').insert({ title: t, description: $('#ch_d').value.trim() || null, metric: m, target: g, starts: s, ends: e, gym_id: gym ? +gym : null, is_public: $('#ch_pub').classList.contains('on') }));
+    const c = soQ(await sb.from('challenges').select('id').eq('created_by', S.so.me.id).order('created_at', { ascending: false }).limit(1))[0];
+    soQ(await sb.from('challenge_members').insert({ challenge_id: c.id })); close(); S.so.challenges = null; await soSyncChallenges(); soOpenChallenge(c.id); toast('Reto creado');
+  } catch (er) { toast(soErr(er), true); }
+}
+function soMetricValue(m, from, to) {
+  const ss = S.data.sesiones.filter(s => s.fecha >= from && s.fecha <= to);
+  if (m === 'workouts') return ss.length;
+  if (m === 'minutes') return ss.reduce((a, s) => a + (+s.duracion_min || 0), 0);
+  if (m === 'volume') return Math.round(ss.reduce((a, s) => a + sesVol(s.id), 0));
+  return ss.reduce((a, s) => a + (S.ix.bySes[s.id] || []).filter(work).length, 0);
+}
+async function soSyncChallenges() {
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    const mine = soQ(await sb.from('challenge_members').select('challenge_id,progress,c:challenges(metric,starts,ends)').eq('user_id', me));
+    for (const r of mine) { if (!r.c || r.c.ends < addDays(today(), -7)) continue; const v = soMetricValue(r.c.metric, r.c.starts, r.c.ends);
+      if (v !== +r.progress) soQ(await sb.from('challenge_members').update({ progress: v, updated_at: new Date().toISOString() }).eq('challenge_id', r.challenge_id).eq('user_id', me)); }
+  } catch (e) {}
+}
+async function soOpenChallenge(id) {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list }); S.so.page = 'chal'; S.so.view = null; S.so.chal = null; S.view = 'social'; render(); window.scrollTo(0, 0);
+  try { const sb = await sbLoad();
+    const c = soQ(await sb.from('challenges').select('*').eq('id', +id).single());
+    const mem = soQ(await sb.from('challenge_members').select(`user_id,progress,p:profiles!challenge_members_user_id_fkey(${SOCOLS})`).eq('challenge_id', +id).order('progress', { ascending: false }).limit(200));
+    S.so.chal = { c, mem: mem.filter(x => x.p), joined: mem.some(x => x.user_id === S.so.me.id) };
+  } catch (e) { S.so.chal = { err: soErr(e) }; } render();
+}
+function vSoChallenge() {
+  const C = S.so.chal, back = `<div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Reto</b><span style="width:70px"></span></div>`;
+  if (!C || C.err) return `<div class="narrow">${back}<p class="mut">${C ? esc(C.err) : 'Cargando…'}</p></div>`;
+  const c = C.c, m = METR[c.metric] || ['', ''], mine = c.created_by === S.so.me.id;
+  return `<div class="narrow">${back}<div class="glass pad"><h1 style="margin:0">${esc(c.title)}</h1>${c.description ? `<p class="sm">${esc(c.description)}</p>` : ''}
+    <div class="sm mut">${m[0]}: ${(+c.target).toLocaleString('es-ES')} ${m[1]} · del ${fDate(c.starts)} al ${fDate(c.ends)}${c.is_public ? '' : ' · 🔒'}</div>
+    <div class="btn-row" style="margin-top:12px">${C.joined ? '<button class="btn ghost" data-a="sochleave" data-id="' + c.id + '">Salir del reto</button>' : '<button class="btn hot" data-a="sochjoin" data-id="' + c.id + '">Unirme</button>'}<button class="btn ghost" data-a="soshare">Invitar</button>${mine || S.so.admin ? `<button class="mini" data-a="sochdel" data-id="${c.id}">Borrar</button>` : ''}</div></div>
+    <div class="sec-t">Clasificación</div><div class="glass soboard">${C.mem.length ? C.mem.map((r, i) => { const p = Math.min(1, r.progress / c.target);
+      return `<button class="soboard-r ${r.user_id === S.so.me.id ? 'me' : ''}" data-a="soprof" data-id="${r.user_id}"><span class="pos">${p >= 1 ? '🏆' : i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${soAv(r.p, 34)}<span class="grow nm">${esc(r.p.name)}<span class="rkbar" style="margin-top:4px;display:block"><i style="width:${Math.round(p * 100)}%"></i></span></span><b>${Math.round(r.progress).toLocaleString('es-ES')}</b></button>`; }).join('') : '<p class="mut sm" style="padding:12px">Nadie se ha unido todavía.</p>'}</div>
+    <p class="xs mut" style="margin:8px 2px">El progreso se calcula solo con los entrenos que guardas en MAGMA entre esas fechas.</p></div>`;
+}
+
+/* ---------- Entrenando ahora ---------- */
+async function soLive(on) {
+  if (!soReady()) return;
+  try { const sb = await sbLoad(), w = S.w, d = w && S.data.dias.find(x => x.id === w.dia_id);
+    await sb.from('profiles').update({ live: on && w ? { dia: w.dia_nombre, color: d ? diaColor(d) : '#8a8a93', since: new Date(w.start || Date.now()).toISOString() } : null }).eq('id', S.so.me.id);
+  } catch (e) {}
+}
+async function soLoadLive() {
+  try { const sb = await sbLoad(), ids = ((S.so.net && S.so.net.ing) || []).filter(p => p.status === 'accepted').map(p => p.id); if (!ids.length) { S.so.live = []; return; }
+    const rows = soQ(await sb.from('profiles').select('id,name,username,avatar_url,live').in('id', ids).not('live', 'is', null));
+    S.so.live = rows.filter(p => p.live && Date.now() - new Date(p.live.since) < 4 * 3600e3);
+  } catch (e) { S.so.live = []; }
+  if (S.view === 'social') render();
+}
+function soLiveHtml() {
+  const L = S.so.live; if (!L || !L.length) return '';
+  return `<div class="row between" style="margin:0 2px 8px"><b class="sm">🟢 Entrenando ahora</b></div><div class="solive">${L.map(p => `<button class="soliveb" data-a="soprof" data-id="${p.id}"><span class="ring" style="--lc:${esc(p.live.color || 'var(--c)')}">${soAv(p, 54)}</span><b>${esc(p.name.split(' ')[0])}</b><span class="xs mut">${esc(p.live.dia)} · ${Math.max(1, Math.round((Date.now() - new Date(p.live.since)) / 60000))} min</span></button>`).join('')}</div>`;
+}
+
+/* ---------- Tarjeta del entreno como imagen (para Instagram) ---------- */
+async function soShareCard(id) {
+  const a = soFind(id) || (id === 'last' ? S.so.lastCard : null); if (!a) return; close();
+  const d = a.data || {}, p = a.profiles || S.so.me || {}, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16161a'); g.addColorStop(1, '#0b0b0d'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const col = d.color || '#ff6b1a'; x.fillStyle = col; x.fillRect(0, 0, W, 14);
+  const F = (w, s) => `italic ${w} ${s}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+  x.fillStyle = '#fff'; x.font = F(900, 64); x.fillText('MAGMA', 80, 140); x.fillStyle = col; x.fillRect(80 + x.measureText('MAGMA').width + 10, 112, 26, 26);
+  x.fillStyle = '#a1a1aa'; x.font = '500 36px system-ui, sans-serif'; x.fillText('@' + (p.username || ''), 80, 200);
+  x.fillStyle = col; x.font = F(900, 110); x.fillText(String(d.dia || '').toUpperCase().slice(0, 18), 80, 340);
+  const st = [['TIEMPO', soMin(d.min)], ['VOLUMEN', d.vol ? soVol(d.vol) : '—'], ['SERIES', String(d.series || 0)]];
+  st.forEach(([l, v], i) => { const X = 80 + i * 320; x.fillStyle = '#a1a1aa'; x.font = '600 30px system-ui, sans-serif'; x.fillText(l, X, 440); x.fillStyle = '#fff'; x.font = F(800, 70); x.fillText(v, X, 515); });
+  let y = 620; x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(80, y - 50, W - 160, 2);
+  (d.ex || []).slice(0, 7).forEach(e => { x.fillStyle = '#a1a1aa'; x.font = '600 36px system-ui, sans-serif'; x.fillText(e.s.filter(s => s[2] !== 'w').length + ' ×', 80, y); x.fillStyle = '#fff'; x.font = '600 40px system-ui, sans-serif'; x.fillText(String(e.n).slice(0, 34), 190, y); y += 70; });
+  if ((d.prs || []).length) { y += 20; d.prs.slice(0, 3).forEach(pr => { x.fillStyle = '#ffd75e'; x.font = '700 38px system-ui, sans-serif'; x.fillText('🏆 ' + String(pr.ex).slice(0, 24) + ': ' + pr.v, 80, y); y += 60; }); }
+  x.fillStyle = '#52525b'; x.font = '500 30px system-ui, sans-serif'; x.fillText(fDate(String(a.created_at || today()).slice(0, 10)), 80, H - 80);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png')), file = new File([blob], 'magma-entreno.png', { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'MAGMA' }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  const u = URL.createObjectURL(blob); sheet(`<h2>Tu tarjeta</h2><img src="${u}" alt="Tarjeta del entreno" style="width:100%;border-radius:12px;margin-top:10px"><div class="acts"><a class="btn hot" href="${u}" download="magma-entreno.png">Descargar</a><button class="btn ghost" data-a="close">Cerrar</button></div>`);
+}
+
+/* ---------- QR del perfil ---------- */
+let qrLoading = null;
+function qrLoad() { if (window.qrcode) return Promise.resolve(); if (qrLoading) return qrLoading; qrLoading = new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; s.onload = res; s.onerror = () => { qrLoading = null; rej(); }; document.head.appendChild(s); }); return qrLoading; }
+async function soShareSheet(u) {
+  u = u || (S.so.me && S.so.me.username); const url = location.origin + location.pathname + '?u=' + encodeURIComponent(u || '');
+  let qr = ''; try { await qrLoad(); const q = qrcode(0, 'M'); q.addData(url); q.make(); qr = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) {}
+  sheet(`<h2>@${esc(u || '')}</h2><div class="soqr">${qr || '<p class="mut sm">No se pudo crear el código QR.</p>'}</div><p class="xs mut" style="text-align:center;word-break:break-all">${esc(url)}</p>
+    <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button><button class="btn hot" data-a="soshare2" data-u="${esc(u || '')}">Compartir enlace</button></div>`);
+}
+
+/* ---------- Notificaciones push ---------- */
+const b64u = s => { const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); };
+async function soPushEnable(ask2) {
+  if (!soReady() || !('PushManager' in window) || !('serviceWorker' in navigator) || !('Notification' in window)) return false;
+  try {
+    let p = Notification.permission; if (p === 'default' && ask2) p = await Notification.requestPermission(); if (p !== 'granted') return false;
+    const sb = await sbLoad(); let key = soQ(await sb.rpc('push_public_key'));
+    if (!key) { await fetch(SB_URL + '/functions/v1/push?init=1').catch(() => {}); key = soQ(await sb.rpc('push_public_key')); }
+    if (!key) return false;
+    const reg = await navigator.serviceWorker.ready; let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(key) });
+    const j = sub.toJSON(); soQ(await sb.from('push_subs').upsert({ endpoint: j.endpoint, user_id: S.so.me.id, p256dh: j.keys.p256dh, auth: j.keys.auth }));
+    store('magma_push', 'si'); return true;
+  } catch (e) { console.warn('push', e); return false; }
+}
+async function soPushDisable() {
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) { const sb = await sbLoad(); await sb.from('push_subs').delete().eq('endpoint', sub.endpoint); await sub.unsubscribe(); } } catch (e) {}
+  store('magma_push', 'no');
+}
+
+/* ---------- Moderación (solo administradores) ---------- */
+async function soCheckAdmin() { try { const sb = await sbLoad(); S.so.admin = !!soQ(await sb.rpc('is_admin')); } catch (e) { S.so.admin = false; } }
+async function soOpenAdmin() {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list }); S.so.page = 'admin'; S.so.view = null; S.so.reports = null; S.view = 'social'; render();
+  try { const sb = await sbLoad();
+    S.so.reports = soQ(await sb.from('reports').select('id,reason,created_at,resolved,activity_id,reported,reporter,a:profiles!reports_reported_fkey(id,name,username,banned),r:profiles!reports_reporter_fkey(name,username)').order('created_at', { ascending: false }).limit(100));
+  } catch (e) { S.so.reports = []; toast(soErr(e), true); } render();
+}
+function vSoAdmin() {
+  const R = S.so.reports;
+  return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><b class="sotitle-s">Moderación</b><span style="width:70px"></span></div>
+    ${!R ? '<p class="mut">Cargando…</p>' : R.length ? R.map(r => `<div class="glass pad ${r.resolved ? 'soresolved' : ''}" style="margin-bottom:10px"><div class="row between"><b>${esc((r.a || {}).name || '?')} <span class="xs mut">@${esc((r.a || {}).username || '')}</span>${(r.a || {}).banned ? ' <span class="badge">Suspendido</span>' : ''}</b><span class="xs mut">${soAgo(r.created_at)}</span></div>
+      <p class="sm" style="margin:6px 0">${esc(r.reason || 'Sin motivo')}</p><div class="xs mut">Denunciado por ${esc((r.r || {}).name || '')}${r.activity_id ? ' · sobre una publicación' : ' · sobre el perfil'}</div>
+      <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><button class="mini" data-a="soprof" data-id="${r.reported}">Ver perfil</button>${r.activity_id ? `<button class="mini" data-a="sodetid" data-id="${r.activity_id}">Ver publicación</button><button class="mini" data-a="soadmdel" data-id="${r.activity_id}">Borrar publicación</button>` : ''}
+        <button class="mini" data-a="soadmban" data-id="${r.reported}" data-b="${(r.a || {}).banned ? '0' : '1'}">${(r.a || {}).banned ? 'Quitar suspensión' : 'Suspender cuenta'}</button>${r.resolved ? '' : `<button class="mini hot" data-a="soadmok" data-id="${r.id}">Resuelta</button>`}</div></div>`).join('')
+      : '<div class="glass pad empty"><p class="mut">No hay denuncias. 🎉</p></div>'}</div>`;
+}
+async function soAdmin(a, el) {
+  const sb = await sbLoad(), id = el.dataset.id;
+  try {
+    if (a === 'soadmdel') { if (!await ask({ title: 'Borrar publicación', text: 'Se borrará para todos.', ok: 'Borrar', danger: true })) return; soQ(await sb.from('activities').delete().eq('id', +id)); toast('Publicación borrada'); }
+    if (a === 'soadmban') { const b = el.dataset.b === '1'; if (!await ask({ title: b ? 'Suspender cuenta' : 'Quitar suspensión', text: b ? 'Su perfil y sus publicaciones dejarán de verse para los demás.' : 'Volverá a verse con normalidad.', ok: b ? 'Suspender' : 'Quitar', danger: b })) return; soQ(await sb.rpc('admin_ban', { u: id, b })); toast(b ? 'Cuenta suspendida' : 'Suspensión quitada'); }
+    if (a === 'soadmok') soQ(await sb.from('reports').update({ resolved: true }).eq('id', +id));
+    S.so.stack.pop(); soOpenAdmin();
+  } catch (e) { toast(soErr(e), true); }
+}
+
 (async function boot() {
+  try { const q0 = new URLSearchParams(location.search); ['a', 'c', 'p'].forEach(k => { if (q0.get(k)) { store('magma_open', { k, v: q0.get(k) }); history.replaceState(null, '', location.pathname + location.hash); } }); } catch (e) {}
   try { const u = new URLSearchParams(location.search).get('u'); if (u) { store('magma_openu', u.replace(/^@/, '').toLowerCase()); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
   if (MODE === 'g' && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}); } catch (e) {} }
   if (MODE === 'g') {
@@ -3105,7 +3735,7 @@ function soMyWorkouts() {
   }
   if (S.w && !S.w.past) { wake(true); setTimeout(() => { lockPull(); lockSend(true); }, 1500); }
   if (MODE === 'api') { const c = load('magma_data'); if (c) { try { setData(applyQueue(clone(c))); } catch (e) {} } }
-  try { setData(await api('getData')); const ou = load('magma_openu'); if (ou && soOK()) { store('magma_openu', null); soOpenUser(ou); } else if (soOK() && load('magma_soc')) soBoot(); }
+  try { setData(await api('getData')); const ou = load('magma_openu'); if (ou && soOK()) { store('magma_openu', null); soOpenUser(ou); } else if (soOK() && load('magma_soc')) { soBoot(); const op = load('magma_open'); if (op) { store('magma_open', null); setTimeout(async () => { await soLoadMe(); if (!S.so.me) return; if (op.k === 'a') { S.view = 'social'; render(); soDetailById(op.v); } if (op.k === 'c') soOpenChat(op.v); if (op.k === 'p') soOpen(op.v); }, 900); } } }
   catch (e) {
     if (MODE === 'g' && e.auth) return G.login(true);
     if (MODE === 'g' && e.net && S.data) { S.offline = true; render(); return; }

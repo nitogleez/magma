@@ -1,6 +1,6 @@
 /* Magma: guarda la app en el móvil para que abra rápido y funcione sin conexión,
    y lleva la notificación del entreno en curso. Tus datos no pasan por aquí. */
-const C = 'magma-v4';
+const C = 'magma-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C && k !== 'magma-act').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
@@ -72,6 +72,14 @@ self.addEventListener('message', e => {
 self.addEventListener('notificationclick', e => {
   const n = e.notification, act = e.action;
   e.waitUntil((async () => {
+    if (n.data && n.data.url) {  /* aviso push de la red social */
+      n.close();
+      const url = new URL(n.data.url, self.registration.scope).href;
+      const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+      const c = cs.find(x => x.url.startsWith(self.registration.scope));
+      if (c) { await c.focus().catch(() => {}); c.navigate ? await c.navigate(url).catch(() => {}) : null; return; }
+      await self.clients.openWindow(url); return;
+    }
     const st = await kv('estado');
     if (st && (act === 'done' || act === 'plus')) {
       const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -93,4 +101,13 @@ self.addEventListener('notificationclick', e => {
     await self.clients.openWindow('./');
     if (st) await render(st, false);
   })());
+});
+
+/* ---------- Notificaciones push de la red social ---------- */
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (er) { d = { title: 'MAGMA', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'MAGMA', {
+    body: d.body || '', icon: 'icon-192.png', badge: 'icon-192.png', tag: d.tag || 'magma-push-' + Date.now(), renotify: true,
+    data: { url: d.url || './' }
+  }));
 });
