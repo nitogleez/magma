@@ -730,6 +730,73 @@ body:has(#scrim) .toast,body:has(#scrim2) .toast{bottom:auto;top:calc(12px + env
 .avatar.photo{background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 ::selection{background:color-mix(in srgb,var(--c) 45%,transparent);color:#fff}
 input,textarea{caret-color:var(--c)}
+
+.bm-sil{fill:url(#bmbg);stroke:#34343b;stroke-width:1.2;stroke-linejoin:round}
+.bodymap path.m,.sorkmini path.m{stroke:#0c0c0e;stroke-width:1.4;stroke-linejoin:round;cursor:pointer;transition:opacity .2s,filter .2s}
+.bm-sh,.bm-det{pointer-events:none}
+.bm-det{fill:none;stroke:#000;stroke-opacity:.38;stroke-width:1.1;stroke-linecap:round}
+path.m[data-r="7"]{filter:drop-shadow(0 0 5px rgba(255,75,31,.8))}
+path.m[data-r="6"]{filter:drop-shadow(0 0 3px rgba(120,170,255,.55))}
+.bodymap path.m.sel,.sorkmini path.m.sel{stroke:#fff;stroke-width:2.6}
+.bodymap path.m:hover{opacity:.88}
+.sorkmini .bm-det{display:none}
+
+.sorkleg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin-top:12px}
+.sorkleg span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mut)}
+.sorkleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.somus{color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;box-sizing:border-box;min-width:0}
+.somusg{min-width:0}
+.sorkhd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sorkhd .sec-t{margin:0;font-size:clamp(20px,6vw,26px)}
+.somus{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;row-gap:1px;align-items:center}
+.somus .emb{grid-row:span 2}
+.somus b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+.somus span{white-space:nowrap;font-size:12px;line-height:1.2}
+@media (max-width:420px){.somusg{grid-template-columns:1fr 1fr}.somus{padding:9px 8px;gap:6px}.somus .emb{width:22px;height:auto}}
+.somus.on{border-color:var(--rc);box-shadow:inset 0 0 0 1px var(--rc)}
+.sorkhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-top:4px}
+.sorkh{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}
+.sorkh>b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sorkh .emb{margin-top:2px}
+.sorkl{font:800 italic 17px var(--display);text-transform:uppercase;color:color-mix(in srgb,var(--rc) 60%,#fff);display:inline-flex;align-items:center;gap:6px}
+.sorkvs{font:800 italic 26px var(--display);color:var(--dim)}
+.sorkverd{text-align:center;margin:12px 0;font-size:15px}
+.sorkverd b{color:var(--c)}
+.sorkside{margin:-6px -6px 10px;border-bottom:1px solid var(--line)}
+.sorkside button.on{color:var(--text)}
+.sorkbodies figcaption{text-transform:none;font-size:15px;color:var(--text)}
+.sorksel{margin-top:12px;padding:12px;border-radius:12px;background:var(--s2)}
+.sorklist{padding:4px 12px}
+.sorkr{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:8px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sorkr:first-child{border-top:0}
+.sorkr.on{background:color-mix(in srgb,var(--c) 8%,transparent);border-radius:10px}
+.sorks{display:flex;align-items:center;gap:6px;min-width:0}
+.sorks.b{justify-content:flex-end;text-align:right}
+.sorks>span{display:flex;flex-direction:column;min-width:0}
+.sorks b{font:800 italic 13px var(--display);text-transform:uppercase;color:color-mix(in srgb,var(--rc) 60%,#fff);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sorks small{font-size:11.5px;color:var(--mut)}
+.sorkr.a .sorks.a b,.sorkr.b .sorks.b b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.sorkm{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.sorkm>b{font-size:13.5px}
+.sorkbar{display:flex;width:100%;height:6px;border-radius:99px;background:var(--s2);overflow:hidden}
+.sorkbar i{display:block;height:100%}
+.sorkbar i.a{margin-left:auto;border-radius:99px 0 0 99px}
+.sorkbar{justify-content:center}
+.sorkbar i.b{border-radius:0 99px 99px 0}
+.sorkpick{margin-bottom:10px}
+.sorkpick .chip,.sorkk .chip{display:inline-flex;align-items:center;gap:6px}
+.sorkk{margin-bottom:12px}
+.sorkboard{display:grid;gap:8px}
+.sorkb{display:flex;align-items:center;gap:12px;padding:10px 12px;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;border:0}
+.sorkb.me{box-shadow:inset 0 0 0 1px var(--c)}
+.sorkb .grow{display:flex;flex-direction:column;gap:2px}
+.sorkb .grow>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sorkb .sorkl{font-size:14px}
+.sorkpos{width:26px;text-align:center;font:800 italic 20px var(--display);color:var(--mut)}
+.sorkpos.top{color:var(--c)}
+.sorkmini{width:46px;flex:none}
+.sorkmini figure{margin:0}.sorkmini svg{width:100%;height:auto;display:block}.sorkmini figcaption{display:none}
+.sorkmini .base{fill:#1d1d21}.sorkmini .m{stroke:#0e0e10;stroke-width:2}.sorkmini .m.sel{stroke:#fff;stroke-width:4}
 @media (min-width:900px){
   body,body.has-timer{padding-bottom:40px;padding-left:96px}
   body.has-timer{padding-bottom:110px}
@@ -1233,27 +1300,48 @@ function rkGuide() {
 }
 
 function bodyMap(mus, sel) {
-  const col = g => (mus[g] || 0) > 0 ? rankOf(mus[g]).color : '#2c2c31';
-  const E = (g, cx, cy, rx, ry, rot) => [[cx, rot || 0], [200 - cx, -(rot || 0)]].map(([x, r]) => `<ellipse class="m ${sel === g ? 'sel' : ''}" data-a="rksel" data-g="${g}" cx="${x}" cy="${cy}" rx="${rx}" ry="${ry}"${r ? ` transform="rotate(${r} ${x} ${cy})"` : ''} fill="${col(g)}"><title>${g}</title></ellipse>`).join('');
-  const base = `<g class="base"><circle cx="100" cy="32" r="19"/><rect x="91" y="48" width="18" height="16" rx="4"/><path d="M62 70 Q100 58 138 70 L144 150 Q140 192 128 204 L72 204 Q60 192 56 150 Z"/>
-    <ellipse cx="51" cy="116" rx="13" ry="36" transform="rotate(8 51 116)"/><ellipse cx="149" cy="116" rx="13" ry="36" transform="rotate(-8 149 116)"/>
-    <ellipse cx="44" cy="170" rx="10" ry="30" transform="rotate(8 44 170)"/><ellipse cx="156" cy="170" rx="10" ry="30" transform="rotate(-8 156 170)"/>
-    <circle cx="40" cy="206" r="8"/><circle cx="160" cy="206" r="8"/>
-    <ellipse cx="83" cy="252" rx="19" ry="54"/><ellipse cx="117" cy="252" rx="19" ry="54"/><ellipse cx="82" cy="332" rx="12" ry="42"/><ellipse cx="118" cy="332" rx="12" ry="42"/>
-    <ellipse cx="80" cy="378" rx="13" ry="6"/><ellipse cx="120" cy="378" rx="13" ry="6"/></g>`;
-  const front = base + E('Hombro', 64, 80, 16, 13, -20) + E('Pecho', 84, 100, 19, 14) + E('Bíceps', 52, 118, 9, 20, 8) + E('Antebrazo', 45, 168, 8, 22, 8)
-    + `<rect class="m ${sel === 'Core' ? 'sel' : ''}" data-a="rksel" data-g="Core" x="85" y="120" width="30" height="66" rx="10" fill="${col('Core')}"><title>Core</title></rect>`
-    + E('Cuádriceps', 84, 246, 14, 40, -4) + E('Gemelo', 82, 330, 8, 26);
-  const back = base + `<path class="m ${sel === 'Espalda' ? 'sel' : ''}" data-a="rksel" data-g="Espalda" d="M70 74 Q100 64 130 74 L136 150 Q100 172 64 150 Z" fill="${col('Espalda')}"><title>Espalda</title></path>`
-    + E('Hombro', 62, 82, 14, 12, -20) + E('Tríceps', 51, 120, 9, 21, 8) + E('Antebrazo', 45, 168, 8, 22, 8)
-    + E('Glúteo', 86, 196, 16, 16) + E('Femoral', 84, 252, 13, 36, -3) + E('Gemelo', 82, 322, 11, 26);
-  return `<div class="bodymap"><figure><svg viewBox="0 0 200 392" role="img" aria-label="Rangos por músculo, de frente">${front}</svg><figcaption>Frente</figcaption></figure><figure><svg viewBox="0 0 200 392" role="img" aria-label="Rangos por músculo, de espaldas">${back}</svg><figcaption>Espalda</figcaption></figure></div>`;
+  /* Muñeco anatómico: media figura dibujada a mano y reflejada; cada músculo se pinta con el color de su rango */
+  const col = g => (mus[g] || 0) > 0 ? rankOf(mus[g]).color : '#2a2a30';
+  const lvl = g => (mus[g] || 0) > 0 ? rankOf(mus[g]).i : -1;
+  const SIL = 'M100 52 L91 53 C90 59 88 63 84 66 C74 69 62 69 54 73 C44 78 39 90 39 103 C37 119 36 134 35 148 C33 163 30 181 28 200 C27 209 26 215 25 221 C22 229 24 238 30 240 C35 241 37 233 37 225 C38 215 41 205 44 191 C47 177 50 163 52 151 C54 139 56 126 58 114 C60 125 62 142 65 160 C66 172 65 182 63 194 C61 214 61 238 63 260 C65 277 67 290 68 301 C66 315 64 329 67 344 C69 356 72 366 74 376 C71 382 68 389 74 392 L94 392 C97 388 95 381 92 375 C93 361 95 343 94 325 C93 313 92 304 93 295 C96 271 98 244 98 219 L100 213 Z';
+  const F = {
+    Espalda: ['M89 60 C84 66 74 70 63 73 C70 76 79 76 86 72 C89 69 90 64 89 60 Z'],
+    Hombro: ['M60 73 C48 76 41 88 40 103 C44 109 50 111 55 107 C57 96 61 85 68 77 Z'],
+    Pecho: ['M69 77 C79 73 91 75 99 79 L99 109 C91 117 76 118 65 110 C59 103 61 89 69 77 Z'],
+    'Bíceps': ['M42 109 C39 123 39 138 43 149 C47 152 52 148 54 141 C56 129 56 117 55 109 C51 113 46 113 42 109 Z'],
+    Antebrazo: ['M41 154 C36 168 32 186 30 205 C33 208 37 208 40 204 C43 190 47 173 51 155 C48 157 44 157 41 154 Z'],
+    Core: ['M99 116 L99 186 C93 192 87 190 85 184 L83 121 C89 118 94 117 99 116 Z', 'M80 123 C73 128 68 141 68 157 C69 168 72 178 77 186 L82 183 L81 124 Z', 'M64 112 C69 117 75 120 80 121 L79 132 C72 130 67 124 64 117 Z'],
+    'Cuádriceps': ['M67 199 C62 221 63 251 68 283 C74 292 82 292 88 285 C94 262 97 235 96 213 C88 205 77 201 67 199 Z'],
+    Gemelo: ['M69 304 C64 320 65 340 70 360 C74 364 79 360 80 352 C81 334 79 318 76 304 Z', 'M85 304 C92 320 93 342 90 360 C87 363 84 358 84 352 C83 336 83 320 84 304 Z']
+  };
+  const B = {
+    Espalda: ['M100 52 L91 54 C87 63 75 69 61 73 C71 79 85 91 99 117 L100 117 Z', 'M65 85 C73 86 83 93 89 104 C81 106 71 102 64 95 Z', 'M64 98 C62 113 64 132 70 150 C78 160 88 166 99 170 L99 126 C90 118 77 108 64 98 Z', 'M99 170 L99 190 C92 191 86 188 84 183 C86 177 88 171 90 164 Z'],
+    Hombro: ['M59 73 C48 77 41 88 40 103 C45 106 51 104 55 98 C57 90 59 82 63 76 Z'],
+    'Tríceps': ['M42 106 C39 121 39 138 43 150 C47 153 52 149 54 143 C56 129 56 115 56 104 C52 108 46 109 42 106 Z'],
+    Antebrazo: ['M41 154 C36 168 32 186 30 205 C33 208 37 208 40 204 C43 190 47 173 51 155 C48 157 44 157 41 154 Z'],
+    'Glúteo': ['M66 189 C62 201 63 215 71 223 C81 229 93 227 99 221 L99 190 C89 185 76 185 66 189 Z'],
+    Femoral: ['M66 228 C64 249 66 271 72 290 C78 295 84 294 88 288 C92 270 96 249 96 231 C86 233 74 232 66 228 Z'],
+    Gemelo: ['M69 300 C62 316 63 336 72 351 C78 347 81 337 81 322 C81 310 78 303 74 300 Z', 'M83 300 C90 304 95 318 93 335 C91 345 86 351 82 348 C82 332 81 314 83 300 Z']
+  };
+  /* Líneas de detalle (separaciones del abdomen, pectoral, cuádriceps, escápula...) sin color propio */
+  const DF = 'M99 132 L84 133 M99 148 L85 149 M99 166 L86 167 M99 80 L99 186 M84 98 C78 104 72 107 66 108 M80 212 C78 238 79 262 82 282 M90 262 C87 272 84 280 83 286 M48 128 C47 136 47 142 48 146 M52 92 C50 98 48 102 46 106';
+  const DB = 'M99 52 L99 188 M76 88 C80 96 84 102 89 104 M70 150 C80 152 90 158 99 164 M81 236 C80 256 81 274 83 290 M77 312 C76 324 76 334 77 342 M48 122 C47 132 47 140 48 146';
+  const part = (g, d) => `<path class="m ${sel === g ? 'sel' : ''}" data-a="rksel" data-g="${g}" data-r="${lvl(g)}" d="${d}" fill="${col(g)}"><title>${g}</title></path>`;
+  const shade = d => `<path class="bm-sh" d="${d}" fill="url(#bmsh)"/>`;
+  const half = (M, det) => Object.entries(M).map(([g, ds]) => ds.map(d => part(g, d)).join('')).join('') + Object.values(M).flat().map(shade).join('') + `<path class="bm-det" d="${det}"/>`;
+  const side = (M, det, back) => `<g class="bm-sil"><ellipse cx="100" cy="30" rx="16.5" ry="20.5"/><path d="${SIL}"/><path d="${SIL}" transform="translate(200 0) scale(-1 1)"/></g>
+    ${back ? '<path class="bm-det" d="M90 46 C94 50 106 50 110 46"/>' : ''}
+    <g>${half(M, det)}</g><g transform="translate(200 0) scale(-1 1)">${half(M, det)}</g>`;
+  const defs = `<defs><linearGradient id="bmsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+    <radialGradient id="bmbg" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#26262c"/><stop offset="1" stop-color="#17171a"/></radialGradient></defs>`;
+  const svg = (M, det, back, lab) => `<svg viewBox="0 0 200 400" role="img" aria-label="${lab}">${defs}${side(M, det, back)}</svg>`;
+  return `<div class="bodymap bm2"><figure>${svg(F, DF, false, 'Rangos por músculo, de frente')}<figcaption>Frente</figcaption></figure><figure>${svg(B, DB, true, 'Rangos por músculo, de espaldas')}<figcaption>Espalda</figcaption></figure></div>`;
 }
 function vRangos() {
   const R = S.rk, br = rankOf(R.body), bw = bodyW();
   return `<div class="glass pad rankhero" style="--rc:${br.color}">${emblem(br, 84)}<div class="grow"><div class="xs mut">Rango del cuerpo completo</div><h1>${rkLabel(br)}</h1>
     <div class="rkbar"><i style="width:${Math.round(br.p * 100)}%"></i></div><div class="xs mut" style="margin-top:6px">${br.pts} puntos${br.next ? `. Te faltan ${Math.max(1, Math.round(RK_T[br.i + 1] * 100) - br.pts)} para ${br.next}` : ''}</div></div></div>
-  <button class="btn ghost block" style="margin-top:10px" data-a="rkguide">Ver todos los rangos y cómo subir</button>
+  <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-a="rkguide">Cómo subir</button><button class="btn hot" data-a="sorkfriends">Comparar con amigos</button></div>
   ${bw ? '' : '<p class="hint">Apunta tu peso en Progreso, Cuerpo: los rangos se calculan con tu peso corporal. Mientras tanto uso 75 kg.</p>'}
   <div class="glass pad" style="margin-top:12px">${bodyMap(R.mus, S.rkSel)}<p class="xs mut" style="margin:8px 0 0;text-align:center">Toca un músculo para ver sus ejercicios.</p></div>
   <div class="sec-t">Músculos</div>
@@ -2494,6 +2582,13 @@ document.addEventListener('click', async ev => {
     case 'somsgdel': soMsgDel(id); break;
     case 'sonotifread': soNotifAllRead(); break;
     case 'sopartneron': soPartnerOn(); break;
+    case 'sormus': { const g = el.dataset.g; S.so.rkpSel = S.so.rkpSel === g ? null : g; render(); break; }
+    case 'sorkcmp': soOpenRkCmp(id); break;
+    case 'sorkmus': { const g = el.dataset.g; S.so.rkc.sel = S.so.rkc.sel === g ? null : g; render(); break; }
+    case 'sorkside': S.so.rkc.side = el.dataset.k; render(); break;
+    case 'sorkpick': S.so.stack.pop(); soOpenRkCmp(id); break;
+    case 'sorkk': S.so.rkk = el.dataset.k; render(); break;
+    case 'sorkfriends': if (!S.so.me) { S.view = 'social'; S.so.page = null; S.so.view = null; S.so.stack = []; render(); toast('Crea tu perfil social para compararte con tus amigos'); } else { S.view = 'social'; S.so.view = null; S.so.stack = []; S.so.page = 'rkfriends'; S.so.rkb = null; render(); window.scrollTo(0, 0); } break;
     case 'sosave': soSaveProfile(false); break;
     case 'socreate': soSaveProfile(true); break;
     case 'sotg': el.classList.toggle('on'); el.setAttribute('aria-pressed', el.classList.contains('on')); break;
@@ -2905,6 +3000,8 @@ function vSocial() {
   if (so.page === 'chal') return vSoChallenge();
   if (so.page === 'saved') return vSoSaved();
   if (so.page === 'admin') return vSoAdmin();
+  if (so.page === 'rkcmp') return vSoRkCmp();
+  if (so.page === 'rkfriends') return vSoRkFriends();
   if (so.me === undefined) { soBoot(); return `<div class="narrow">${soSkel(3)}</div>`; }
   if (!so.sess) return `<div class="narrow"><div class="glass pad empty sohero"><h2>Entrena con tu gente</h2>
     <p class="mut">Sigue a tus amigos, mira sus entrenos y récords, coméntalos y compárate con ellos. Tus entrenos completos siguen en tu hoja de Google.</p>
@@ -2926,7 +3023,7 @@ function vSocial() {
       ${soPartnersHtml()}
       <div class="row between"><div class="sec-t" style="margin-top:14px">Retos</div><button class="mini" data-a="sochnew">Crear reto</button></div>
       ${!so.challenges ? soSkel() : mineCh.length || openCh.length ? mineCh.concat(openCh.slice(0, 6)).map(soChallengeCard).join('') : '<p class="mut sm">No hay retos activos. ¡Crea el primero!</p>'}
-      <div class="sec-t">Clasificación entre amigos</div>${soBoardHtml()}
+      <div class="row between" style="margin-top:22px"><div class="sec-t" style="margin:0">Clasificación entre amigos</div><button class="mini soicb" data-a="sopage" data-p="rkfriends">${IC.users}<span>Rangos</span></button></div>${soBoardHtml()}
       <div class="sec-t">Entrenos de la comunidad</div>${!so.comm ? soSkel() : so.comm.length ? so.comm.map(soActItem).join('') : '<p class="mut sm">Aún no hay entrenos públicos de gente que no sigas.</p>'}`;
   }
   return `<div class="narrow">${head}${body}<div style="height:20px"></div></div>`;
@@ -3254,7 +3351,7 @@ function vSoProfile() {
       ${soPinnedHtml(p.pinned, st.extra && st.extra.best)}
       ${soGraph(st.extra && st.extra.w || (st.ranks && st.ranks._w))}
       ${!self && S.so.me ? soCompareHtml(st) : ''}
-      <div class="sec-t">Rangos por músculo</div><div class="somusg">${ranks}</div>
+      ${soProfRanksHtml(p, st, self)}
       ${(st.prs || []).length ? `<div class="sec-t">Mejores marcas</div><div class="glass pad">${st.prs.map(x => `<div class="row between soprrow"><span>${esc(x.ex)}</span><b>${x.kg ? kg(x.kg) + ' kg × ' : ''}${x.reps}</b></div>`).join('')}</div>` : ''}
       ${(st.extra && st.extra.logros || []).length ? `<div class="sec-t">Logros (${st.extra.logros.length})</div><div class="sologros">${st.extra.logros.map(l => `<span title="${esc(l[1])}"><i>${l[0]}</i>${esc(l[1])}</span>`).join('')}</div>` : ''}
       ${soRoutinesHtml(st, self)}
@@ -3338,7 +3435,7 @@ function soMyHead(a, br, av, avc) {
   ${soGraph(soWeekRows(), true)}
   <div class="sec-t">Panel</div>
   <div class="sopanel"><button class="glass" data-a="gotab" data-v="progreso">${IC.chart}<b>Estadísticas</b></button><button class="glass" data-a="gotab" data-v="progreso">${IC.gym}<b>Ejercicios</b></button><button class="glass" data-a="goweight">${IC.ruler}<b>Medidas</b></button><button class="glass" data-a="gotab" data-v="historial">${IC.cal}<b>Calendario</b></button></div>
-  ${me ? `<div class="sopanel" style="margin-top:8px"><button class="glass" data-a="sosaved">${IC.mark}<b>Guardados</b></button><button class="glass" data-a="sopagego" data-p="chats">${IC.chat}<b>Mensajes</b></button>${S.so.myGym ? `<button class="glass" data-a="sogym" data-id="${S.so.myGym.id}">${IC.gym}<b>${esc(S.so.myGym.name)}</b></button>` : ''}<button class="glass" data-a="soqr">${IC.qr}<b>Mi código QR</b></button>${S.so.admin ? `<button class="glass" data-a="soadmin">${IC.shield}<b>Moderación</b></button>` : ''}</div>` : ''}
+  ${me ? `<div class="sopanel" style="margin-top:8px"><button class="glass" data-a="sosaved">${IC.mark}<b>Guardados</b></button><button class="glass" data-a="sopagego" data-p="chats">${IC.chat}<b>Mensajes</b></button><button class="glass" data-a="sopagego" data-p="rkfriends">${IC.users}<b>Rangos de amigos</b></button>${S.so.myGym ? `<button class="glass" data-a="sogym" data-id="${S.so.myGym.id}">${IC.gym}<b>${esc(S.so.myGym.name)}</b></button>` : ''}<button class="glass" data-a="soqr">${IC.qr}<b>Mi código QR</b></button>${S.so.admin ? `<button class="glass" data-a="soadmin">${IC.shield}<b>Moderación</b></button>` : ''}</div>` : ''}
   <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-a="editprof">Datos personales</button><button class="btn ghost" data-a="appsettings">Ajustes de la app</button></div>
   ${me && (S.so.me.live || S.w) ? '' : ''}`;
 }
@@ -4200,9 +4297,112 @@ const soSkel = (n = 2, h = 120) => `<div class="soskel" role="status" aria-label
   });
 })();
 function soRefreshAll() {
-  const so = S.so; so.feed = so.comm = so.sug = so.live = so.challenges = so.board = so.notif = so.partners = null; so._lf = false;
+  const so = S.so; so.feed = so.comm = so.sug = so.live = so.challenges = so.board = so.notif = so.partners = so.rkb = null; so._lf = false;
   try { soLoadFeed(); } catch (e) {}
   render(); toast('Actualizado');
+}
+
+
+/* =================== Rangos entre amigos: cuerpo coloreado y comparación =================== */
+const soRkMus = st => { const m = {}; RK_GROUPS.forEach(g => { const x = st && st.ranks && st.ranks[g]; m[g] = x && x.s ? +x.s : 0; }); return m; };
+const soRkBody = mus => RK_GROUPS.reduce((s, g) => s + (mus[g] || 0), 0) / RK_GROUPS.length;
+const soFirst = p => esc(String((p && p.name) || '').split(' ')[0] || 'Amigo');
+/* Mapa del cuerpo de otra persona: mismos colores que tu mapa, tocar un músculo lo resalta aquí */
+function soBodyFig(mus, side, sel, label, act) {
+  let html = bodyMap(mus, sel);
+  html = act === false ? html.replace(/ data-a="rksel" data-g="[^"]*"/g, '').replace(/ role="img" aria-label="[^"]*"/g, ' aria-hidden="true"') : html.replace(/data-a="rksel"/g, `data-a="${act || 'sormus'}"`);
+  const figs = html.split('<figure>').slice(1).map(f => '<figure>' + f.replace(/<\/div>\s*$/, ''));
+  const f = side === 'back' ? figs[1] : figs[0];
+  return label ? f.replace(/<figcaption>[^<]*<\/figcaption>/, `<figcaption>${label}</figcaption>`) : f;
+}
+function soBodyBoth(mus, sel, act) { return `<div class="bodymap">${soBodyFig(mus, 'front', sel, 'Frente', act)}${soBodyFig(mus, 'back', sel, 'Espalda', act)}</div>`; }
+function soRkLeg() { return `<div class="sorkleg" aria-label="Colores de los rangos">${RANKS.map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`; }
+const soAgoUpd = t => t ? `Rangos actualizados ${soAgo(t)}` : '';
+
+/* ---------- Sección de rangos en el perfil de otra persona ---------- */
+function soProfRanksHtml(p, st, self) {
+  const mus = soRkMus(st), any = RK_GROUPS.some(g => mus[g] > 0), sel = S.so.rkpSel;
+  const list = RK_GROUPS.map(g => { const r = rankOf(mus[g]); return `<button class="somus ${sel === g ? 'on' : ''}" data-a="sormus" data-g="${g}" style="--rc:${r.color}" aria-pressed="${sel === g}">${emblem(r, 26)}<b>${esc(g)}</b><span>${mus[g] > 0 ? esc(rkLabel(r)) : '—'}</span></button>`; }).join('');
+  return `<div class="sorkhd"><h2 class="sec-t">Rangos por músculo</h2>${!self && S.so.me ? `<button class="mini soicb" data-a="sorkcmp" data-id="${p.id}">${IC.users}<span>Comparar</span></button>` : ''}</div>
+    ${any ? `<div class="glass pad" style="margin-top:10px">${soBodyBoth(mus, sel)}${soRkLeg()}<p class="xs mut" style="text-align:center;margin:6px 0 0">${soAgoUpd(st.updated_at)}</p></div>` : `<div class="glass pad empty" style="margin-top:10px"><p class="mut sm">${self ? 'Todavía' : soFirst(p) + ' todavía'} no tiene rangos: aparecen al registrar entrenos con peso.</p></div>`}
+    <div class="somusg" style="margin-top:10px">${list}</div>`;
+}
+
+/* ---------- Cara a cara: tú contra un amigo ---------- */
+async function soOpenRkCmp(id) {
+  S.so.stack.push({ view: S.so.view, page: S.so.page, list: S.so.list });
+  S.so.page = 'rkcmp'; S.so.view = null; S.view = 'social';
+  const P = S.so.prof && S.so.prof.p && S.so.prof.p.id === id && S.so.prof.st ? { p: S.so.prof.p, st: S.so.prof.st } : null;
+  S.so.rkc = { id, side: (S.so.rkc && S.so.rkc.side) || 'front', sel: null, p: P && P.p, st: P && P.st };
+  render(); window.scrollTo(0, 0);
+  if (!P) try { const sb = await sbLoad();
+    const p = soQ(await sb.from('profiles').select(SOCOLS).eq('id', id).maybeSingle()), st = soQ(await sb.from('profile_stats').select('id,ranks,updated_at').eq('id', id).maybeSingle());
+    if (S.so.rkc && S.so.rkc.id === id) { S.so.rkc.p = p || { id, name: 'Perfil', username: '' }; S.so.rkc.st = st || null; S.so.rkc.err = !st; render(); }
+  } catch (e) { if (S.so.rkc) { S.so.rkc.err = true; render(); } }
+  if (!S.so.rkb) soLoadRkBoard();
+}
+function vSoRkCmp() {
+  const C = S.so.rkc || {}, back = `<div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><h1 class="sotitle-s">Cara a cara</h1><span style="width:70px"></span></div>`;
+  if (!C.p) return `<div class="narrow">${back}${soSkel(2, 200)}</div>`;
+  if (C.err || !C.st) return `<div class="narrow">${back}<div class="glass pad empty"><h3 class="row" style="gap:8px">${IC.lock} No puedes ver sus rangos</h3><p class="mut sm">Sigue a ${esc(C.p.name)} y, cuando acepte, podréis compararos.</p></div></div>`;
+  const me = S.so.me, A = S.rk.mus, B = soRkMus(C.st), ra = rankOf(S.rk.body), rb = rankOf(soRkBody(B)), sel = C.sel, them = soFirst(C.p);
+  let w = 0, l = 0, t = 0; RK_GROUPS.forEach(g => { const x = rankOf(A[g]).pts, y = rankOf(B[g]).pts; if (x > y) w++; else if (y > x) l++; else t++; });
+  const friends = (S.so.rkb || []).filter(x => x.id !== me.id && x.st);
+  const head = (p, r, pts, mine) => `<div class="sorkh ${mine ? 'me' : ''}" style="--rc:${r.color}">${soAv(p, 44)}<b>${mine ? 'Tú' : them}</b>${emblem(r, 34)}<span class="sorkl">${esc(rkLabel(r))}</span><span class="xs mut">${pts} puntos</span></div>`;
+  const rows = RK_GROUPS.map(g => { const a = rankOf(A[g]), b = rankOf(B[g]), mx = Math.max(1, a.pts, b.pts), win = a.pts > b.pts ? 'a' : b.pts > a.pts ? 'b' : '';
+    return `<button class="sorkr ${sel === g ? 'on' : ''} ${win}" data-a="sorkmus" data-g="${g}" aria-pressed="${sel === g}" aria-label="${esc(g)}: tú ${a.pts ? esc(rkLabel(a)) : 'sin rango'}, ${them} ${b.pts ? esc(rkLabel(b)) : 'sin rango'}">
+      <span class="sorks a" style="--rc:${a.color}">${emblem(a, 26)}<span><b>${a.pts ? esc(rkLabel(a)) : '—'}</b><small>${a.pts}</small></span></span>
+      <span class="sorkm"><b>${esc(g)}</b><span class="sorkbar"><i class="a" style="width:${Math.round(a.pts / mx * 50)}%;background:${a.color}"></i><i class="b" style="width:${Math.round(b.pts / mx * 50)}%;background:${b.color}"></i></span></span>
+      <span class="sorks b" style="--rc:${b.color}"><span><b>${b.pts ? esc(rkLabel(b)) : '—'}</b><small>${b.pts}</small></span>${emblem(b, 26)}</span></button>`; }).join('');
+  const verdict = w > l ? `Vas por delante en <b>${w}</b> de ${RK_GROUPS.length} músculos` : l > w ? `${them} va por delante en <b>${l}</b> de ${RK_GROUPS.length} músculos` : `Empate: <b>${w}</b> músculos cada uno`;
+  return `<div class="narrow">${back}
+    ${friends.length > 1 ? `<div class="chips sorkpick" role="group" aria-label="Elegir amigo">${friends.map(f => `<button class="chip ${f.id === C.id ? 'on' : ''}" data-a="sorkpick" data-id="${f.id}">${soAv(f, 20)}<span>${esc(String(f.name).split(' ')[0])}</span></button>`).join('')}</div>` : ''}
+    <div class="glass pad sorkhead">${head(me, ra, ra.pts, true)}<span class="sorkvs" aria-hidden="true">VS</span>${head(C.p, rb, rb.pts)}</div>
+    <p class="sorkverd">${verdict}${t ? ` · ${t} empate${t > 1 ? 's' : ''}` : ''}</p>
+    <div class="glass pad">
+      <div class="seg sorkside" role="group" aria-label="Lado del cuerpo"><button class="${C.side === 'front' ? 'on' : ''}" data-a="sorkside" data-k="front" aria-pressed="${C.side === 'front'}">Frente</button><button class="${C.side === 'back' ? 'on' : ''}" data-a="sorkside" data-k="back" aria-pressed="${C.side === 'back'}">Espalda</button></div>
+      <div class="bodymap sorkbodies">${soBodyFig(A, C.side, sel, 'Tú', 'sorkmus')}${soBodyFig(B, C.side, sel, them, 'sorkmus')}</div>
+      ${soRkLeg()}
+      ${sel ? soRkSelHtml(sel, A, B, them) : '<p class="xs mut" style="text-align:center;margin:8px 0 0">Toca un músculo para compararlo.</p>'}
+    </div>
+    <h2 class="sec-t">Músculo a músculo</h2>
+    <div class="glass sorklist">${rows}</div>
+    <p class="xs mut" style="margin:10px 2px">${soAgoUpd(C.st.updated_at)}. Los rangos de cada uno se calculan con su propio peso corporal, así que podéis compararos aunque peséis distinto.</p>
+    <div style="height:20px"></div></div>`;
+}
+function soRkSelHtml(g, A, B, them) {
+  const a = rankOf(A[g]), b = rankOf(B[g]), d = a.pts - b.pts;
+  const txt = !a.pts && !b.pts ? 'Ninguno tiene rango todavía.' : d > 0 ? `Le sacas <b>${d}</b> puntos.` : d < 0 ? `${them} te saca <b>${-d}</b> puntos.${a.next ? ' ' + esc(rkHint(g)) : ''}` : 'Vais igualados.';
+  return `<div class="sorksel"><b>${esc(g)}</b><p class="sm" style="margin:4px 0 0">${txt}</p></div>`;
+}
+
+/* ---------- Clasificación de rangos entre amigos ---------- */
+async function soLoadRkBoard() {
+  if (S.so._lrk || !S.so.me) return; S.so._lrk = true;
+  try { const sb = await sbLoad(), me = S.so.me.id;
+    const ids = [me, ...soQ(await sb.from('follows').select('following').eq('follower', me).eq('status', 'accepted')).map(x => x.following)];
+    const ps = soQ(await sb.from('profiles').select(SOCOLS).in('id', ids)), st = soQ(await sb.from('profile_stats').select('id,ranks,updated_at').in('id', ids));
+    S.so.rkb = ps.map(p => ({ ...p, st: p.id === me ? { ranks: Object.fromEntries(RK_GROUPS.map(g => [g, { s: S.rk.mus[g] || 0 }])) } : st.find(s => s.id === p.id) || null }));
+  } catch (e) { S.so.rkb = []; }
+  finally { S.so._lrk = false; if (S.view === 'social') render(); }
+}
+function vSoRkFriends() {
+  const back = `<div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><h1 class="sotitle-s">Rangos</h1><span style="width:70px"></span></div>`;
+  const L = S.so.rkb; if (!L) { soLoadRkBoard(); return `<div class="narrow">${back}${soSkel(3, 80)}</div>`; }
+  const k = S.so.rkk || 'Cuerpo', me = S.so.me.id;
+  const score = x => { const m = soRkMus(x.st); return k === 'Cuerpo' ? soRkBody(m) : m[k] || 0; };
+  const rows = L.filter(x => x.st).map(x => ({ x, s: score(x) })).sort((a, b) => b.s - a.s);
+  const hidden = L.filter(x => !x.st).length;
+  return `<div class="narrow">${back}
+    <div class="chips sorkk" role="group" aria-label="Qué comparar">${['Cuerpo', ...RK_GROUPS].map(g => `<button class="chip ${k === g ? 'on' : ''}" data-a="sorkk" data-k="${g}" aria-pressed="${k === g}">${esc(g)}</button>`).join('')}</div>
+    ${rows.length < 2 ? `<div class="glass pad empty soempty">${IC.users}<h3>Todavía no hay con quién compararse</h3><p class="mut sm">Sigue a tus amigos y, cuando acepten, verás aquí sus rangos y su cuerpo coloreado.</p><button class="btn hot" data-a="sopage" data-p="search">Buscar amigos</button></div>` : ''}
+    <div class="sorkboard">${rows.map(({ x, s }, i) => { const r = rankOf(s), mine = x.id === me;
+      return `<button class="glass sorkb ${mine ? 'me' : ''}" data-a="${mine ? 'gorank' : 'sorkcmp'}" data-id="${x.id}" style="--rc:${r.color}">
+        <span class="sorkpos ${i < 3 ? 'top' : ''}">${i + 1}</span>${soAv(x, 40)}
+        <span class="grow" style="min-width:0"><b>${mine ? 'Tú' : esc(x.name)}</b><span class="sorkl">${emblem(r, 18)} ${s > 0 ? esc(rkLabel(r)) : 'Sin rango'}</span><span class="xs mut">${r.pts} puntos</span></span>
+        <span class="sorkmini" aria-hidden="true">${soBodyFig(soRkMus(x.st), 'front', k === 'Cuerpo' ? null : k, '', false)}</span></button>`; }).join('')}</div>
+    ${hidden ? `<p class="xs mut" style="margin:10px 2px">${hidden} ${hidden === 1 ? 'persona no comparte' : 'personas no comparten'} sus rangos todavía.</p>` : ''}
+    <div style="height:20px"></div></div>`;
 }
 
 (async function boot() {
