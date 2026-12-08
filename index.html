@@ -1172,21 +1172,23 @@ const RANKS = [['Novato', '#4a4a52'], ['Hierro', '#8d939c'], ['Bronce', '#c98244
 const RK_T = [0, .15, .3, .45, .6, .75, .9, 1.05];
 const RK_GROUPS = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Antebrazo', 'Core', 'Cuádriceps', 'Femoral', 'Glúteo', 'Gemelo'];
 /* 1RM estimado ÷ peso corporal que corresponde al rango Magma en cada ejercicio */
-const STD = { banca: 1.575, bancainc: 1.35, bancadecl: 1.62, smithinc: 1.35, bancamanc: .585, inclmanc: .495, declmaq: 1.62, pressmaq: 1.575, aperturas: .54, apermanc: .36, cruces: .54, cruceslow: .45, contractor: 1.305, pullover: .45, svend: .225,
-  jalon: 1.35, jalonsup: 1.35, jalonuni: .63, jalonbrazos: .63, remobarra: 1.305, remopendlay: 1.26, remomanc: .675, remot: 1.395, remopecho: 1.26, remopolea: 1.395, remomaq: 1.44, pesomuerto: 2.34, rackpull: 2.7, hiperext: .72, buenosdias: 1.26, encogimientos: 2.16,
-  militar: .99, pressmanc: .45, arnold: .36, pressmaqh: 1.08, landmine: .81, laterales: .252, latpolea: .35, latmaq: .63, frontales: .252, pajaros: .225, revpec: .99, facepull: .675, remoment: .81,
-  curlbarra: .792, curlz: .792, curlmanc: .342, martillo: .36, curlinc: .27, curlpredmaq: .675, curlpred: .675, curlconc: .27, curlpolea: .792, curlbayes: .54, curlarana: .27, curlmartpolea: .792,
-  curlinv: .54, curlmuneca: .54, curlmunecainv: .36, farmer: .72,
-  triceppolea: .9, tricuerda: .792, triuni: .405, fondosmaq: 1.44, trinuca: .81, trinucapolea: .81, frances: .72, cerrado: 1.35, jm: .99, patada: .18,
-  sentadilla: 2.16, frontal: 1.71, goblet: .81, smithsq: 2.07, hack: 2.34, pendulo: 2.34, beltsquat: 1.98, prensa: 3.69, extension: 1.305, bulgara: .54, zancadas: .54, zancadaspaseo: .54,
-  rumano: 1.845, rumanomanc: .81, pmpiernas: 1.98, femoral: .99, femtumbado: .99, femsentado: 1.08, kettleswing: .54,
-  hipthrust: 2.52, hipmaq: 2.25, hipuni: 1.08, patadapolea: .54, abductora: 1.62, aductora: 1.62, sumo: 2.52, sentsumo: 1.98, pullthrough: .9,
-  gemelos: 2.34, gemsentado: 1.665, gemprensa: 2.97, gemuni: .9, crunchpolea: 1.08 };
+const STD = { banca: 1.86, bancainc: 1.58, bancadecl: 1.94, smithinc: 1.6, bancamanc: .8, inclmanc: .74, declmaq: 2.0, pressmaq: 1.87, aperturas: .76, apermanc: .5, cruces: .76, cruceslow: .63, contractor: 1.78, pullover: .63, svend: .32,
+  jalon: 1.55, jalonsup: 1.55, jalonuni: .87, jalonbrazos: .87, remobarra: 1.57, remopendlay: 1.51, remomanc: .91, remot: 1.67, remopecho: 1.7, remopolea: 1.65, remomaq: 1.95, pesomuerto: 2.94, rackpull: 3.4, hiperext: .97, buenosdias: 1.51, encogimientos: 2.6,
+  militar: 1.22, pressmanc: .64, arnold: .5, pressmaqh: 1.72, landmine: .97, laterales: .4, latpolea: .45, latmaq: 1.31, frontales: .35, pajaros: .32, revpec: 1.39, facepull: 1.1, remoment: .97,
+  curlbarra: .95, curlz: .95, curlmanc: .48, martillo: .49, curlinc: .38, curlpredmaq: .92, curlpred: .92, curlconc: .38, curlpolea: 1.13, curlbayes: .62, curlarana: .38, curlmartpolea: 1.1,
+  curlinv: .65, curlmuneca: .7, curlmunecainv: .5, farmer: 1.0,
+  triceppolea: 1.24, tricuerda: 1.1, triuni: .57, fondosmaq: 1.95, trinuca: 1.09, trinucapolea: 1.1, frances: .86, cerrado: 1.62, jm: 1.19, patada: .25,
+  sentadilla: 2.54, frontal: 2.05, goblet: 1.13, smithsq: 2.48, hack: 3.04, pendulo: 3.04, beltsquat: 2.38, prensa: 4.8, extension: 2.08, bulgara: .76, zancadas: .76, zancadaspaseo: .76,
+  rumano: 2.21, rumanomanc: 1.13, pmpiernas: 2.38, femoral: 1.4, femtumbado: 1.4, femsentado: 1.66, kettleswing: .76,
+  hipthrust: 3.32, hipmaq: 3.0, hipuni: 1.5, patadapolea: .73, abductora: 2.2, aductora: 2.2, sumo: 3.02, sentsumo: 2.38, pullthrough: 1.2,
+  gemelos: 3.29, gemsentado: 2.2, gemprensa: 4.0, gemuni: 1.22, crunchpolea: 1.49 };
 /* Ejercicios de peso corporal: repeticiones para Magma y, si llevan lastre, 1RM total ÷ peso corporal */
 const STD_REPS = { dominadas: 20, chinups: 22, dominasist: 25, remoinv: 25, fondos: 30, flexiones: 50, flexdiam: 40, fondosbanco: 40, nordic: 12, sissy: 20, glutham: 20, puente: 40, stepup: 30, colgado: 120,
   plancha: 180, planchalat: 120, crunch: 40, bicicleta: 60, elevpiernas: 30, elevsuelo: 40, rueda: 25, pallof: 30, russian: 60, deadbug: 40, hollow: 90, lenador: 30, mountain: 80 };
 const STD_LASTRE = { dominadas: 1.75, chinups: 1.8, fondos: 1.9, fondosbanco: 1.6, dominasist: 1.6 };
-const GDEF = { Pecho: 1.5, Espalda: 1.3, Hombro: .8, 'Bíceps': .6, 'Tríceps': .8, Antebrazo: .5, Core: 1.0, 'Cuádriceps': 2.0, Femoral: 1.0, 'Glúteo': 2.0, Gemelo: 2.0 };
+const GDEF = { Pecho: 2.0, Espalda: 1.75, Hombro: 1.1, 'Bíceps': .8, 'Tríceps': 1.1, Antebrazo: .7, Core: 1.4, 'Cuádriceps': 2.7, Femoral: 1.4, 'Glúteo': 2.7, Gemelo: 2.7 };
+/* Peso corporal ajustado: la fuerza no crece en línea recta con el peso (como el Wilks), así que nadie gana rango solo por pesar menos */
+const bwEff = bw => 75 * Math.pow((bw || 75) / 75, .67);
 function stdOf(e) {
   if (!e || !RK_GROUPS.includes(e.grupo)) return null;
   if (STD[e.id]) return { t: 'w', v: STD[e.id] };
@@ -1194,14 +1196,15 @@ function stdOf(e) {
   const n = (e.nombre || '').toLowerCase();
   if (/fondos|dominada|flexion/.test(n)) return { t: 'r', v: 30, l: 1.8 };
   let v = GDEF[e.grupo];
-  if (/mancuerna/.test(n)) v *= .4; else if (/unilateral|a un brazo|a una mano|a una pierna/.test(n)) v *= .45;
+  if (/mancuerna/.test(n)) v *= .4; else if (/unilateral|a un brazo|a una mano|a una pierna/.test(n)) v *= .5;
   return { t: 'w', v };
 }
 const sexF = () => AJ().sexo === 'mujer' ? .65 : 1;
 function bodyW() { const ms = S.data.medidas.filter(m => m.peso).sort((a, b) => a.fecha.localeCompare(b.fecha)); return ms.length ? ms[ms.length - 1].peso : null; }
 function setScore(st, s, bw) {
-  if (st.t === 'w') return e1rm(s.peso, s.reps) / bw / st.v;
-  if (st.l) return e1rm(bw + (s.peso || 0), s.reps) / bw / st.l;
+  const r = Math.min(s.reps || 0, 12);  // más de 12 reps infla el 1RM estimado
+  if (st.t === 'w') return e1rm(s.peso, r) / bwEff(bw) / st.v;
+  if (st.l) return e1rm(bw + (s.peso || 0), r) / bw / st.l;
   return (s.reps || 0) / st.v;
 }
 /* Rango de un músculo: mezcla de sus mejores ejercicios para que uno solo "fácil" no lo dispare */
@@ -1214,7 +1217,9 @@ function computeRanks() {
   const ex = {}, bw = bodyW() || 75;
   Object.entries(S.ix.hist).forEach(([id, h]) => {
     const st = stdOf(S.ix.ej[id]); if (!st) return;
-    let best = 0; const f = sexF(); h.forEach(x => x.sets.filter(work).forEach(s => { const v = setScore(st, s, bw) / f; if (v > best) best = v; }));
+    const f = sexF(), ses = h.map(x => x.sets.filter(work).reduce((m, s) => Math.max(m, setScore(st, s, bw) / f), 0)).filter(v => v > 0).sort((a, b) => b - a);
+    /* Una marca suelta muy por encima de todas las demás suele ser un error al apuntar: se limita a +30 % sobre la siguiente */
+    let best = ses[0] || 0; if (ses.length >= 2 && best > ses[1] * 1.3) best = ses[1] * 1.3;
     if (best > 0) ex[id] = best;
   });
   const mus = {};
@@ -1237,7 +1242,7 @@ function rkHint(g) {
   const target = RK_T[r.i + 1], [id] = list[0], s2 = list[1] ? list[1][1] : null;
   const need = (s2 != null ? (target - .4 * s2) / .6 : target / .85) * sexF();
   const e = exObj(id), st = stdOf(e), bw = bodyW() || 75, nx = RANKS[r.i + 1][0];
-  if (st.t === 'w') { const stp = stepOf(id); return `Para ${nx}: ${e.nombre} con ${kg(Math.max(stp, Math.ceil(need * st.v * bw / (1 + 8 / 30) / stp - 1e-9) * stp))} kg × 8`; }
+  if (st.t === 'w') { const stp = stepOf(id); return `Para ${nx}: ${e.nombre} con ${kg(Math.max(stp, Math.ceil(need * st.v * bwEff(bw) / (1 + 8 / 30) / stp - 1e-9) * stp))} kg × 8`; }
   if (st.l) { const reps = Math.ceil(30 * (need * st.l - 1)); if (reps <= 15) return `Para ${nx}: ${e.nombre} × ${Math.max(1, reps)} sin lastre`; return `Para ${nx}: ${e.nombre} con ${kg(Math.ceil((need * st.l * bw / (1 + 8 / 30) - bw) / 1.25) * 1.25)} kg de lastre × 8`; }
   return `Para ${nx}: ${e.nombre} × ${Math.ceil(need * st.v)}`;
 }
@@ -1258,7 +1263,7 @@ const RK_REF = { Pecho: 'banca', Espalda: 'jalon', Hombro: 'militar', 'Bíceps':
 function rkReq(id, s) {
   const e = S.ix.ej[id], st = stdOf(e), bw = bodyW() || 75, f = sexF();
   if (!st || s <= 0) return null;
-  if (st.t === 'w') { const w = s * f * st.v * bw / (1 + 8 / 30); return { txt: `${kg(Math.max(stepOf(id), roundW(w, stepOf(id))))} kg × 8` }; }
+  if (st.t === 'w') { const w = s * f * st.v * bwEff(bw) / (1 + 8 / 30); return { txt: `${kg(Math.max(stepOf(id), roundW(w, stepOf(id))))} kg × 8` }; }
   if (st.l) { const reps = Math.ceil(30 * (s * f * st.l - 1)); if (reps <= 15) return { txt: `${Math.max(1, reps)} reps sin lastre` }; const l = s * f * st.l * bw / (1 + 8 / 30) - bw; return { txt: `+${kg(Math.max(2.5, roundW(l, 2.5)))} kg × 8` }; }
   return { txt: `${Math.ceil(s * f * st.v)} reps` };
 }
@@ -1354,7 +1359,7 @@ function vRangos() {
       ${exs.map(([id, s]) => { const er = rankOf(s), nx = er.next ? rkReq(id, RK_T[er.i + 1]) : null; return `<div><span>${esc(exName(id))}${nx ? `<small class="mut" style="display:block">Para ${er.next}: ${nx.txt}</small>` : ''}</span><span style="color:${er.color};font-weight:700">${rkLabel(er)}</span></div>`; }).join('') || '<div class="mut">Aún no has registrado ejercicios de este músculo.</div>'}
       <div class="xs mut" style="margin:12px 0 4px;text-transform:uppercase;letter-spacing:.04em">Escalera de ${esc(g)}</div>
       ${rkLadder(g)}</div>` : ''}`; }).join('')}</div>
-  <p class="xs mut" style="margin:12px 2px">Cada ejercicio, de máquina o de peso libre, tiene su referencia: su rango sale de tu mejor 1RM estimado dividido por tu peso corporal. El rango de un músculo combina sus dos mejores ejercicios, y el del cuerpo completo es la media de los ${RK_GROUPS.length} músculos, así que para subirlo hay que entrenar todo el cuerpo. Los calentamientos no cuentan.</p>`;
+  <p class="xs mut" style="margin:12px 2px">Cada ejercicio, de máquina o de peso libre, tiene su referencia: su rango sale de tu mejor 1RM estimado (contando hasta 12 reps) comparado con el nivel élite de ese ejercicio para tu peso corporal. Las referencias salen de los datos de Strength Level y el peso se ajusta como en el Wilks, así que pesar menos no da ventaja. El rango de un músculo combina sus dos mejores ejercicios, y el del cuerpo completo es la media de los ${RK_GROUPS.length} músculos, así que para subirlo hay que entrenar todo el cuerpo. Los calentamientos no cuentan.</p>`;
 }
 
 
@@ -2178,8 +2183,8 @@ function coach(ejId, planRows, skip) {
     const e = S.ix.ej[ejId], st = stdOf(e), bw = bodyW() || 75, inc = stepOf(ejId);
     if (st && st.t === 'w') {
       const mus = S.rk && S.rk.mus && e ? S.rk.mus[e.grupo] : 0;
-      const lvl = mus > .1 ? mus * .85 : ({ ini: .25, int: .4, ava: .55 }[AJ().nivel] || .3);
-      const p = snapW(bw * st.v * lvl * (equipoOf(e) === 'manc' ? .5 : 1) * sexF() / (1 + (hi0 + 2) / 30), inc);
+      const lvl = mus > .1 ? mus * .85 : ({ ini: .19, int: .31, ava: .42 }[AJ().nivel] || .23);
+      const p = snapW(bwEff(bw) * st.v * lvl * (equipoOf(e) === 'manc' ? .5 : 1) * sexF() / (1 + (hi0 + 2) / 30), inc);
       if (p > 0) return { kind: 'new', lo: lo0, hi: hi0, inc, pesos: Array(nWork).fill(p), reps: Array(nWork).fill(hi0), lines: [], msg: `Primera vez: empieza con ${kg(p)} kg y haz ${hi0} reps. Es una estimación por tu nivel; si te sobran más de 3 reps, sube ${kg(inc)} kg en la siguiente serie.`, tip };
     }
     return { kind: 'new', lo: lo0, hi: hi0, inc, pesos: Array(nWork).fill(null), reps: Array(nWork).fill(hi0), lines: [], msg: `Primera vez: elige un peso con el que llegues a ${hi0} reps dejando 2 en reserva. Con eso calcularé la próxima.`, tip };
