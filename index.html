@@ -1174,7 +1174,7 @@ const RK_GROUPS = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Antebra
 /* 1RM estimado ÷ peso corporal que corresponde al rango Magma en cada ejercicio */
 const STD = { banca: 1.575, bancainc: 1.35, bancadecl: 1.62, smithinc: 1.35, bancamanc: .585, inclmanc: .495, declmaq: 1.62, pressmaq: 1.575, aperturas: .54, apermanc: .36, cruces: .54, cruceslow: .45, contractor: 1.305, pullover: .45, svend: .225,
   jalon: 1.35, jalonsup: 1.35, jalonuni: .63, jalonbrazos: .63, remobarra: 1.305, remopendlay: 1.26, remomanc: .675, remot: 1.395, remopecho: 1.26, remopolea: 1.395, remomaq: 1.44, pesomuerto: 2.34, rackpull: 2.7, hiperext: .72, buenosdias: 1.26, encogimientos: 2.16,
-  militar: .99, pressmanc: .45, arnold: .36, pressmaqh: 1.08, landmine: .81, laterales: .252, latpolea: .18, latmaq: .63, frontales: .252, pajaros: .225, revpec: .99, facepull: .675, remoment: .81,
+  militar: .99, pressmanc: .45, arnold: .36, pressmaqh: 1.08, landmine: .81, laterales: .252, latpolea: .35, latmaq: .63, frontales: .252, pajaros: .225, revpec: .99, facepull: .675, remoment: .81,
   curlbarra: .792, curlz: .792, curlmanc: .342, martillo: .36, curlinc: .27, curlpredmaq: .675, curlpred: .675, curlconc: .27, curlpolea: .792, curlbayes: .54, curlarana: .27, curlmartpolea: .792,
   curlinv: .54, curlmuneca: .54, curlmunecainv: .36, farmer: .72,
   triceppolea: .9, tricuerda: .792, triuni: .405, fondosmaq: 1.44, trinuca: .81, trinucapolea: .81, frances: .72, cerrado: 1.35, jm: .99, patada: .18,
@@ -1225,7 +1225,7 @@ function rankOf(s) {
   s = s || 0; let i = 0; while (i < RK_T.length - 1 && s >= RK_T[i + 1]) i++;
   const lo = RK_T[i], hi = RK_T[i + 1] != null ? RK_T[i + 1] : lo + .15, p = Math.max(0, Math.min(1, (s - lo) / (hi - lo)));
   const div = i === 0 ? '' : i === RK_T.length - 1 ? '' : ['III', 'II', 'I'][Math.min(2, Math.floor(p * 3))];
-  return { i, name: RANKS[i][0], color: RANKS[i][1], div, p, s, pts: Math.round(s * 100), next: RANKS[i + 1] ? RANKS[i + 1][0] : null };
+  return { i, name: RANKS[i][0], color: RANKS[i][1], div, p, s, pts: Math.floor(s * 100 + 1e-9), next: RANKS[i + 1] ? RANKS[i + 1][0] : null };
 }
 const rkLabel = r => r.name + (r.div ? ' ' + r.div : '');
 const emblem = (r, size) => `<svg class="emb" viewBox="0 0 64 72" width="${size}" height="${Math.round(size * 72 / 64)}" aria-hidden="true"><polygon points="32,2 62,19 62,53 32,70 2,53 2,19" fill="${r.color}"/><polygon points="32,10 55,23 55,49 32,62 9,49 9,23" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/><text x="32" y="45" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="900" font-style="italic" font-size="${r.div && r.div.length > 2 ? 19 : 23}" fill="${inkFor(r.color)}">${r.div || (r.i ? 'M' : '·')}</text></svg>`;
