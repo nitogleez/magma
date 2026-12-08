@@ -2912,7 +2912,7 @@ function soStats() {
     const h = (S.ix.hist[id] || []).flatMap(x => x.sets.map(s => ({ ...s, f: x.fecha }))).filter(work);
     const b = h.sort((x, y) => e1rm(y.peso, y.reps) - e1rm(x.peso, x.reps))[0];
     return b ? { ex: exName(id), kg: b.peso || 0, reps: b.reps || 0, f: b.f } : null; }).filter(Boolean);
-  return { ranks, streak: racha(), workouts_total: st.n, workouts_week: sesionesEntre(ws, addDays(ws, 6)).length, prs, extra: soExtra(), updated_at: new Date().toISOString() };
+  return { ranks, streak: racha(), workouts_total: st.n, workouts_week: sesionesEntre(ws, addDays(ws, 6)).length, prs, extra: { ...soExtra(), rv: 2 }, updated_at: new Date().toISOString() };
 }
 async function soSync() {
   if (!soOK() || !S.so.me || !S.data) return;
@@ -2920,7 +2920,7 @@ async function soSync() {
     const sb = await sbLoad(), id = S.so.me.id, br = rankOf(S.rk.body);
     soQ(await sb.from('profiles').update({ level: Math.round((S.rk.body || 0) * 1000) / 1000, rank_label: rkLabel(br) }).eq('id', id));
     soQ(await sb.from('profile_stats').upsert({ id, ...soStats() }));
-    store('magma_sosync', today());
+    store('magma_sosync', today() + '|rv2');
   } catch (e) { console.warn('soSync', e); }
 }
 const soShowSets = () => load('magma_so_sets') !== 'no';
@@ -3043,7 +3043,7 @@ function soSugHtml() {
 }
 function soAfterMe() {
   soLoadNet(); soLoadNotif(); soLoadChats(); soLoadSaved(); soLoadMutes(); soCheckAdmin(); soLoadGym().then(() => { if (S.view === 'social' || S.view === 'perfil') render(); }); soRealtime(); soSyncChallenges();
-  if (load('magma_push') === 'si') soPushEnable(false); if (load('magma_sosync') !== today()) soSync();
+  if (load('magma_push') === 'si') soPushEnable(false); if (load('magma_sosync') !== today() + '|rv2') soSync();
 }
 let soBooting = false;
 async function soBoot() {
