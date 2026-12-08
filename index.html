@@ -1172,21 +1172,12 @@ const RANKS = [['Novato', '#4a4a52'], ['Hierro', '#8d939c'], ['Bronce', '#c98244
 const RK_T = [0, .15, .3, .45, .6, .75, .9, 1.05];
 const RK_GROUPS = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Antebrazo', 'Core', 'Cuádriceps', 'Femoral', 'Glúteo', 'Gemelo'];
 /* 1RM estimado ÷ peso corporal que corresponde al rango Magma en cada ejercicio */
-const STD = { banca: 1.86, bancainc: 1.58, bancadecl: 1.94, smithinc: 1.6, bancamanc: .8, inclmanc: .74, declmaq: 2.0, pressmaq: 1.87, aperturas: .76, apermanc: .5, cruces: .76, cruceslow: .63, contractor: 1.78, pullover: .63, svend: .32,
-  jalon: 1.55, jalonsup: 1.55, jalonuni: .87, jalonbrazos: .87, remobarra: 1.57, remopendlay: 1.51, remomanc: .91, remot: 1.67, remopecho: 1.7, remopolea: 1.65, remomaq: 1.95, pesomuerto: 2.94, rackpull: 3.4, hiperext: .97, buenosdias: 1.51, encogimientos: 2.6,
-  militar: 1.22, pressmanc: .64, arnold: .5, pressmaqh: 1.72, landmine: .97, laterales: .4, latpolea: .45, latmaq: 1.31, frontales: .35, pajaros: .32, revpec: 1.39, facepull: 1.1, remoment: .97,
-  curlbarra: .95, curlz: .95, curlmanc: .48, martillo: .49, curlinc: .38, curlpredmaq: .92, curlpred: .92, curlconc: .38, curlpolea: 1.13, curlbayes: .62, curlarana: .38, curlmartpolea: 1.1,
-  curlinv: .65, curlmuneca: .7, curlmunecainv: .5, farmer: 1.0,
-  triceppolea: 1.24, tricuerda: 1.1, triuni: .57, fondosmaq: 1.95, trinuca: 1.09, trinucapolea: 1.1, frances: .86, cerrado: 1.62, jm: 1.19, patada: .25,
-  sentadilla: 2.54, frontal: 2.05, goblet: 1.13, smithsq: 2.48, hack: 3.04, pendulo: 3.04, beltsquat: 2.38, prensa: 4.8, extension: 2.08, bulgara: .76, zancadas: .76, zancadaspaseo: .76,
-  rumano: 2.21, rumanomanc: 1.13, pmpiernas: 2.38, femoral: 1.4, femtumbado: 1.4, femsentado: 1.66, kettleswing: .76,
-  hipthrust: 3.32, hipmaq: 3.0, hipuni: 1.5, patadapolea: .73, abductora: 2.2, aductora: 2.2, sumo: 3.02, sentsumo: 2.38, pullthrough: 1.2,
-  gemelos: 3.29, gemsentado: 2.2, gemprensa: 4.0, gemuni: 1.22, crunchpolea: 1.49 };
+const STD = { banca: 1.86, bancainc: 1.67, bancadecl: 2.04, smithinc: 1.67, bancamanc: .76, inclmanc: .73, declmaq: 1.72, pressmaq: 2.15, aperturas: .75, apermanc: .47, cruces: .75, cruceslow: .75, contractor: 1.69, pullover: .69, svend: .32, jalon: 1.57, jalonsup: 1.69, jalonuni: 1.1, jalonbrazos: .91, remobarra: 1.69, remopendlay: 1.6, remomanc: .84, remot: 1.4, remopecho: .72, remopolea: 1.63, remomaq: 2, pesomuerto: 2.97, rackpull: 3.41, hiperext: .97, buenosdias: 1.78, encogimientos: 2.55, militar: 1.22, pressmanc: .6, arnold: .47, pressmaqh: 1.5, landmine: .97, laterales: .33, latpolea: .44, latmaq: .75, frontales: .36, pajaros: .37, revpec: 1.28, facepull: .94, remoment: 1.19, curlbarra: .89, curlz: .89, curlmanc: .43, martillo: .46, curlinc: .37, curlpredmaq: .75, curlpred: .86, curlconc: .42, curlpolea: 1, curlbayes: .66, curlarana: .42, curlmartpolea: 1, curlinv: .78, curlmuneca: .92, curlmunecainv: .55, farmer: 1, triceppolea: 1, tricuerda: .91, triuni: .45, fondosmaq: 2.13, trinuca: .84, trinucapolea: .85, frances: .84, cerrado: 1.79, jm: 1.34, patada: .37, sentadilla: 2.53, frontal: 2.02, goblet: .81, smithsq: 2.21, hack: 3.06, pendulo: 3.06, beltsquat: 3.92, prensa: 3.93, extension: 1.97, bulgara: .64, zancadas: .59, zancadaspaseo: .59, rumano: 2.38, rumanomanc: .84, pmpiernas: 2.38, femoral: 1.26, femtumbado: 1.26, femsentado: 1.58, kettleswing: .76, hipthrust: 2.88, hipmaq: 2.6, hipuni: 1.21, patadapolea: 1.07, abductora: 1.86, aductora: 2, sumo: 2.97, sentsumo: 2.38, pullthrough: 1.29, gemelos: 2.83, gemsentado: 1.88, gemprensa: 3.59, gemuni: 1.08, crunchpolea: 1.33 };
 /* Ejercicios de peso corporal: repeticiones para Magma y, si llevan lastre, 1RM total ÷ peso corporal */
 const STD_REPS = { dominadas: 20, chinups: 22, dominasist: 25, remoinv: 25, fondos: 30, flexiones: 50, flexdiam: 40, fondosbanco: 40, nordic: 12, sissy: 20, glutham: 20, puente: 40, stepup: 30, colgado: 120,
   plancha: 180, planchalat: 120, crunch: 40, bicicleta: 60, elevpiernas: 30, elevsuelo: 40, rueda: 25, pallof: 30, russian: 60, deadbug: 40, hollow: 90, lenador: 30, mountain: 80 };
-const STD_LASTRE = { dominadas: 1.75, chinups: 1.8, fondos: 1.9, fondosbanco: 1.6, dominasist: 1.6 };
-const GDEF = { Pecho: 2.0, Espalda: 1.75, Hombro: 1.1, 'Bíceps': .8, 'Tríceps': 1.1, Antebrazo: .7, Core: 1.4, 'Cuádriceps': 2.7, Femoral: 1.4, 'Glúteo': 2.7, Gemelo: 2.7 };
+const STD_LASTRE = { dominadas: 1.75, chinups: 1.8, fondos: 1.85, fondosbanco: 1.6, dominasist: 1.6 };
+const GDEF = { Pecho: 2.0, Espalda: 2.0, Hombro: 1.1, 'Bíceps': .8, 'Tríceps': 1.1, Antebrazo: .7, Core: 1.4, 'Cuádriceps': 2.7, Femoral: 1.4, 'Glúteo': 2.7, Gemelo: 2.7 };
 /* Peso corporal ajustado: la fuerza no crece en línea recta con el peso (como el Wilks), así que nadie gana rango solo por pesar menos */
 const bwEff = bw => 75 * Math.pow((bw || 75) / 75, .67);
 function stdOf(e) {
@@ -1264,7 +1255,7 @@ function rkReq(id, s) {
   const e = S.ix.ej[id], st = stdOf(e), bw = bodyW() || 75, f = sexF();
   if (!st || s <= 0) return null;
   if (st.t === 'w') { const w = s * f * st.v * bwEff(bw) / (1 + 8 / 30); return { txt: `${kg(Math.max(stepOf(id), roundW(w, stepOf(id))))} kg × 8` }; }
-  if (st.l) { const reps = Math.ceil(30 * (s * f * st.l - 1)); if (reps <= 15) return { txt: `${Math.max(1, reps)} reps sin lastre` }; const l = s * f * st.l * bw / (1 + 8 / 30) - bw; return { txt: `+${kg(Math.max(2.5, roundW(l, 2.5)))} kg × 8` }; }
+  if (st.l) { const reps = Math.ceil(30 * (s * f * st.l - 1)); if (reps <= 12) return { txt: `${Math.max(1, reps)} reps sin lastre` }; const l = s * f * st.l * bw / (1 + 8 / 30) - bw; return { txt: `+${kg(Math.max(2.5, roundW(l, 2.5)))} kg de lastre × 8 (más tu peso)` }; }
   return { txt: `${Math.ceil(s * f * st.v)} reps` };
 }
 function rkRefEx(g) {
@@ -1926,8 +1917,10 @@ function vProgreso() {
   const tabs = [['rk', 'Rangos'], ['ej', 'Ejercicios'], ['mus', 'Músculos'], ['cuerpo', 'Cuerpo']];
   return `<div class="narrow"><div class="seg" style="margin-bottom:14px">${tabs.map(t => `<button class="${S.progTab === t[0] ? 'on' : ''}" data-a="ptab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + ({ rk: vRangos, ej: vProgEj, mus: vProgMus, cuerpo: vCuerpo }[S.progTab] || vRangos)() + '</div>';
 }
+const lastreBW = id => { const st = stdOf(S.ix.ej[id]); return st && st.t === 'r' && st.l ? (bodyW() || 75) : 0; };
 function exStats(id) {
-  return (S.ix.hist[id] || []).slice().reverse().map(h => { const ws = h.sets.filter(work); const a = ws.length ? ws : h.sets; return { x: h.fecha, e1rm: Math.max(...a.map(s => e1rm(s.peso, s.reps))), peso: Math.max(...a.map(s => s.peso || 0)), vol: ws.reduce((t, s) => t + (s.peso || 0) * s.reps, 0), reps: Math.max(...a.map(s => s.reps || 0)), sets: h.sets }; });
+  const lw = lastreBW(id);
+  return (S.ix.hist[id] || []).slice().reverse().map(h => { const ws = h.sets.filter(work); const a = ws.length ? ws : h.sets; return { x: h.fecha, e1rm: Math.max(...a.map(s => e1rm((s.peso || 0) + lw, s.reps))), peso: Math.max(...a.map(s => s.peso || 0)), vol: ws.reduce((t, s) => t + (s.peso || 0) * s.reps, 0), reps: Math.max(...a.map(s => s.reps || 0)), sets: h.sets }; });
 }
 function vProgEj() {
   const ids = Object.keys(S.ix.hist).sort((a, b) => S.ix.hist[b][0].fecha.localeCompare(S.ix.hist[a][0].fecha) || exName(a).localeCompare(exName(b)));
@@ -1948,7 +1941,7 @@ function vProgEj() {
     ${st.length === 1 ? '<p class="xs mut" style="margin:0">Con más sesiones de este ejercicio verás la línea de progreso.</p>' : ''}
   </div>
   <div class="recs" style="margin-top:12px">
-    ${body ? '' : `<div class="glass rec"><b>${kg(Math.round(bestE.e1rm * 2) / 2)} kg</b><span>mejor 1RM estimado, ${fShort(bestE.x)}</span></div>
+    ${body ? '' : `<div class="glass rec"><b>${kg(Math.round(bestE.e1rm * 2) / 2)} kg</b><span>mejor 1RM estimado${lastreBW(S.progEj) ? ' contando tu peso (' + kg(lastreBW(S.progEj)) + ' kg) más el lastre' : ''}, ${fShort(bestE.x)}</span></div>
     <div class="glass rec"><b>${kg(bestP.peso)} kg</b><span>peso máximo, ${fShort(bestP.x)}</span></div>`}
     <div class="glass rec"><b>${bestR.reps}</b><span>reps máximas, ${fShort(bestR.x)}</span></div>
     <div class="glass rec"><b>${big(bestV.vol)}</b><span>mejor volumen (kg)</span></div>
@@ -2912,7 +2905,7 @@ function soStats() {
     const h = (S.ix.hist[id] || []).flatMap(x => x.sets.map(s => ({ ...s, f: x.fecha }))).filter(work);
     const b = h.sort((x, y) => e1rm(y.peso, y.reps) - e1rm(x.peso, x.reps))[0];
     return b ? { ex: exName(id), kg: b.peso || 0, reps: b.reps || 0, f: b.f } : null; }).filter(Boolean);
-  return { ranks, streak: racha(), workouts_total: st.n, workouts_week: sesionesEntre(ws, addDays(ws, 6)).length, prs, extra: { ...soExtra(), rv: 2 }, updated_at: new Date().toISOString() };
+  return { ranks, streak: racha(), workouts_total: st.n, workouts_week: sesionesEntre(ws, addDays(ws, 6)).length, prs, extra: { ...soExtra(), rv: 3 }, updated_at: new Date().toISOString() };
 }
 async function soSync() {
   if (!soOK() || !S.so.me || !S.data) return;
@@ -2920,7 +2913,7 @@ async function soSync() {
     const sb = await sbLoad(), id = S.so.me.id, br = rankOf(S.rk.body);
     soQ(await sb.from('profiles').update({ level: Math.round((S.rk.body || 0) * 1000) / 1000, rank_label: rkLabel(br) }).eq('id', id));
     soQ(await sb.from('profile_stats').upsert({ id, ...soStats() }));
-    store('magma_sosync', today() + '|rv2');
+    store('magma_sosync', today() + '|rv3');
   } catch (e) { console.warn('soSync', e); }
 }
 const soShowSets = () => load('magma_so_sets') !== 'no';
@@ -3043,7 +3036,7 @@ function soSugHtml() {
 }
 function soAfterMe() {
   soLoadNet(); soLoadNotif(); soLoadChats(); soLoadSaved(); soLoadMutes(); soCheckAdmin(); soLoadGym().then(() => { if (S.view === 'social' || S.view === 'perfil') render(); }); soRealtime(); soSyncChallenges();
-  if (load('magma_push') === 'si') soPushEnable(false); if (load('magma_sosync') !== today() + '|rv2') soSync();
+  if (load('magma_push') === 'si') soPushEnable(false); if (load('magma_sosync') !== today() + '|rv3') soSync();
 }
 let soBooting = false;
 async function soBoot() {
