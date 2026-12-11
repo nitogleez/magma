@@ -311,6 +311,13 @@ details.grp summary::-webkit-details-marker{display:none}
 .anleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:#b9b9c0}
 .anleg span{display:inline-flex;align-items:center;gap:6px}.anleg .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .anleg .dot.on{background:#ff4d00}.anleg .dot.sec{background:#ff9a52}
+.anload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#b9b9c0;font-size:14px}
+.anload .spin{width:18px;height:18px;border-radius:50%;border:2px solid #3a3a42;border-top-color:var(--c);animation:anspin .8s linear infinite}
+@keyframes anspin{to{transform:rotate(360deg)}}
+.ancap{position:absolute;left:10px;right:10px;bottom:10px;margin:0;padding:8px 12px;border-radius:12px;background:rgba(10,10,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f2f2f2;font-size:14px;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.ancap.in{opacity:1;transform:none}
+.ancap:empty{display:none}
+@media (prefers-reduced-motion:reduce){.ancap{transition:none}.anload .spin{animation:none}}
 .cues{margin:8px 0 0;padding-left:20px}
 .cues li{margin-bottom:6px}
 .tpl{display:block;width:100%;text-align:left;padding:14px;color:inherit;border-left:4px solid var(--line)}
@@ -2346,13 +2353,13 @@ document.addEventListener('touchmove', ev => { if (DR) ev.preventDefault(); }, {
 /* ---------- Ficha de ejercicio ---------- */
 function exInfo(id) {
   const e = exObj(id);
-  const cues = String(e.notas || '').split('|').map(s => s.trim()).filter(Boolean);
+  const cq = exCues(e), cues = cq.c;
   const h = lastOf(id);
   const best = (S.ix.hist[id] || []).flatMap(x => x.sets).filter(work).reduce((b, s) => Math.max(b, e1rm(s.peso, s.reps)), 0);
   const er = S.rk.ex[id] ? rankOf(S.rk.ex[id]) : null;
   sheet(`<h2>${esc(e.nombre)}</h2>${animHtml(e)}<div class="sm mut">${esc(musTxt(e))} · ${esc(EQUIPOS[equipoOf(e)])}, sube de ${kg(stepOf(e.id))} en ${kg(stepOf(e.id))} kg${best ? '. Mejor 1RM estimado: ' + kg(Math.round(best * 2) / 2) + ' kg' : ''}</div>
     ${er ? `<div class="pr" style="border-left-color:${er.color};margin-top:12px">${emblem(er, 30)}<span class="grow">Rango en este ejercicio</span><strong style="color:${er.color}">${rkLabel(er)}</strong></div>` : ''}
-    ${cues.length ? `<div class="sec-t" style="margin-top:16px">Técnica</div><ul class="cues">${cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="mut sm" style="margin-top:14px">Sin notas de técnica. Puedes añadirlas al editar.</p>'}
+    ${cues.length ? `<div class="sec-t" style="margin-top:16px">Técnica${cq.ref ? ' <span class="mut sm" style="text-transform:none;letter-spacing:0;font-style:normal">· guía de MAGMA</span>' : ''}</div><ul class="cues">${cues.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="mut sm" style="margin-top:14px">Sin notas de técnica. Puedes añadirlas al editar.</p>'}
     ${h ? `<div class="sec-t">Última vez, ${fShort(h.fecha)}</div><p style="margin:0">${h.sets.map(setTxt).join('&ensp;')}</p>` : ''}
     <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button>${S.ix.hist[id] ? `<button class="btn ghost" data-a="progto" data-id="${esc(id)}">Progreso</button>` : ''}<button class="btn hot" data-a="exedit" data-id="${esc(id)}">Editar</button></div>`);
   requestAnimationFrame(() => animStart(e));
@@ -4437,7 +4444,10 @@ function vSoRkFriends() {
 const AN = (() => {
   const T = () => window.THREE;
   const D = Math.PI / 180;
-  const LEN = { up: .30, lo: .33, th: .45, sh: .43 };
+  const HD = {"R0":[0.0,0.9967,-0.0067],"heads":{"pelvis":[0.0,0.9967,-0.0067],"spineA":[-0.0,1.0279,-0.028],"spineB":[0.0,1.1454,-0.0275],"chest":[0.0,1.2814,-0.0492],"neck":[0.0,1.4891,0.0124],"head":[0.0,1.5857,0.0475],"clavL":[0.0228,1.4144,0.0234],"dltL":[0.1202,1.4292,0.0232],"uarmL":[0.2112,1.386,0.019],"farmL":[0.38,1.1966,0.0165],"handL":[0.5142,1.0684,0.2074],"thighL":[0.1088,0.9367,-0.0067],"shinL":[0.1451,0.5153,0.0278],"footL":[0.1974,0.0716,0.0161],"clavR":[-0.0228,1.4144,0.0234],"dltR":[-0.1202,1.4292,0.0232],"uarmR":[-0.2112,1.386,0.019],"farmR":[-0.38,1.1966,0.0165],"handR":[-0.5142,1.0684,0.2074],"thighR":[-0.1088,0.9367,-0.0067],"shinR":[-0.1451,0.5153,0.0278],"footR":[-0.1974,0.0716,0.0161]},"grip":{"L":[0.5784,1.0395,0.2591],"R":[-0.5784,1.0395,0.2591]},"eyes":{"L":[0.0294,1.6263,0.1274],"R":[-0.0294,1.6263,0.1274]}};
+  const LEN = { up: 0.2536, lo: 0.3506, th: 0.4244, sh: 0.4469 };
+  const rel = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const DIM = { arm: LEN.up + LEN.lo, leg: LEN.th + LEN.sh, torso: HD.heads.uarmL[1] - HD.R0[1] };
   const BASE = { hip: [0, 1, 0], yaw: 0, pitch: 0, roll: 0, bend: 0, twist: 0, side: 0, head: 0,
     hl: [.21, .8, .04], hr: [-.21, .8, .04], el: [.5, -1, -.5], er: [-.5, -1, -.5],
     fl: [.12, .075, .02], fr: [-.12, .075, .02], kl: [.12, 0, 1], kr: [-.12, 0, 1], tl: null, tr: null, prop: 0 };
@@ -4452,16 +4462,20 @@ const AN = (() => {
 
   /* ---------- Cinemática: marcos del cuerpo a partir de una pose ---------- */
   function frames(p) {
-    const t = T(), V = (a) => new t.Vector3(a[0], a[1], a[2]);
+    const t = T(), V = (a) => new t.Vector3(a[0], a[1], a[2]), H = HD.heads;
     const qp = new t.Quaternion().setFromEuler(new t.Euler(p.pitch * D, p.yaw * D, p.roll * D, 'YXZ'));
     const qc = qp.clone().multiply(new t.Quaternion().setFromEuler(new t.Euler(p.bend * D, p.twist * D, p.side * D, 'XYZ')));
     const qh = qc.clone().multiply(new t.Quaternion().setFromEuler(new t.Euler(p.head * D, 0, 0, 'XYZ')));
+    const qA = qp.clone().slerp(qc, .3), qB = qp.clone().slerp(qc, .65), qN = qc.clone().slerp(qh, .5);
     const hip = V(p.hip);
     const at = (base, q, l) => base.clone().add(new t.Vector3(l[0], l[1], l[2]).applyQuaternion(q));
-    const waist = at(hip, qp, [0, .12, 0]);
-    return { qp, qc, qh, hip, waist, at,
-      shL: at(waist, qc, [.19, .31, -.01]), shR: at(waist, qc, [-.19, .31, -.01]),
-      neck: at(waist, qc, [0, .37, 0]), hipL: at(hip, qp, [.095, -.06, 0]), hipR: at(hip, qp, [-.095, -.06, 0]),
+    const P = { pelvis: hip }; P.spineA = at(hip, qp, rel(H.spineA, HD.R0)); P.spineB = at(P.spineA, qA, rel(H.spineB, H.spineA)); P.chest = at(P.spineB, qB, rel(H.chest, H.spineB));
+    P.neck = at(P.chest, qc, rel(H.neck, H.chest)); P.head = at(P.neck, qN, rel(H.head, H.neck));
+    const shL = at(P.chest, qc, rel(H.uarmL, H.chest)), shR = at(P.chest, qc, rel(H.uarmR, H.chest));
+    // «cintura» virtual: misma referencia que usan los patrones (hombros a +0,31 en el eje del tronco)
+    const waist = shL.clone().add(shR).multiplyScalar(.5).sub(new t.Vector3(0, .31, -.01).applyQuaternion(qc));
+    return { qp, qc, qh, qA, qB, qN, P, hip, waist, at, shL, shR,
+      neck: at(P.neck, qN, [0, .02, 0]), hipL: at(hip, qp, rel(H.thighL, HD.R0)), hipR: at(hip, qp, rel(H.thighR, HD.R0)),
       n: new t.Vector3(0, 0, 1).applyQuaternion(qc), u: new t.Vector3(0, 1, 0).applyQuaternion(qc), x: new t.Vector3(1, 0, 0).applyQuaternion(qc),
       np: new t.Vector3(0, 0, 1).applyQuaternion(qp), up: new t.Vector3(0, 1, 0).applyQuaternion(qp) };
   }
@@ -4604,6 +4618,52 @@ const AN = (() => {
     side(true); side(false);
     place(pads.abs, s.at(s.waist, qm, [0, .06, .085]), qm, [.075, .125, .035]);
     place(pads.trap, s.at(s.waist, s.qc, [0, .33, -.055]), s.qc, [.12, .05, .05]);
+  }
+
+  /* ---------- Pose del modelo humano ---------- */
+  function perp(v, axis) { return v.clone().sub(axis.clone().multiplyScalar(v.dot(axis))); }
+  function poseHuman(h, s) {
+    const t = T(), H = HD.heads, V = a => new t.Vector3(a[0], a[1], a[2]), B = h.bones;
+    const set = (n, pos, q) => { const b = B[n]; b.matrix.compose(pos, q, new t.Vector3(1, 1, 1)); b.matrixWorld.copy(b.matrix); };
+    set('pelvis', s.P.pelvis, s.qp); set('spineA', s.P.spineA, s.qA); set('spineB', s.P.spineB, s.qB); set('chest', s.P.chest, s.qc); set('neck', s.P.neck, s.qN); set('head', s.P.head, s.qh);
+    const rest = (a, b) => V(rel(a, b));
+    const restBasis = (dir0, fr0) => basis(dir0, fr0);
+    const limb = (S, root, mid, end, restRoot, restMid, restEnd, front0, pole, sign) => {
+      const dir = mid.clone().sub(root).normalize(), lo = end.clone().sub(mid).normalize();
+      const dir0 = rest(restMid, restRoot).normalize(), lo0 = rest(restEnd, restMid).normalize();
+      // dirección hacia la que se dobla la articulación (adelante del codo / rodilla)
+      let bf = perp(lo, dir).multiplyScalar(sign); const k = Math.min(1, Math.max(0, (bf.length() - .08) / .25));
+      const bp = perp(pole, dir).multiplyScalar(-sign); if (bp.lengthSq() > 1e-6) bp.normalize();
+      if (bf.lengthSq() > 1e-6) bf.normalize();
+      let fr = bf.multiplyScalar(k).add(bp.multiplyScalar(1 - k)); if (fr.lengthSq() < 1e-6) fr = V([0, 0, 1]);
+      const q1 = basis(dir, fr).multiply(restBasis(dir0, front0).invert());
+      const q2 = new t.Quaternion().setFromUnitVectors(lo0.clone().applyQuaternion(q1), lo).multiply(q1);
+      return [q1, q2];
+    };
+    ['L', 'R'].forEach(S => {
+      const sh = S === 'L' ? s.shL : s.shR, el = S === 'L' ? s.elL : s.elR, ha = S === 'L' ? s.haL : s.haR;
+      const hi = S === 'L' ? s.hipL : s.hipR, kn = S === 'L' ? s.knL : s.knR, an = S === 'L' ? s.anL : s.anR;
+      set('clav' + S, s.at(s.P.chest, s.qc, rel(H['clav' + S], H.chest)), s.qc);
+      // brazo: el antebrazo se dobla hacia delante (signo +); el codo apunta al polo
+      const ePole = V(S === 'L' ? s.p.el : s.p.er);
+      const f0a = perp(rest(HD.grip[S], H['farm' + S]).normalize(), rest(H['farm' + S], H['uarm' + S]).normalize()).normalize();
+      const [qa, qf] = limb(S, sh, el, ha, H['uarm' + S], H['farm' + S], HD.grip[S], f0a, ePole, 1);
+      set('uarm' + S, sh, qa); set('dlt' + S, s.at(s.P.chest, s.qc, rel(H['dlt' + S], H.chest)), s.qc.clone().slerp(qa, .5));
+      set('farm' + S, el, qf); set('hand' + S, el.clone().add(rest(H['hand' + S], H['farm' + S]).applyQuaternion(qf)), qf);
+      // pierna: la espinilla se dobla hacia atrás (signo -); la rodilla apunta al polo
+      const kPole = V(S === 'L' ? s.p.kl : s.p.kr);
+      const [qt, qs] = limb(S, hi, kn, an, H['thigh' + S], H['shin' + S], H['foot' + S], V([0, 0, 1]), kPole, -1);
+      set('thigh' + S, hi, qt); set('shin' + S, kn, qs);
+      const shin = an.clone().sub(kn).normalize();
+      const tt = S === 'L' ? s.p.tl : s.p.tr;
+      let fw = tt ? V(tt).normalize() : s.np.clone().setY(0);
+      if (!tt && fw.lengthSq() < .05) fw = perp(V([0, 0, 1]), shin);
+      if (Math.abs(fw.clone().normalize().dot(shin)) > .9) fw = perp(fw, shin);
+      fw.normalize();
+      let up = perp(shin.clone().negate(), fw); if (up.lengthSq() < 1e-6) up = V([0, 1, 0]); up.normalize();
+      set('foot' + S, an, basis(up, fw));
+    });
+    h.eyes.forEach((e, i) => { const S = i ? 'R' : 'L'; e.position.copy(s.at(s.P.head, s.qh, rel(HD.eyes[S], H.head))); e.quaternion.copy(s.qh); });
   }
 
   /* ---------- Material de gimnasio ---------- */
@@ -4760,7 +4820,9 @@ const AN = (() => {
     const fill = new t.DirectionalLight(0x9fb4ff, .25); fill.position.set(-2.5, 1.5, 2.5); scene.add(fill);
     const floor = new t.Mesh(new t.CircleGeometry(3.2, 64), k.floor); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
     const ring = new t.Mesh(new t.RingGeometry(1.45, 1.48, 96), new t.MeshBasicMaterial({ color: 0x2a2b31 })); ring.rotation.x = -Math.PI / 2; ring.position.y = .002; scene.add(ring);
-    const body = buildBody(scene); setMuscles(body, spec.prim || [], spec.sec || []);
+    let body = null, hum = null;
+    if (typeof HUM !== 'undefined' && HUM.ready) { hum = HUM.build(scene); HUM.setMuscles(hum, spec.prim || [], spec.sec || []); } else { body = buildBody(scene); setMuscles(body, spec.prim || [], spec.sec || []); }
+    const poseAny = s => hum ? poseHuman(hum, s) : poseBody(body, s);
     buildProps(scene, spec.props);
     const held = buildHeld(scene, spec.hold);
     const tl = timeline(spec), bb = bounds(tl), c = bb.getCenter(new t.Vector3()), sz = bb.getSize(new t.Vector3());
@@ -4781,13 +4843,13 @@ const AN = (() => {
       if (!document.contains(cv)) { stop(); return; }
       const dt = Math.min(.1, (now - last) / 1000); last = now;
       if (st.playing) st.ph = (st.ph + dt * st.speed / tl.period) % 1;
-      const s = solve(tl.at(st.ph)); poseBody(body, s); poseHeld(held, s, spec.hold);
+      const s = solve(tl.at(st.ph)); poseAny(s); poseHeld(held, s, spec.hold);
       setCam(); r.render(scene, cam);
       if (opts && opts.onTick) opts.onTick(st.ph);
       me.raf = requestAnimationFrame(frame);
     };
     const me = { id: Math.random(), r, st, resize, raf: 0, scene, tl, setCam,
-      snap: ph => { st.ph = ph; const s = solve(tl.at(ph)); poseBody(body, s); poseHeld(held, s, spec.hold); setCam(); r.render(scene, cam); return r.domElement.toDataURL('image/jpeg', .85); } };
+      snap: ph => { st.ph = ph; const s = solve(tl.at(ph)); poseAny(s); poseHeld(held, s, spec.hold); setCam(); r.render(scene, cam); return r.domElement.toDataURL('image/jpeg', .85); } };
     cur = me;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) st.playing = false, st.ph = .3;
     me.raf = requestAnimationFrame(frame);
@@ -4801,7 +4863,74 @@ const AN = (() => {
     c.r.dispose(); if (c.r.forceContextLoss) c.r.forceContextLoss();
     if (c.r.domElement.parentNode) c.r.domElement.remove();
   }
-  return { mount, stop, solve, frames, full, get cur() { return cur; } };
+  return { mount, stop, solve, frames, full, DIM, LEN, get cur() { return cur; } };
+})();
+/* ---------- Modelo humano (MakeHuman CC0): carga, piel con músculos iluminables y pose por huesos ---------- */
+const HUM = (() => {
+  const T = () => window.THREE;
+  let data = null, loading = null;
+  const URL = './human.bin.gz';
+  async function bytes() {
+    const r = await fetch(URL, { cache: 'force-cache' }); if (!r.ok) throw new Error('modelo ' + r.status);
+    if (window.DecompressionStream) { try { return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); } catch (e) {} }
+    throw new Error('sin descompresor');
+  }
+  function parse(u8) {
+    const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
+    if (String.fromCharCode(u8[0], u8[1], u8[2], u8[3]) !== 'MHB1') throw new Error('formato');
+    const hl = dv.getUint32(4, true), H = JSON.parse(new TextDecoder().decode(u8.subarray(8, 8 + hl)));
+    let o = 8 + hl; const nv = H.nv, nt = H.nt;
+    const take = (n) => { const s = u8.subarray(o, o + n); o += n; return s; };
+    const qp = new Uint16Array(u8.slice(o, o + nv * 6).buffer); o += nv * 6;
+    const qn = new Int8Array(take(nv * 3).slice().buffer), si = take(nv * 4).slice(), sw = take(nv * 4).slice(), col = take(nv * 3).slice(), mg = take(nv).slice(), ms = take(nv).slice();
+    o += (4 - (o % 4)) % 4;
+    const idx = new Uint16Array(u8.slice(o, o + nt * 6).buffer);
+    const pos = new Float32Array(nv * 3);
+    for (let i = 0; i < nv; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = H.lo[k] + qp[i * 3 + k] * H.sc[k];
+    return { H, pos, qn, si, sw, col, mg, ms, idx };
+  }
+  function load() {
+    if (data) return Promise.resolve(data);
+    if (!loading) loading = bytes().then(parse).then(d => (data = d)).catch(e => { loading = null; throw e; });
+    return loading;
+  }
+  /** Crea la malla con esqueleto plano (cada hueso se coloca en coordenadas del mundo). */
+  function build(scene) {
+    const t = T(), d = data, H = d.H;
+    const g = new t.BufferGeometry();
+    g.setAttribute('position', new t.BufferAttribute(d.pos, 3));
+    g.setAttribute('normal', new t.BufferAttribute(d.qn, 3, true));
+    g.setAttribute('skinIndex', new t.Uint16BufferAttribute(Uint16Array.from(d.si), 4));
+    g.setAttribute('skinWeight', new t.BufferAttribute(d.sw, 4, true));
+    g.setAttribute('color', new t.BufferAttribute(d.col, 3, true));
+    g.setAttribute('mg', new t.Float32BufferAttribute(Float32Array.from(d.mg), 1));
+    g.setAttribute('ms', new t.BufferAttribute(d.ms, 1, true));
+    g.setIndex(new t.BufferAttribute(d.idx, 1));
+    const act = new Float32Array(16);
+    const mat = new t.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, skinning: true });
+    mat.onBeforeCompile = sh => {
+      sh.uniforms.uAct = { value: act };
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float mg; attribute float ms; uniform float uAct[16]; varying float vP; varying float vS;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\n{ float a = uAct[int(mg + .5)]; vP = a > 1.5 ? ms : 0.; vS = (a > .5 && a < 1.5) ? ms : 0.; }');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vP; varying float vS;')
+        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, .30, .02), vP * .85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, .62, .32), vS * .7);')
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(.55, .13, 0.) * vP * .55 + vec3(.3, .14, .04) * vS * .3;');
+    };
+    const bonesArr = H.bones.map(n => { const b = new t.Bone(); b.name = n; const h = H.dims.heads[n]; b.position.set(h[0], h[1], h[2]); b.matrixAutoUpdate = false; b.updateMatrix(); b.matrixWorld.copy(b.matrix); return b; });
+    const root = new t.Group(); bonesArr.forEach(b => root.add(b)); scene.add(root);
+    const sk = new t.Skeleton(bonesArr);
+    const mesh = new t.SkinnedMesh(g, mat); mesh.castShadow = true; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh.bind(sk, new t.Matrix4()); scene.add(mesh);
+    root.updateMatrixWorld = function () {}; // los huesos ya llevan su matriz de mundo
+    bonesArr.forEach(b => { b.updateMatrixWorld = function () {}; });
+    const eyeM = new t.MeshStandardMaterial({ color: 0x2a1d16, roughness: .25, metalness: .1 }), eyeW = new t.MeshStandardMaterial({ color: 0xeeeeea, roughness: .3 });
+    const eyes = ['L', 'R'].map(() => { const e = new t.Mesh(new t.SphereGeometry(.0125, 14, 10), eyeW); const ir = new t.Mesh(new t.SphereGeometry(.0068, 10, 8), eyeM); ir.position.set(0, 0, .0085); e.add(ir); scene.add(e); return e; });
+    const by = {}; bonesArr.forEach(b => by[b.name] = b);
+    return { mesh, bones: by, act, eyes, H };
+  }
+  const GRP = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Antebrazo', 'Core', 'Cuádriceps', 'Femoral', 'Glúteo', 'Gemelo'];
+  function setMuscles(h, prim, sec) { h.act.fill(0); GRP.forEach((g, i) => { h.act[i] = prim.includes(g) ? 2 : sec.includes(g) ? 1 : 0; }); }
+  return { load, build, setMuscles, get ready() { return !!data; } };
 })();
 /* ---------- Patrones de movimiento: cada uno devuelve { seq | cyc, hold, props, az } ---------- */
 const AP = (() => {
@@ -4894,7 +5023,7 @@ const AP = (() => {
     else if (k === 'lat') { a = P([.32, -.5, .08]); c = P([.6, -.02, .05]); e = symE([1, -1, 0]); }
     else if (k === 'shrug') { a = P([.26, -.6, .04]); c = P([.26, -.5, .04]); e = symE([.2, -1, -.2]); }
     else if (k === 'pullover') { a = P([.2, .55, .05]); c = P([.2, -.35, .35]); e = symE([1, 0, .3]); }
-    else if (k === 'abd' || k === 'add') { const kh = A(f.hipL)[1]; const open = M(b, { fl: [.42, .12, .42], fr: [-.42, .12, .42], kl: [1, .3, .3], kr: [-1, .3, .3], hl: [.27, .5, .05], hr: [-.27, .5, .05], el: [1, 0, 0], er: [-1, 0, 0] }), shut = M(open, { fl: [.12, .12, .45], fr: [-.12, .12, .45], kl: [.2, .3, 1], kr: [-.2, .3, 1] }); return { seq: k === 'abd' ? [shut, open] : [open, shut], props: seatProps({ stack: true }).concat([{ t: 'slab', y: kh, z: .3, w: .9, h: .06, d: .35, mat: 'dark' }]), az: 20, el: 30 }; }
+    else if (k === 'abd' || k === 'add') { const kh = A(f.hipL)[1]; const open = M(b, { fl: [.42, .12, .42], fr: [-.42, .12, .42], kl: [1, .3, .3], kr: [-1, .3, .3], hl: [.27, .5, .05], hr: [-.27, .5, .05], el: [1, 0, 0], er: [-1, 0, 0] }), shut = M(open, { fl: [.12, .12, .45], fr: [-.12, .12, .45], kl: [.2, .3, 1], kr: [-.2, .3, 1] }); return { seq: k === 'abd' ? [shut, open] : [open, shut], props: seatProps({ stack: true }).concat([{ t: 'roller', x: k === 'abd' ? .32 : .05, y: kh, z: .35, w: .12, r: .05 }, { t: 'roller', x: k === 'abd' ? -.32 : -.05, y: kh, z: .35, w: .12, r: .05 }]), az: 20, el: 30 }; }
     else if (k === 'crunch') { const t0 = M(b, { hl: [.18, sh[1] + .05, sh[2] + .2], hr: [-.18, sh[1] + .05, sh[2] + .2], el: [1, -.5, .2], er: [-1, -.5, .2] }); const b2 = M(b, { pitch: 25, bend: 30 }); const f2 = F(b2); return { seq: [t0, M(b2, { hl: cw(f2, [.18, .36, .2]), hr: cw(f2, [-.18, .36, .2]), el: [1, -.5, .2], er: [-1, -.5, .2] })], hold: { handle: 'y' }, props: seatProps(), az: 80 }; }
     const props = seatProps().concat(k === 'curl' || k === 'triext' ? [{ t: 'slab', y: sh[1] - .2, z: sh[2] + .25, w: .55, h: .07, d: .3, rx: -35 }] : []);
     return { seq: [M(b, M(a, e)), M(b, M(c, e))], hold: { handle: k === 'curl' || k === 'triext' || k === 'lat' ? 'x' : 'y' }, props, az: 50 };
@@ -5205,7 +5334,7 @@ const AP = (() => {
     const knee = M(b, { fl: [.12, .16, -.72], fr: [-.12, .16, -.72] });
     const k = o.kind, props = [{ t: 'mat', d: 1.8 }].concat(o.mach ? [{ t: 'slab', y: .62, z: .05, w: .4, h: .1, d: .4 }] : []);
     const base = M(knee, { fl: [.12, .1, -.6], fr: [-.12, .1, -.6] });
-    const kneel = M(b, { hip: [0, .6, -.25], fl: [.12, .1, -.62], fr: [-.12, .1, -.62], kl: [0, -1, .2], kr: [0, -1, .2] });
+    const kneel = M(b, { hip: [0, .52, -.25], pitch: 78, fl: [.12, .09, -.68], fr: [-.12, .09, -.68], kl: [0, -1, .1], kr: [0, -1, .1] });
     if (k === 'kick') return { seq: [kneel, M(kneel, { fr: [-.12, .75, -.85], kr: [0, -1, -.2] })], hold: null, props, az: 80 };
     if (k === 'hydrant') return { seq: [kneel, M(kneel, { fr: [-.55, .45, -.55], kr: [-1, 0, 0] })], props, az: 20 };
     if (k === 'birddog') return { seq: [kneel, M(kneel, { hl: [.15, .62, .82], el: [0, -1, 0], fr: [-.12, .62, -.98], kr: [0, -1, 0] }), kneel, M(kneel, { hr: [-.15, .62, .82], er: [0, -1, 0], fl: [.12, .62, -.98], kl: [0, -1, 0] })], step: .9, holds: [.2, .5, .2, .5], props, az: 75 };
@@ -5483,7 +5612,7 @@ const ANIM = {
   pajarosbanco: ['chestSupRow', { kind: 'fly' }], mentonpolea: ['cableStand', { kind: 'upright', az: 30 }], mentonmanc: ['standFree', { kind: 'upright' }], rotext: ['cableStand', { kind: 'extrot', az: 10 }],
   pike: ['pike', {}], hspu: ['pike', { hs: 1 }],
   // Bíceps y antebrazo
-  curlbarra: ['standFree', { kind: 'curl', impl: 'bar', len: 1.5, w: .2 }], curlz: ['standFree', { kind: 'curl', impl: 'ez', w: .15 }], curlmanc: ['standFree', { kind: 'curl' }], martillo: ['standFree', { kind: 'curl', ax: 'h' }],
+  curlbarra: ['standFree', { kind: 'curl', impl: 'bar', len: 1.5, w: .2 }], curlz: ['standFree', { kind: 'curl', impl: 'ez', w: .15 }], curlmanc: ['standFree', { kind: 'curl', w: .23 }], martillo: ['standFree', { kind: 'curl', ax: 'h' }],
   curlinc: ['seatedFree', { kind: 'curl', incline: 1, lean: -30 }], curlpredmaq: ['seatedArms', { kind: 'curl' }], curlpred: ['seatedArms', { kind: 'curl' }], curlconc: ['seatedFree', { kind: 'conc' }],
   curlpolea: ['cableStand', { kind: 'curl', az: 60 }], curlbayes: ['cableStand', { kind: 'bayes', az: 80 }], curlarana: ['chestSupRow', { kind: 'curl' }], curlmartpolea: ['cableStand', { kind: 'curl', rope: 1, az: 60 }],
   curlinv: ['standFree', { kind: 'curl', impl: 'bar', len: 1.5, w: .2 }], curlalterno: ['standFree', { kind: 'curl', alt: 1 }], martillocruz: ['standFree', { kind: 'cross', alt: 0 }], zottman: ['standFree', { kind: 'zottman' }],
@@ -5552,9 +5681,24 @@ const ANIM_GUESS = [
   [/cinta|correr|run/, ['cardio', { kind: 'run', tread: 1 }]], [/bici|spinning|cycl/, ['cardio', { kind: 'bike' }]], [/el[ií]ptica/, ['cardio', { kind: 'ellip' }]], [/caminar|andar|walk/, ['cardio', { kind: 'walk' }]],
   [/estiramiento|stretch/, ['stretch', { kind: 'hams' }]]
 ];
+/* Ejercicios creados por usuarios que ya existían en sus hojas: se enlazan a su equivalente del catálogo */
+const ANIM_LINK = { e_q6vsv3eg: 'pullovermaq', e_3l0xvpf9: 'remopoleauni', e_bp66hbcx: 'jalonneutro', e_lqzg2fy2: 'remopoleaancho' };
+const CAT_STOP = new Set(['de', 'con', 'en', 'a', 'el', 'la', 'los', 'las', 'al', 'y', 'del', 'agarre', 'ejercicio']);
+const catToks = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w && !CAT_STOP.has(w));
+/** Ejercicio del catálogo más parecido por nombre (y mismo músculo), para animación y técnica de referencia. */
+function catTwin(e) {
+  if (!e || typeof CATALOGO === 'undefined' || !CATALOGO) return null;
+  if (ANIM[e.id] && CATALOGO.some(c => c.id === e.id)) return CATALOGO.find(c => c.id === e.id);
+  if (ANIM_LINK[e.id]) return CATALOGO.find(c => c.id === ANIM_LINK[e.id]) || null;
+  const a = catToks(e.nombre); if (!a.length) return null;
+  let best = null, bs = 0;
+  CATALOGO.forEach(c => { const b = catToks(c.nombre); const inter = a.filter(w => b.includes(w)).length; if (!inter) return; let s = inter / Math.max(a.length, b.length); if (c.grupo === e.grupo) s += .15; if (s > bs) { bs = s; best = c; } });
+  return bs >= .5 ? best : null;
+}
 function animSpec(e) {
   if (!e) return null;
   let m = ANIM[e.id];
+  if (!m) { const tw = catTwin(e); if (tw) m = ANIM[tw.id]; }
   if (!m) { const n = (e.nombre || '').toLowerCase(); const g = ANIM_GUESS.find(([re]) => re.test(n)); m = g && g[1]; }
   if (!m || !AP[m[0]]) return null;
   let sp; try { sp = AP[m[0]](Object.assign({}, m[1])); } catch (err) { return null; }
@@ -5569,7 +5713,7 @@ const ANV = { speed: 1, view: null };
 function animHtml(e) {
   if (!window.THREE || !animSpec(e)) return '';
   const sec = String(e.secundario === '-' ? '' : (e.secundario || CATSEC[e.id] || '')).split(',').map(s => s.trim()).filter(Boolean);
-  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Animación del ejercicio ${esc(e.nombre)}: un maniquí repite el movimiento en bucle. Puedes girarlo arrastrando."></div>
+  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Vídeo de técnica de ${esc(e.nombre)}: una persona repite el movimiento en bucle. Puedes girarla arrastrando."><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i>Cargando vídeo…</div><p class="ancap" id="an_cap"></p></div>
     <div class="anbar" role="group" aria-label="Controles de la animación">
       <button class="anbtn" data-a="anplay" id="an_play" aria-label="Pausar">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>'}</button>
       <div class="anviews">${[['', '3/4'], ['0', 'Frente'], ['90', 'Lado'], ['180', 'Detrás']].map(([v, l]) => `<button class="anbtn txt ${v === '' ? 'on' : ''}" data-a="anview" data-k="${v}" aria-pressed="${v === '' ? 'true' : 'false'}">${l}</button>`).join('')}</div>
@@ -5577,12 +5721,26 @@ function animHtml(e) {
     </div>
     <div class="anleg"><span><i class="dot on"></i>${esc(e.grupo)}</span>${sec.length ? `<span><i class="dot sec"></i>${esc(sec.join(', '))}</span>` : ''}</div></div>`;
 }
-function animStart(e) {
+/** Consejos de técnica: los del ejercicio o, si no tiene, los de su equivalente del catálogo. */
+function exCues(e) {
+  let c = String(e.notas || '').split('|').map(s => s.trim()).filter(Boolean), ref = false;
+  if (!c.length) { const tw = catTwin(e); if (tw && tw.notas) { c = tw.notas.split('|').map(s => s.trim()).filter(Boolean); ref = true; } }
+  return { c, ref };
+}
+async function animStart(e) {
   const host = $('#exanim'); if (!host) return;
   const sp = animSpec(e); if (!sp) return;
+  try { await HUM.load(); } catch (err) {}
+  if (!document.contains(host)) return;
+  const ld = $('#an_load'); if (ld) ld.remove();
   ANV.speed = 1; ANV.az0 = sp.az != null ? sp.az : 38;
-  const me = AN.mount(host, sp, { onAz: () => document.querySelectorAll('[data-a="anview"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }) });
+  const cues = exCues(e).c, cap = $('#an_cap'); let ci = 0, last = 0;
+  const showCue = () => { if (!cap || !cues.length) return; cap.classList.remove('in'); void cap.offsetWidth; cap.textContent = cues[ci % cues.length]; cap.classList.add('in'); };
+  const me = AN.mount(host, sp, { onAz: () => document.querySelectorAll('[data-a="anview"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }),
+    onTick: ph => { if (ph < last - .5) { ci++; showCue(); } last = ph; } });
   if (!me) { const w = host.closest('.anwrap'); if (w) w.remove(); return; }
+  if (cap) host.appendChild(cap);
+  showCue();
   if (!me.st.playing) animPlayIcon(false);
 }
 function animPlayIcon(playing) {
