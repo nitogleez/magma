@@ -303,8 +303,9 @@ details.grp summary{cursor:pointer;font:700 18px var(--display);text-transform:u
 details.grp summary::-webkit-details-marker{display:none}
 .anwrap{margin:12px 0 14px}
 .anim{position:relative;width:100%;aspect-ratio:1/1;max-height:min(56vh,460px);border-radius:16px;overflow:hidden;background:#111114;border:1px solid var(--line)}
-.anbar{display:flex;align-items:center;gap:8px;margin-top:8px}
-.anviews{display:flex;gap:4px;flex:1;justify-content:center;flex-wrap:wrap}
+.anbar{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.anviews{display:flex;gap:6px;order:-1;flex-basis:100%}.anviews .anbtn{flex:1}
+#an_spd{margin-left:auto}
 .anbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;padding:0 10px;cursor:pointer}
 .anbtn.txt{min-width:0}.anbtn.on{background:var(--c);border-color:var(--c);color:#141414;font-weight:600}
 .anbtn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
@@ -2698,6 +2699,7 @@ document.addEventListener('click', async ev => {
     case 'exinfo': exInfo(id); break;
     case 'anplay': { const c = AN.cur; if (c) { c.st.playing = !c.st.playing; animPlayIcon(c.st.playing); } break; }
     case 'anspeed': { const c = AN.cur; if (c) { ANV.speed = ANV.speed === 1 ? .5 : 1; c.st.speed = ANV.speed; el.classList.toggle('on', ANV.speed !== 1); el.setAttribute('aria-pressed', ANV.speed !== 1); } break; }
+    case 'anskin': { HUM.anat = !HUM.anat; const c = AN.cur; if (c && c.hum) c.hum.anat.value = HUM.anat; el.setAttribute('aria-pressed', !HUM.anat); el.classList.toggle('on', !HUM.anat); try { localStorage.setItem('magma_anat', HUM.anat ? '1' : '0'); } catch (e) {} break; }
     case 'anview': { const c = AN.cur; if (c) { const k = el.dataset.k; c.st.az = k === '' ? ANV.az0 : +k; c.st.el = k === '' ? 10 : k === '90' ? 18 : 8; document.querySelectorAll('[data-a="anview"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); } break; }
     case 'exedit': exEdit(id); break;
     case 'newej': { const e = await newExercise(); if (e) { busy(true); try { setData(await api('saveEjercicio', e)); toast('Ejercicio creado'); } catch (er) { toast(errMsg(er), true); } busy(false); } break; }
@@ -4848,7 +4850,7 @@ const AN = (() => {
       if (opts && opts.onTick) opts.onTick(st.ph);
       me.raf = requestAnimationFrame(frame);
     };
-    const me = { id: Math.random(), r, st, resize, raf: 0, scene, tl, setCam,
+    const me = { id: Math.random(), r, st, resize, raf: 0, scene, tl, setCam, hum,
       snap: ph => { st.ph = ph; const s = solve(tl.at(ph)); poseAny(s); poseHeld(held, s, spec.hold); setCam(); r.render(scene, cam); return r.domElement.toDataURL('image/jpeg', .85); } };
     cur = me;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) st.playing = false, st.ph = .3;
@@ -4883,11 +4885,12 @@ const HUM = (() => {
     const take = (n) => { const s = u8.subarray(o, o + n); o += n; return s; };
     const qp = new Uint16Array(u8.slice(o, o + nv * 6).buffer); o += nv * 6;
     const qn = new Int8Array(take(nv * 3).slice().buffer), si = take(nv * 4).slice(), sw = take(nv * 4).slice(), col = take(nv * 3).slice(), mg = take(nv).slice(), ms = take(nv).slice();
+    const fib = H.v >= 2 ? new Int8Array(take(nv * 3).slice().buffer) : new Int8Array(nv * 3), cl = H.v >= 2 ? take(nv).slice() : new Uint8Array(nv), cav = H.v >= 3 ? take(nv).slice() : new Uint8Array(nv).fill(128);
     o += (4 - (o % 4)) % 4;
     const idx = new Uint16Array(u8.slice(o, o + nt * 6).buffer);
     const pos = new Float32Array(nv * 3);
     for (let i = 0; i < nv; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = H.lo[k] + qp[i * 3 + k] * H.sc[k];
-    return { H, pos, qn, si, sw, col, mg, ms, idx };
+    return { H, pos, qn, si, sw, col, mg, ms, fib, cl, cav, idx };
   }
   function load() {
     if (data) return Promise.resolve(data);
@@ -4905,16 +4908,69 @@ const HUM = (() => {
     g.setAttribute('color', new t.BufferAttribute(d.col, 3, true));
     g.setAttribute('mg', new t.Float32BufferAttribute(Float32Array.from(d.mg), 1));
     g.setAttribute('ms', new t.BufferAttribute(d.ms, 1, true));
+    g.setAttribute('fib', new t.BufferAttribute(d.fib, 3, true));
+    g.setAttribute('cl', new t.BufferAttribute(d.cl, 1, false));
+    g.setAttribute('cav', new t.BufferAttribute(d.cav, 1, true));
     g.setIndex(new t.BufferAttribute(d.idx, 1));
-    const act = new Float32Array(16);
-    const mat = new t.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, skinning: true });
+    const act = new Float32Array(16), anat = { value: 1 };
+    const mat = new t.MeshStandardMaterial({ vertexColors: true, roughness: .46, metalness: 0, skinning: true });
+    mat.extensions = { derivatives: true };
     mat.onBeforeCompile = sh => {
-      sh.uniforms.uAct = { value: act };
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float mg; attribute float ms; uniform float uAct[16]; varying float vP; varying float vS;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\n{ float a = uAct[int(mg + .5)]; vP = a > 1.5 ? ms : 0.; vS = (a > .5 && a < 1.5) ? ms : 0.; }');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vP; varying float vS;')
-        .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, .30, .02), vP * .85);\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, .62, .32), vS * .7);')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(.55, .13, 0.) * vP * .55 + vec3(.3, .14, .04) * vS * .3;');
+      sh.uniforms.uAct = { value: act }; sh.uniforms.uAnat = anat;
+      sh.vertexShader = sh.vertexShader
+        .replace('#include <common>', `#include <common>
+attribute float mg; attribute float ms; attribute vec3 fib; attribute float cl; attribute float cav; uniform float uAct[16]; varying float vCav;
+varying float vP; varying float vS; varying float vMs; varying float vMus; varying float vCl; varying float vG; varying vec3 vRest; varying vec3 vFib; varying vec3 vNr;`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+{ float a = uAct[int(mg + .5)]; vP = a > 1.5 ? 1. : 0.; vS = (a > .5 && a < 1.5) ? 1. : 0.; }
+vCav = cav * 2. - 1.; vMs = ms; vMus = mg < 14.5 ? 1. : 0.; vCl = cl; vG = mg; vRest = position; vFib = fib; vNr = normal;`);
+      sh.fragmentShader = sh.fragmentShader
+        .replace('#include <common>', `#include <common>
+uniform float uAnat;
+varying float vP; varying float vS; varying float vMs; varying float vMus; varying float vCl; varying float vG; varying vec3 vRest; varying vec3 vFib; varying vec3 vNr; varying float vCav;
+float hsh(float n) { return fract(sin(n) * 43758.5453); }
+/* relieve del músculo en metros: estrías de las fibras, haces, surcos entre músculos y abdominales */
+float mHeight(out float fibTone, out float grv) {
+  grv = 0.;
+  vec3 fb = normalize(vFib + 1e-5), nr = normalize(vNr), ac = normalize(cross(nr, fb) + 1e-5);
+  float a = dot(vRest, ac) * 560.0, l = dot(vRest, fb) * 45.0;
+  float fw = fwidth(a), fade = 1.0 - smoothstep(1.2, 3.2, fw);
+  float strand = sin(a + 1.2 * sin(l + a * .11));
+  float bi = floor(a / 7.0), bundle = sin(a * .9 + 2.0 * sin(l * .6 + bi)) * (.55 + .45 * hsh(bi));
+  fibTone = mix(.5, .5 + .5 * strand, fade) * (.75 + .25 * bundle);
+  float m = vMus * (1.0 - vCl * (1.0 - max(vP, vS)));
+  float h = (strand * .0006 * fade + bundle * .0008 * (1.0 - smoothstep(4., 9., fw))) * m;
+  h -= (1.0 - vMs) * .007 * vMus;   // surco entre músculos
+  float ax = abs(vRest.x);
+  if (abs(vG - 6.) < .5 && ax < .09) {  // abdominales: línea alba + intersecciones tendinosas
+    float g = exp(-ax * ax / 1.6e-5) * .0032;
+    g *= 1.0; g += 1.35 * (exp(-pow(vRest.y - 1.097, 2.) / 2.2e-5) + exp(-pow(vRest.y - 1.157, 2.) / 2.2e-5) + exp(-pow(vRest.y - 1.217, 2.) / 2.2e-5)) * .0026 * smoothstep(.09, .06, ax);
+    h -= g; grv += g;
+  }
+  if (vG < .5) { float s = exp(-ax * ax / 3.0e-5) * .003; h -= s; grv += s; } // surco del esternón
+  return h;
+}
+vec3 bumpN(vec3 sp, vec3 sn, float H) {
+  vec3 sx = dFdx(sp), sy = dFdy(sp), r1 = cross(sy, sn), r2 = cross(sn, sx);
+  float det = dot(sx, r1); vec3 gr = sign(det) * (dFdx(H) * r1 + dFdy(H) * r2);
+  return normalize(abs(det) * sn - gr);
+}`)
+        .replace('#include <color_fragment>', `#include <color_fragment>
+float fibTone, grv; float Hm = mHeight(fibTone, grv);
+float tis = vMus * (1.0 - vCl) * uAnat;                 // modo anatomía: músculo al descubierto
+float hot = max(vP, vS * .6) * vMus;
+vec3 meat = mix(vec3(.26, .035, .035), vec3(.78, .25, .2), fibTone * fibTone);
+vec3 hotC = mix(vec3(.75, .12, .0), vec3(1., .55, .22), fibTone);
+vec3 secC = mix(vec3(.8, .36, .12), vec3(1., .72, .45), fibTone);
+diffuseColor.rgb = mix(diffuseColor.rgb, meat, tis);
+diffuseColor.rgb = mix(diffuseColor.rgb, vP > .5 ? hotC : secC, hot * (vCl > .5 ? .75 : .92));
+diffuseColor.rgb *= mix(.12, 1.0, smoothstep(.4, .97, vMs)) * vMus + (1.0 - vMus);
+diffuseColor.rgb *= 1.0 - clamp(grv * 140., 0., .6);
+diffuseColor.rgb *= 1.0 - clamp(vCav, 0., 1.) * (.55 * vMus + .25) + clamp(-vCav, 0., 1.) * .12 * vMus;`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+normal = bumpN(-vViewPosition, normal, Hm * (tis > .5 || hot > .1 ? 1.0 : .55));`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+totalEmissiveRadiance += vec3(.5, .1, 0.) * vP * vMus * (.12 + .3 * fibTone) * smoothstep(.4, .97, vMs) + vec3(.25, .1, .02) * vS * vMus * .3;`);
     };
     const bonesArr = H.bones.map(n => { const b = new t.Bone(); b.name = n; const h = H.dims.heads[n]; b.position.set(h[0], h[1], h[2]); b.matrixAutoUpdate = false; b.updateMatrix(); b.matrixWorld.copy(b.matrix); return b; });
     const root = new t.Group(); bonesArr.forEach(b => root.add(b)); scene.add(root);
@@ -4926,11 +4982,12 @@ const HUM = (() => {
     const eyeM = new t.MeshStandardMaterial({ color: 0x2a1d16, roughness: .25, metalness: .1 }), eyeW = new t.MeshStandardMaterial({ color: 0xeeeeea, roughness: .3 });
     const eyes = ['L', 'R'].map(() => { const e = new t.Mesh(new t.SphereGeometry(.0125, 14, 10), eyeW); const ir = new t.Mesh(new t.SphereGeometry(.0068, 10, 8), eyeM); ir.position.set(0, 0, .0085); e.add(ir); scene.add(e); return e; });
     const by = {}; bonesArr.forEach(b => by[b.name] = b);
-    return { mesh, bones: by, act, eyes, H };
+    return { mesh, bones: by, act, eyes, H, anat };
   }
   const GRP = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Antebrazo', 'Core', 'Cuádriceps', 'Femoral', 'Glúteo', 'Gemelo'];
-  function setMuscles(h, prim, sec) { h.act.fill(0); GRP.forEach((g, i) => { h.act[i] = prim.includes(g) ? 2 : sec.includes(g) ? 1 : 0; }); }
-  return { load, build, setMuscles, get ready() { return !!data; } };
+  function setMuscles(h, prim, sec) { h.anat.value = anatMode; h.act.fill(0); GRP.forEach((g, i) => { h.act[i] = prim.includes(g) ? 2 : sec.includes(g) ? 1 : 0; }); }
+  let anatMode = 1;
+  return { load, build, setMuscles, get ready() { return !!data; }, get anat() { return anatMode; }, set anat(v) { anatMode = v ? 1 : 0; } };
 })();
 /* ---------- Patrones de movimiento: cada uno devuelve { seq | cyc, hold, props, az } ---------- */
 const AP = (() => {
@@ -5718,6 +5775,7 @@ function animHtml(e) {
       <button class="anbtn" data-a="anplay" id="an_play" aria-label="Pausar">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>'}</button>
       <div class="anviews">${[['', '3/4'], ['0', 'Frente'], ['90', 'Lado'], ['180', 'Detrás']].map(([v, l]) => `<button class="anbtn txt ${v === '' ? 'on' : ''}" data-a="anview" data-k="${v}" aria-pressed="${v === '' ? 'true' : 'false'}">${l}</button>`).join('')}</div>
       <button class="anbtn txt" data-a="anspeed" id="an_spd" aria-pressed="false">Lento</button>
+      <button class="anbtn txt ${HUM.anat ? '' : 'on'}" data-a="anskin" id="an_skin" aria-pressed="${HUM.anat ? 'false' : 'true'}" title="Ver la piel en lugar de los músculos">Piel</button>
     </div>
     <div class="anleg"><span><i class="dot on"></i>${esc(e.grupo)}</span>${sec.length ? `<span><i class="dot sec"></i>${esc(sec.join(', '))}</span>` : ''}</div></div>`;
 }
@@ -5727,6 +5785,7 @@ function exCues(e) {
   if (!c.length) { const tw = catTwin(e); if (tw && tw.notas) { c = tw.notas.split('|').map(s => s.trim()).filter(Boolean); ref = true; } }
   return { c, ref };
 }
+try { if (localStorage.getItem('magma_anat') === '0') HUM.anat = 0; } catch (e) {}
 async function animStart(e) {
   const host = $('#exanim'); if (!host) return;
   const sp = animSpec(e); if (!sp) return;
