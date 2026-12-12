@@ -4830,7 +4830,7 @@ const AN = (() => {
     buildProps(scene, spec.props);
     const held = buildHeld(scene, spec.hold);
     const tl = timeline(spec), bb = bounds(tl), c = bb.getCenter(new t.Vector3()), sz = bb.getSize(new t.Vector3());
-    const rad = Math.max(sz.y * .56, sz.z * .5, sz.x * .5, .7) + .14;
+    const rad = Math.max(sz.y * .56, sz.z * .52, sz.x * .52, .7) + .22;
     const st = { az: opts && opts.az != null ? opts.az : (spec.az != null ? spec.az : 38), el: spec.el != null ? spec.el : 13, dist: rad / Math.sin(15 * D), target: c, speed: 1, playing: true, t0: performance.now(), ph: 0 };
     host.appendChild(r.domElement); r.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;border-radius:inherit';
     const resize = () => { const w = host.clientWidth || 320, h = host.clientHeight || 320; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
@@ -4838,7 +4838,8 @@ const AN = (() => {
     const setCam = () => { const a = st.az * D, e = st.el * D; cam.position.set(c.x + Math.sin(a) * Math.cos(e) * st.dist, c.y + Math.sin(e) * st.dist, c.z + Math.cos(a) * Math.cos(e) * st.dist); cam.lookAt(c); };
     let drag = null;
     const cv = r.domElement;
-    cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: st.az, el: st.el }; cv.setPointerCapture(e.pointerId); });
+    if (opts && opts.fixed) cv.style.pointerEvents = 'none';
+    else cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, az: st.az, el: st.el }; cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove', e => { if (!drag) return; st.az = drag.az - (e.clientX - drag.x) * .45; st.el = Math.max(-5, Math.min(60, drag.el + (e.clientY - drag.y) * .3)); if (opts && opts.onAz) opts.onAz(); });
     cv.addEventListener('pointerup', () => { drag = null; }); cv.addEventListener('pointercancel', () => { drag = null; });
     let last = performance.now();
@@ -5773,13 +5774,7 @@ function animSpec(e) {
 const ANV = { speed: 1, view: null };
 function animHtml(e) {
   if (!window.THREE || !animSpec(e)) return '';
-  const sec = String(e.secundario === '-' ? '' : (e.secundario || CATSEC[e.id] || '')).split(',').map(s => s.trim()).filter(Boolean);
-  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Vídeo de técnica de ${esc(e.nombre)}: una persona repite el movimiento en bucle. Puedes girarla arrastrando."><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i>Cargando vídeo…</div><button class="anplay" data-a="anplay" id="an_play" aria-label="Pausar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button></div><p class="ancap" id="an_cap"></p>
-    <div class="anbar" role="group" aria-label="Controles de la animación">
-      <div class="anviews">${[['', '3/4'], ['0', 'Frente'], ['90', 'Lado'], ['180', 'Detrás']].map(([v, l]) => `<button class="anbtn txt ${v === '' ? 'on' : ''}" data-a="anview" data-k="${v}" aria-pressed="${v === '' ? 'true' : 'false'}">${l}</button>`).join('')}</div>
-      <button class="anbtn txt" data-a="anspeed" id="an_spd" aria-pressed="false">Lento</button>
-    </div>
-    <div class="anleg"><span><i class="dot on"></i>${esc(e.grupo)}</span>${sec.length ? `<span><i class="dot sec"></i>${esc(sec.join(', '))}</span>` : ''}</div></div>`;
+  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Animación de la técnica de ${esc(e.nombre)}"><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i></div></div></div>`;
 }
 /** Consejos de técnica: los del ejercicio o, si no tiene, los de su equivalente del catálogo. */
 function exCues(e) {
@@ -5794,13 +5789,8 @@ async function animStart(e) {
   if (!document.contains(host)) return;
   const ld = $('#an_load'); if (ld) ld.remove();
   ANV.speed = 1; ANV.az0 = sp.az != null ? sp.az : 38;
-  const cues = exCues(e).c, cap = $('#an_cap'); let ci = 0, last = 0;
-  const showCue = () => { if (!cap || !cues.length) return; cap.classList.remove('in'); void cap.offsetWidth; cap.textContent = cues[ci % cues.length]; cap.classList.add('in'); };
-  const me = AN.mount(host, sp, { onAz: () => document.querySelectorAll('[data-a="anview"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }),
-    onTick: ph => { if (ph < last - .5) { ci++; showCue(); } last = ph; } });
+  const me = AN.mount(host, sp, { fixed: true });
   if (!me) { const w = host.closest('.anwrap'); if (w) w.remove(); return; }
-  showCue();
-  if (!me.st.playing) animPlayIcon(false);
 }
 function animPlayIcon(playing) {
   const b = $('#an_play'); if (!b) return;
