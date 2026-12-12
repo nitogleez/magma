@@ -302,17 +302,22 @@ details.grp:first-of-type{border-top:0}
 details.grp summary{cursor:pointer;font:700 18px var(--display);text-transform:uppercase;letter-spacing:.3px;list-style:none;display:flex;justify-content:space-between}
 details.grp summary::-webkit-details-marker{display:none}
 .anwrap{margin:12px 0 14px}
-.anim{position:relative;width:100%;aspect-ratio:1/1;max-height:min(56vh,460px);overflow:hidden;background:transparent}
+.anim{position:relative;width:100%;aspect-ratio:1/1;max-height:min(56vh,460px);overflow:hidden;background:#fff;border-radius:18px}
+.anim canvas{position:relative;z-index:1}
+.anplay{position:absolute;z-index:2;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff}
+.anplay::before{content:'';position:absolute;width:30px;height:30px;border-radius:50%;background:#a3a3a9;z-index:-1}
+.anplay:focus-visible{outline:2px solid var(--c);outline-offset:-4px;border-radius:50%}
 .anbar{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .anviews{display:flex;gap:6px;order:-1;flex-basis:100%}.anviews .anbtn{flex:1}
 #an_spd{margin-left:auto}
+.anload .spin{border-color:#dcdce0;border-top-color:var(--c)}
 .anbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:13px;padding:0 10px;cursor:pointer}
 .anbtn.txt{min-width:0}.anbtn.on{background:var(--c);border-color:var(--c);color:#141414;font-weight:600}
 .anbtn:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .anleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:#b9b9c0}
 .anleg span{display:inline-flex;align-items:center;gap:6px}.anleg .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 .anleg .dot.on{background:#ff4d00}.anleg .dot.sec{background:#ff9a52}
-.anload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#b9b9c0;font-size:14px}
+.anload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#6b6b72;font-size:14px}
 .anload .spin{width:18px;height:18px;border-radius:50%;border:2px solid #3a3a42;border-top-color:var(--c);animation:anspin .8s linear infinite}
 @keyframes anspin{to{transform:rotate(360deg)}}
 .ancap{margin:4px 0 0;min-height:2.7em;text-align:center;color:#e6e6ea;font-size:14px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
@@ -4511,7 +4516,7 @@ const AN = (() => {
     K = {
       body: M(0xc4c7ce, .52, .04), joint: M(0xb3b6be, .5, .04),
       idle: M(0xcfd2d9, .5, .04), on: M(0xff4d00, .42, .05, 0x8a2400), sec: M(0xff9a52, .5, .05, 0x3a1400),
-      steel: M(0xc9ccd2, .3, .8), dark: M(0x6a6c73, .5, .4), pad: M(0x3b3c42, .7, .05), plate: M(0x46484f, .5, .35),
+      steel: M(0xb9bcc2, .3, .8), dark: M(0xc4c6cb, .45, .3), pad: M(0x1f2023, .65, .05), plate: M(0x232428, .5, .3),
       rub: M(0x24252a, .85, .02), cable: M(0x9a9da5, .4, .7), floor: M(0x08080a, .95, 0), ring: M(0x26272c, .9, 0),
       sph: new t.SphereGeometry(1, 28, 20), cyl: new t.CylinderGeometry(1, 1, 1, 24, 1).translate(0, .5, 0),
       box: new t.BoxGeometry(1, 1, 1), cylc: new t.CylinderGeometry(1, 1, 1, 28, 1)
@@ -4810,15 +4815,15 @@ const AN = (() => {
     const k = kit();
     let r;
     try { r = new t.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true }); } catch (e) { return null; }
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = t.sRGBEncoding; r.toneMapping = t.ACESFilmicToneMapping; r.toneMappingExposure = .95;
-    r.shadowMap.enabled = false; r.setClearColor(0x000000, 0);
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = t.sRGBEncoding; r.toneMapping = t.ACESFilmicToneMapping; r.toneMappingExposure = .58;
+    r.shadowMap.enabled = true; r.shadowMap.type = t.PCFSoftShadowMap; r.setClearColor(0x000000, 0);
     const scene = new t.Scene();
     const cam = new t.PerspectiveCamera(30, 1, .05, 40);
-    scene.add(new t.HemisphereLight(0xffffff, 0x55555c, .55));
-    const key = new t.DirectionalLight(0xffffff, .8); key.position.set(2.2, 4.2, 3); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    scene.add(new t.HemisphereLight(0xffffff, 0x404048, .5));
+    const key = new t.DirectionalLight(0xffffff, 1.45); key.position.set(1.6, 3.6, 3.4); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -2.2, right: 2.2, top: 2.6, bottom: -1.2, near: .5, far: 12 }); key.shadow.bias = -.0008; key.shadow.radius = 4; scene.add(key);
-    const rim = new t.DirectionalLight(0xffffff, .3); rim.position.set(-3, 2.5, -3.5); scene.add(rim);
-    const fill = new t.DirectionalLight(0xffffff, .22); fill.position.set(-2.5, 1.5, 2.5); scene.add(fill);
+    const rim = new t.DirectionalLight(0xffffff, .55); rim.position.set(-3, 2.5, -3.5); scene.add(rim);
+    const fill = new t.DirectionalLight(0xffffff, .28); fill.position.set(-2.5, 1.5, 2.5); scene.add(fill);
             let body = null, hum = null;
     if (typeof HUM !== 'undefined' && HUM.ready) { hum = HUM.build(scene); HUM.setMuscles(hum, spec.prim || [], spec.sec || []); } else { body = buildBody(scene); setMuscles(body, spec.prim || [], spec.sec || []); }
     const poseAny = s => hum ? poseHuman(hum, s) : poseBody(body, s);
@@ -4963,9 +4968,9 @@ vec3 hotC = mix(vec3(.22, .012, .006), vec3(.8, .1, .045), fibTone);
 vec3 secC = mix(vec3(.42, .08, .05), vec3(.85, .3, .2), fibTone);
 diffuseColor.rgb = mix(diffuseColor.rgb, meat, tis);
 diffuseColor.rgb = mix(diffuseColor.rgb, vP > .5 ? hotC : secC, hot * (vCl > .5 ? .75 : .92));
-diffuseColor.rgb *= mix(mix(.55, .2, hot), 1.0, smoothstep(.4, .97, vMs)) * vMus + (1.0 - vMus);
-diffuseColor.rgb *= 1.0 - clamp(grv * 90., 0., .4);
-diffuseColor.rgb *= 1.0 - clamp(vCav, 0., 1.) * (.42 * vMus + .2) + clamp(-vCav, 0., 1.) * .1 * vMus;`)
+diffuseColor.rgb *= mix(mix(.72, .3, hot), 1.0, smoothstep(.4, .97, vMs)) * vMus + (1.0 - vMus);
+diffuseColor.rgb *= 1.0 - clamp(grv * 60., 0., .25);
+diffuseColor.rgb *= 1.0 - clamp(vCav, 0., 1.) * (.3 * vMus + .18) + clamp(-vCav, 0., 1.) * .06 * vMus;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
 normal = bumpN(-vViewPosition, normal, Hm * (hot > .1 ? 1.0 : .9));`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -5769,9 +5774,8 @@ const ANV = { speed: 1, view: null };
 function animHtml(e) {
   if (!window.THREE || !animSpec(e)) return '';
   const sec = String(e.secundario === '-' ? '' : (e.secundario || CATSEC[e.id] || '')).split(',').map(s => s.trim()).filter(Boolean);
-  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Vídeo de técnica de ${esc(e.nombre)}: una persona repite el movimiento en bucle. Puedes girarla arrastrando."><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i>Cargando vídeo…</div></div><p class="ancap" id="an_cap"></p>
+  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Vídeo de técnica de ${esc(e.nombre)}: una persona repite el movimiento en bucle. Puedes girarla arrastrando."><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i>Cargando vídeo…</div><button class="anplay" data-a="anplay" id="an_play" aria-label="Pausar"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg></button></div><p class="ancap" id="an_cap"></p>
     <div class="anbar" role="group" aria-label="Controles de la animación">
-      <button class="anbtn" data-a="anplay" id="an_play" aria-label="Pausar">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>'}</button>
       <div class="anviews">${[['', '3/4'], ['0', 'Frente'], ['90', 'Lado'], ['180', 'Detrás']].map(([v, l]) => `<button class="anbtn txt ${v === '' ? 'on' : ''}" data-a="anview" data-k="${v}" aria-pressed="${v === '' ? 'true' : 'false'}">${l}</button>`).join('')}</div>
       <button class="anbtn txt" data-a="anspeed" id="an_spd" aria-pressed="false">Lento</button>
     </div>
@@ -5801,7 +5805,7 @@ async function animStart(e) {
 function animPlayIcon(playing) {
   const b = $('#an_play'); if (!b) return;
   b.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
-  b.innerHTML = playing ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
+  b.innerHTML = playing ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>' : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>';
 }
 
 (async function boot() {
