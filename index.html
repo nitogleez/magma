@@ -302,7 +302,7 @@ details.grp:first-of-type{border-top:0}
 details.grp summary{cursor:pointer;font:700 18px var(--display);text-transform:uppercase;letter-spacing:.3px;list-style:none;display:flex;justify-content:space-between}
 details.grp summary::-webkit-details-marker{display:none}
 .anwrap{margin:12px 0 14px}
-.anim{position:relative;width:100%;aspect-ratio:1/1;max-height:min(56vh,460px);border-radius:16px;overflow:hidden;background:#111114;border:1px solid var(--line)}
+.anim{position:relative;width:100%;aspect-ratio:1/1;max-height:min(56vh,460px);overflow:hidden;background:transparent}
 .anbar{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
 .anviews{display:flex;gap:6px;order:-1;flex-basis:100%}.anviews .anbtn{flex:1}
 #an_spd{margin-left:auto}
@@ -315,9 +315,9 @@ details.grp summary::-webkit-details-marker{display:none}
 .anload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#b9b9c0;font-size:14px}
 .anload .spin{width:18px;height:18px;border-radius:50%;border:2px solid #3a3a42;border-top-color:var(--c);animation:anspin .8s linear infinite}
 @keyframes anspin{to{transform:rotate(360deg)}}
-.ancap{position:absolute;left:10px;right:10px;bottom:10px;margin:0;padding:8px 12px;border-radius:12px;background:rgba(10,10,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f2f2f2;font-size:14px;line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s;pointer-events:none}
+.ancap{margin:4px 0 0;min-height:2.7em;text-align:center;color:#e6e6ea;font-size:14px;line-height:1.35;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
 .ancap.in{opacity:1;transform:none}
-.ancap:empty{display:none}
+.ancap:empty{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.ancap{transition:none}.anload .spin{animation:none}}
 .cues{margin:8px 0 0;padding-left:20px}
 .cues li{margin-bottom:6px}
@@ -2699,7 +2699,6 @@ document.addEventListener('click', async ev => {
     case 'exinfo': exInfo(id); break;
     case 'anplay': { const c = AN.cur; if (c) { c.st.playing = !c.st.playing; animPlayIcon(c.st.playing); } break; }
     case 'anspeed': { const c = AN.cur; if (c) { ANV.speed = ANV.speed === 1 ? .5 : 1; c.st.speed = ANV.speed; el.classList.toggle('on', ANV.speed !== 1); el.setAttribute('aria-pressed', ANV.speed !== 1); } break; }
-    case 'anskin': { HUM.anat = !HUM.anat; const c = AN.cur; if (c && c.hum) c.hum.anat.value = HUM.anat; el.setAttribute('aria-pressed', !HUM.anat); el.classList.toggle('on', !HUM.anat); try { localStorage.setItem('magma_anat', HUM.anat ? '1' : '0'); } catch (e) {} break; }
     case 'anview': { const c = AN.cur; if (c) { const k = el.dataset.k; c.st.az = k === '' ? ANV.az0 : +k; c.st.el = k === '' ? 10 : k === '90' ? 18 : 8; document.querySelectorAll('[data-a="anview"]').forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); } break; }
     case 'exedit': exEdit(id); break;
     case 'newej': { const e = await newExercise(); if (e) { busy(true); try { setData(await api('saveEjercicio', e)); toast('Ejercicio creado'); } catch (er) { toast(errMsg(er), true); } busy(false); } break; }
@@ -4508,11 +4507,11 @@ const AN = (() => {
   function kit() {
     if (K) return K;
     const t = T();
-    const M = (c, r = .6, m = .05, e) => new t.MeshStandardMaterial({ color: c, roughness: r, metalness: m, emissive: e || 0 });
+    const M = (c, r = .6, m = .05, e) => { const x = new t.MeshStandardMaterial({ color: c, roughness: r, metalness: m, emissive: e || 0 }); x.color.convertSRGBToLinear(); x.emissive.convertSRGBToLinear(); return x; };
     K = {
       body: M(0xc4c7ce, .52, .04), joint: M(0xb3b6be, .5, .04),
       idle: M(0xcfd2d9, .5, .04), on: M(0xff4d00, .42, .05, 0x8a2400), sec: M(0xff9a52, .5, .05, 0x3a1400),
-      steel: M(0xd8dade, .28, .85), dark: M(0x2b2c31, .55, .35), pad: M(0x3a3b42, .75, .05), plate: M(0x1b1c20, .5, .3),
+      steel: M(0xc9ccd2, .3, .8), dark: M(0x6a6c73, .5, .4), pad: M(0x3b3c42, .7, .05), plate: M(0x46484f, .5, .35),
       rub: M(0x24252a, .85, .02), cable: M(0x9a9da5, .4, .7), floor: M(0x08080a, .95, 0), ring: M(0x26272c, .9, 0),
       sph: new t.SphereGeometry(1, 28, 20), cyl: new t.CylinderGeometry(1, 1, 1, 24, 1).translate(0, .5, 0),
       box: new t.BoxGeometry(1, 1, 1), cylc: new t.CylinderGeometry(1, 1, 1, 28, 1)
@@ -4810,26 +4809,24 @@ const AN = (() => {
     const t = T(); if (!t || !host || !spec) return null;
     const k = kit();
     let r;
-    try { r = new t.WebGLRenderer({ antialias: true }); } catch (e) { return null; }
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = t.sRGBEncoding; r.toneMapping = t.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
-    r.shadowMap.enabled = true; r.shadowMap.type = t.PCFSoftShadowMap; r.setClearColor(0x111114);
-    const scene = new t.Scene(); scene.fog = new t.Fog(0x111114, 6, 12);
+    try { r = new t.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: true }); } catch (e) { return null; }
+    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.outputEncoding = t.sRGBEncoding; r.toneMapping = t.ACESFilmicToneMapping; r.toneMappingExposure = .95;
+    r.shadowMap.enabled = false; r.setClearColor(0x000000, 0);
+    const scene = new t.Scene();
     const cam = new t.PerspectiveCamera(30, 1, .05, 40);
-    scene.add(new t.HemisphereLight(0xdfe3ff, 0x0a0806, .6));
-    const key = new t.DirectionalLight(0xffffff, 1.15); key.position.set(2.2, 4.2, 3); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
+    scene.add(new t.HemisphereLight(0xffffff, 0x55555c, .55));
+    const key = new t.DirectionalLight(0xffffff, .8); key.position.set(2.2, 4.2, 3); key.castShadow = true; key.shadow.mapSize.set(1024, 1024);
     Object.assign(key.shadow.camera, { left: -2.2, right: 2.2, top: 2.6, bottom: -1.2, near: .5, far: 12 }); key.shadow.bias = -.0008; key.shadow.radius = 4; scene.add(key);
-    const rim = new t.DirectionalLight(0xffb27a, .55); rim.position.set(-3, 2.5, -3.5); scene.add(rim);
-    const fill = new t.DirectionalLight(0x9fb4ff, .25); fill.position.set(-2.5, 1.5, 2.5); scene.add(fill);
-    const floor = new t.Mesh(new t.CircleGeometry(3.2, 64), k.floor); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-    const ring = new t.Mesh(new t.RingGeometry(1.45, 1.48, 96), new t.MeshBasicMaterial({ color: 0x2a2b31 })); ring.rotation.x = -Math.PI / 2; ring.position.y = .002; scene.add(ring);
-    let body = null, hum = null;
+    const rim = new t.DirectionalLight(0xffffff, .3); rim.position.set(-3, 2.5, -3.5); scene.add(rim);
+    const fill = new t.DirectionalLight(0xffffff, .22); fill.position.set(-2.5, 1.5, 2.5); scene.add(fill);
+            let body = null, hum = null;
     if (typeof HUM !== 'undefined' && HUM.ready) { hum = HUM.build(scene); HUM.setMuscles(hum, spec.prim || [], spec.sec || []); } else { body = buildBody(scene); setMuscles(body, spec.prim || [], spec.sec || []); }
     const poseAny = s => hum ? poseHuman(hum, s) : poseBody(body, s);
     buildProps(scene, spec.props);
     const held = buildHeld(scene, spec.hold);
     const tl = timeline(spec), bb = bounds(tl), c = bb.getCenter(new t.Vector3()), sz = bb.getSize(new t.Vector3());
     const rad = Math.max(sz.y * .56, sz.z * .5, sz.x * .5, .7) + .14;
-    const st = { az: opts && opts.az != null ? opts.az : (spec.az != null ? spec.az : 38), el: spec.el != null ? spec.el : 10, dist: rad / Math.sin(15 * D), target: c, speed: 1, playing: true, t0: performance.now(), ph: 0 };
+    const st = { az: opts && opts.az != null ? opts.az : (spec.az != null ? spec.az : 38), el: spec.el != null ? spec.el : 13, dist: rad / Math.sin(15 * D), target: c, speed: 1, playing: true, t0: performance.now(), ph: 0 };
     host.appendChild(r.domElement); r.domElement.style.cssText = 'width:100%;height:100%;display:block;touch-action:none;border-radius:inherit';
     const resize = () => { const w = host.clientWidth || 320, h = host.clientHeight || 320; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
     resize();
@@ -4851,7 +4848,7 @@ const AN = (() => {
       me.raf = requestAnimationFrame(frame);
     };
     const me = { id: Math.random(), r, st, resize, raf: 0, scene, tl, setCam, hum,
-      snap: ph => { st.ph = ph; const s = solve(tl.at(ph)); poseAny(s); poseHeld(held, s, spec.hold); setCam(); r.render(scene, cam); return r.domElement.toDataURL('image/jpeg', .85); } };
+      snap: ph => { st.ph = ph; const s = solve(tl.at(ph)); poseAny(s); poseHeld(held, s, spec.hold); setCam(); r.render(scene, cam); return r.domElement.toDataURL('image/png'); } };
     cur = me;
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) st.playing = false, st.ph = .3;
     me.raf = requestAnimationFrame(frame);
@@ -4939,7 +4936,8 @@ float mHeight(out float fibTone, out float grv) {
   float bi = floor(a / 7.0), bundle = sin(a * .9 + 2.0 * sin(l * .6 + bi)) * (.55 + .45 * hsh(bi));
   fibTone = mix(.5, .5 + .5 * strand, fade) * (.75 + .25 * bundle);
   float m = vMus * (1.0 - vCl * (1.0 - max(vP, vS)));
-  float h = (strand * .0006 * fade + bundle * .0008 * (1.0 - smoothstep(4., 9., fw))) * m;
+  float act = max(vP, vS);
+  float h = (strand * .0006 * fade * act + bundle * .0008 * (.2 + .8 * act) * (1.0 - smoothstep(4., 9., fw))) * m;
   h -= (1.0 - vMs) * .007 * vMus;   // surco entre músculos
   float ax = abs(vRest.x);
   if (abs(vG - 6.) < .5 && ax < .09) {  // abdominales: línea alba + intersecciones tendinosas
@@ -4956,21 +4954,22 @@ vec3 bumpN(vec3 sp, vec3 sn, float H) {
   return normalize(abs(det) * sn - gr);
 }`)
         .replace('#include <color_fragment>', `#include <color_fragment>
+diffuseColor.rgb = pow(diffuseColor.rgb, vec3(2.2));
 float fibTone, grv; float Hm = mHeight(fibTone, grv);
 float tis = vMus * (1.0 - vCl) * uAnat;                 // modo anatomía: músculo al descubierto
 float hot = max(vP, vS * .6) * vMus;
 vec3 meat = mix(vec3(.26, .035, .035), vec3(.78, .25, .2), fibTone * fibTone);
-vec3 hotC = mix(vec3(.75, .12, .0), vec3(1., .55, .22), fibTone);
-vec3 secC = mix(vec3(.8, .36, .12), vec3(1., .72, .45), fibTone);
+vec3 hotC = mix(vec3(.22, .012, .006), vec3(.8, .1, .045), fibTone);
+vec3 secC = mix(vec3(.42, .08, .05), vec3(.85, .3, .2), fibTone);
 diffuseColor.rgb = mix(diffuseColor.rgb, meat, tis);
 diffuseColor.rgb = mix(diffuseColor.rgb, vP > .5 ? hotC : secC, hot * (vCl > .5 ? .75 : .92));
-diffuseColor.rgb *= mix(.12, 1.0, smoothstep(.4, .97, vMs)) * vMus + (1.0 - vMus);
-diffuseColor.rgb *= 1.0 - clamp(grv * 140., 0., .6);
-diffuseColor.rgb *= 1.0 - clamp(vCav, 0., 1.) * (.55 * vMus + .25) + clamp(-vCav, 0., 1.) * .12 * vMus;`)
+diffuseColor.rgb *= mix(mix(.55, .2, hot), 1.0, smoothstep(.4, .97, vMs)) * vMus + (1.0 - vMus);
+diffuseColor.rgb *= 1.0 - clamp(grv * 90., 0., .4);
+diffuseColor.rgb *= 1.0 - clamp(vCav, 0., 1.) * (.42 * vMus + .2) + clamp(-vCav, 0., 1.) * .1 * vMus;`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-normal = bumpN(-vViewPosition, normal, Hm * (tis > .5 || hot > .1 ? 1.0 : .55));`)
+normal = bumpN(-vViewPosition, normal, Hm * (hot > .1 ? 1.0 : .9));`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-totalEmissiveRadiance += vec3(.5, .1, 0.) * vP * vMus * (.12 + .3 * fibTone) * smoothstep(.4, .97, vMs) + vec3(.25, .1, .02) * vS * vMus * .3;`);
+totalEmissiveRadiance += vec3(.35, .05, .02) * vP * vMus * (.08 + .2 * fibTone) * smoothstep(.4, .97, vMs) + vec3(.25, .1, .02) * vS * vMus * .3;`);
     };
     const bonesArr = H.bones.map(n => { const b = new t.Bone(); b.name = n; const h = H.dims.heads[n]; b.position.set(h[0], h[1], h[2]); b.matrixAutoUpdate = false; b.updateMatrix(); b.matrixWorld.copy(b.matrix); return b; });
     const root = new t.Group(); bonesArr.forEach(b => root.add(b)); scene.add(root);
@@ -4979,14 +4978,14 @@ totalEmissiveRadiance += vec3(.5, .1, 0.) * vP * vMus * (.12 + .3 * fibTone) * s
     mesh.bind(sk, new t.Matrix4()); scene.add(mesh);
     root.updateMatrixWorld = function () {}; // los huesos ya llevan su matriz de mundo
     bonesArr.forEach(b => { b.updateMatrixWorld = function () {}; });
-    const eyeM = new t.MeshStandardMaterial({ color: 0x2a1d16, roughness: .25, metalness: .1 }), eyeW = new t.MeshStandardMaterial({ color: 0xeeeeea, roughness: .3 });
+    const eyeM = new t.MeshStandardMaterial({ color: 0x4a4a4e, roughness: .3 }), eyeW = new t.MeshStandardMaterial({ color: 0xbdbdc1, roughness: .4 });
     const eyes = ['L', 'R'].map(() => { const e = new t.Mesh(new t.SphereGeometry(.0125, 14, 10), eyeW); const ir = new t.Mesh(new t.SphereGeometry(.0068, 10, 8), eyeM); ir.position.set(0, 0, .0085); e.add(ir); scene.add(e); return e; });
     const by = {}; bonesArr.forEach(b => by[b.name] = b);
     return { mesh, bones: by, act, eyes, H, anat };
   }
   const GRP = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Antebrazo', 'Core', 'Cuádriceps', 'Femoral', 'Glúteo', 'Gemelo'];
   function setMuscles(h, prim, sec) { h.anat.value = anatMode; h.act.fill(0); GRP.forEach((g, i) => { h.act[i] = prim.includes(g) ? 2 : sec.includes(g) ? 1 : 0; }); }
-  let anatMode = 1;
+  let anatMode = 0;
   return { load, build, setMuscles, get ready() { return !!data; }, get anat() { return anatMode; }, set anat(v) { anatMode = v ? 1 : 0; } };
 })();
 /* ---------- Patrones de movimiento: cada uno devuelve { seq | cyc, hold, props, az } ---------- */
@@ -5770,12 +5769,11 @@ const ANV = { speed: 1, view: null };
 function animHtml(e) {
   if (!window.THREE || !animSpec(e)) return '';
   const sec = String(e.secundario === '-' ? '' : (e.secundario || CATSEC[e.id] || '')).split(',').map(s => s.trim()).filter(Boolean);
-  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Vídeo de técnica de ${esc(e.nombre)}: una persona repite el movimiento en bucle. Puedes girarla arrastrando."><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i>Cargando vídeo…</div><p class="ancap" id="an_cap"></p></div>
+  return `<div class="anwrap"><div class="anim" id="exanim" role="img" aria-label="Vídeo de técnica de ${esc(e.nombre)}: una persona repite el movimiento en bucle. Puedes girarla arrastrando."><div class="anload" id="an_load"><i class="spin" aria-hidden="true"></i>Cargando vídeo…</div></div><p class="ancap" id="an_cap"></p>
     <div class="anbar" role="group" aria-label="Controles de la animación">
       <button class="anbtn" data-a="anplay" id="an_play" aria-label="Pausar">${'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z" fill="currentColor"/></svg>'}</button>
       <div class="anviews">${[['', '3/4'], ['0', 'Frente'], ['90', 'Lado'], ['180', 'Detrás']].map(([v, l]) => `<button class="anbtn txt ${v === '' ? 'on' : ''}" data-a="anview" data-k="${v}" aria-pressed="${v === '' ? 'true' : 'false'}">${l}</button>`).join('')}</div>
       <button class="anbtn txt" data-a="anspeed" id="an_spd" aria-pressed="false">Lento</button>
-      <button class="anbtn txt ${HUM.anat ? '' : 'on'}" data-a="anskin" id="an_skin" aria-pressed="${HUM.anat ? 'false' : 'true'}" title="Ver la piel en lugar de los músculos">Piel</button>
     </div>
     <div class="anleg"><span><i class="dot on"></i>${esc(e.grupo)}</span>${sec.length ? `<span><i class="dot sec"></i>${esc(sec.join(', '))}</span>` : ''}</div></div>`;
 }
@@ -5785,7 +5783,6 @@ function exCues(e) {
   if (!c.length) { const tw = catTwin(e); if (tw && tw.notas) { c = tw.notas.split('|').map(s => s.trim()).filter(Boolean); ref = true; } }
   return { c, ref };
 }
-try { if (localStorage.getItem('magma_anat') === '0') HUM.anat = 0; } catch (e) {}
 async function animStart(e) {
   const host = $('#exanim'); if (!host) return;
   const sp = animSpec(e); if (!sp) return;
@@ -5798,7 +5795,6 @@ async function animStart(e) {
   const me = AN.mount(host, sp, { onAz: () => document.querySelectorAll('[data-a="anview"]').forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); }),
     onTick: ph => { if (ph < last - .5) { ci++; showCue(); } last = ph; } });
   if (!me) { const w = host.closest('.anwrap'); if (w) w.remove(); return; }
-  if (cap) host.appendChild(cap);
   showCue();
   if (!me.st.playing) animPlayIcon(false);
 }
