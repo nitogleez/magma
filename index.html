@@ -308,6 +308,18 @@ details.grp summary::-webkit-details-marker{display:none}
 @keyframes fe{0%,30%{opacity:0}45%,80%{opacity:1}95%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.anim.fe img.b{animation:none}}
 .cues{margin:8px 0 0;padding-left:20px}
+.exphoto.anim.fe{display:block;width:calc(100% + 28px);max-width:none;box-sizing:border-box;margin:-16px -14px 12px;aspect-ratio:16/9;border:0;padding:0;border-radius:13px 13px 0 0;cursor:pointer}
+.exphoto:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
+.exsearch{position:relative;margin-bottom:10px}.exsearch svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--dim);pointer-events:none}.exsearch .field{padding-left:44px;width:100%}
+.chips-x{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips-x::-webkit-scrollbar{display:none}.chips-x .chip{flex:none;min-height:40px}
+.exlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.exrow{width:100%;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 12px 8px 8px;border-radius:16px;border:1px solid var(--line);background:var(--s1);color:var(--text);text-align:left;font:inherit;cursor:pointer}
+.exrow:focus-visible{outline:2px solid var(--c);outline-offset:2px}.exrow b{display:block;font-size:15px;line-height:1.25}.exrow .sm{display:block;margin-top:2px}
+.exth{flex:none;width:76px;height:56px;border-radius:12px;overflow:hidden;background:#fff}.exth img{width:100%;height:100%;object-fit:cover;display:block}
+.exrow .chev{flex:none;width:18px;height:18px;color:var(--dim)}
+@media (max-width:899px){#nav button{font-size:10px;letter-spacing:0}}
+@media (max-width:440px){#nav button{font-size:8.6px!important;letter-spacing:-.2px!important}#nav svg{width:21px;height:21px}}
+.exth.none{display:flex;align-items:center;justify-content:center;background:var(--s2,#222227);color:var(--dim)}.exth.none svg{width:26px;height:26px}
 .cues li{margin-bottom:6px}
 .tpl{display:block;width:100%;text-align:left;padding:14px;color:inherit;border-left:4px solid var(--line)}
 .tpl+.tpl{margin-top:8px}
@@ -852,6 +864,7 @@ path.m[data-r="6"]{filter:drop-shadow(0 0 4px rgba(120,170,255,.6))}
   <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="navHoy">Hoy</span></button>
   <button data-v="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Historial</button>
   <button data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4.5-5 4 3L20 6"/><path d="M15 6h5v5"/></svg>Progreso</button>
+  <button data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/><circle cx="12" cy="4" r="1.6"/></svg>Ejercicios</button>
   <button data-v="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.4c2.6.1 4.3 1.8 4.8 4.6"/></svg>Social</button>
   <button data-v="rutinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Rutinas</button>
 </nav>
@@ -1471,14 +1484,14 @@ function editProfile() {
 }
 
 /* ================= Render ================= */
-function render() {
+function render() { requestAnimationFrame(() => { if (S.view === 'ejercicios') exFilter(); });
   const m = $('#main');
   if (!S.data) return;
   const a = AJ();
   const avb = $('#avatar'); avb.textContent = a.avatar || (a.nombre || '').trim().charAt(0).toUpperCase() || '·'; avb.style.background = a.avcolor || ''; avb.style.color = a.avcolor ? inkFor(a.avcolor) : ''; avb.classList.toggle('on', S.view === 'perfil'); { const ph = soMyPhoto(); avb.classList.toggle('photo', !!ph); avb.style.backgroundImage = ph ? `url("${ph}")` : ''; if (ph) avb.textContent = ''; }
   $('#navHoy').textContent = S.w ? 'Entreno' : 'Hoy';
   if (S.data.dias.length) { const cd = S.w ? S.data.dias.find(d => d.id === S.w.dia_id) : (S.data.dias.find(d => d.id === S.pickDia) || suggestDia()); const c = diaColor(cd); document.documentElement.style.setProperty('--c', c); document.documentElement.style.setProperty('--c-ink', inkFor(c)); }
-  const v = { hoy: S.w ? vWorkout : (S.data.dias.length ? vHoy : vWelcome), historial: vHistorial, progreso: vProgreso, rutinas: vRutinas, perfil: vPerfil, social: vSocial }[S.view] || vHoy;
+  const v = { hoy: S.w ? vWorkout : (S.data.dias.length ? vHoy : vWelcome), historial: vHistorial, progreso: vProgreso, rutinas: vRutinas, perfil: vPerfil, social: vSocial, ejercicios: vEjercicios }[S.view] || vHoy;
   const pend = MODE === 'api' ? outbox().length : MODE === 'g' ? G.dirty().length : 0;
   m.innerHTML = (MODE === 'demo' ? '<p class="demo">Vista de prueba: los cambios se guardan solo en este navegador.</p>' : '') + (S.offline ? `<p class="demo">Sin conexión: lo que apuntes se guarda en el móvil y se sube solo al volver la conexión.</p>` : '') + v();
   document.querySelectorAll('#nav button').forEach(b => {
@@ -1673,7 +1686,9 @@ function exCard(x, i) {
   const prevWork = x.sets.filter(s => s.pv && work(s.pv));
   const up = !S.w.edit && top && prevWork.length && prevWork.every(s => s.pv.reps >= top) && prevWork.some(s => s.pv.peso > 0);
   let n = 0;
+  const ph = feId(S.ix.ej[x.ejercicio_id]), pu = ph ? FE_BASE + ph.split('/').map(encodeURIComponent).join('/') : '';
   return `<div class="glass ex">
+    ${pu ? `<button class="exphoto anim fe" data-a="exinfo" data-id="${x.ejercicio_id}" aria-label="Ver la técnica de ${esc(x.nombre)}"><img src="${pu}/0.jpg" alt="" decoding="async" onerror="this.parentNode.remove()"><img class="b" src="${pu}/1.jpg" alt="" decoding="async"></button>` : ''}
     <div class="ex-h"><button class="link grow" data-a="exinfo" data-id="${x.ejercicio_id}"><h3>${esc(x.nombre)}</h3><div class="meta">Descanso ${mmss(x.descanso)}${x.prevF ? '. Última vez el ' + fShort(x.prevF) : '. Primera vez'}</div></button>
       <button class="mini ic" data-a="exup" data-i="${i}" aria-label="Subir ejercicio">${ICUP}</button>
       <button class="mini ic" data-a="exdel" data-i="${i}" aria-label="Quitar ejercicio">${ICX}</button></div>
@@ -2037,6 +2052,33 @@ function exOptions() {
   const lib = S.data.ejercicios.concat(S.rd ? S.rd.nuevos : []);
   const groups = {}; lib.forEach(e => (groups[e.grupo || 'Otro'] = groups[e.grupo || 'Otro'] || []).push(e));
   return Object.keys(groups).sort().map(g => `<optgroup label="${esc(g)}">${groups[g].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join('')}</optgroup>`).join('');
+}
+function feThumb(e) { const f = feId(e); return f ? FE_BASE + f.split('/').map(encodeURIComponent).join('/') + '/0.jpg' : ''; }
+function vEjercicios() {
+  const exs = S.data.ejercicios.slice().sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  const gs = MUSCULOS.filter(g => exs.some(e => e.grupo === g));
+  const eqs = [['maq', 'Máquina o polea'], ['disco', 'Discos'], ['manc', 'Mancuernas'], ['barra', 'Barra'], ['corp', 'Peso corporal']];
+  const g0 = S.exG || '', e0 = S.exE || '';
+  return `<div class="narrow exlib">
+  <div class="row between" style="margin:2px 2px 10px"><h1>Ejercicios</h1><button class="btn cool sm" data-a="newej">Nuevo</button></div>
+  <div class="exsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
+    <input class="field" id="exq" type="search" value="${esc(S.exQ || '')}" placeholder="Buscar (también en inglés)" aria-label="Buscar ejercicio" aria-controls="exlist" autocomplete="off"></div>
+  <div class="chips-x" role="group" aria-label="Filtrar por músculo">${[['', 'Todos']].concat(gs.map(g => [g, g])).map(([k, l]) => `<button class="chip ${k === g0 ? 'on' : ''}" data-a="exg" data-k="${esc(k)}" aria-pressed="${k === g0}">${esc(l)}</button>`).join('')}</div>
+  <div class="chips-x" role="group" aria-label="Filtrar por material">${[['', 'Todo el material']].concat(eqs).map(([k, l]) => `<button class="chip ${k === e0 ? 'on' : ''}" data-a="exe" data-k="${k}" aria-pressed="${k === e0}">${l}</button>`).join('')}</div>
+  <p class="mut sm" id="excount" role="status" aria-live="polite" style="margin:6px 4px 8px"></p>
+  <ul class="exlist" id="exlist">${exs.map(e => { const th = feThumb(e); return `<li data-n="${esc(exHay(e))}" data-g="${esc(e.grupo || '')}" data-eq="${equipoOf(e)}"><button class="exrow" data-a="exinfo" data-id="${e.id}">
+    <span class="exth ${th ? '' : 'none'}">${th ? `<img src="${th}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.remove()">` : ''}${th ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>'}</span>
+    <span class="grow"><b>${esc(e.nombre)}</b><span class="mut sm">${esc(e.grupo || '')} · ${esc((EQUIPOS[equipoOf(e)] || '').replace(' o lastre', ''))}</span></span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`; }).join('')}</ul>
+  <p class="mut sm exnone" id="exnone" hidden>Ningún ejercicio coincide. Prueba con otra palabra o crea uno nuevo.</p>
+  <div style="height:70px"></div></div>`;
+}
+function exFilter() {
+  const ws = nrm(($('#exq') || {}).value || '').split(/\s+/).filter(Boolean), g = S.exG || '', eq = S.exE || '';
+  let n = 0;
+  document.querySelectorAll('#exlist li').forEach(li => { const ok = ws.every(w => li.dataset.n.includes(w)) && (!g || li.dataset.g === g) && (!eq || li.dataset.eq === eq); li.hidden = !ok; if (ok) n++; });
+  const c = $('#excount'); if (c) c.textContent = n === 1 ? '1 ejercicio' : n + ' ejercicios';
+  const z = $('#exnone'); if (z) z.hidden = n > 0;
 }
 function vRutinas() {
   const rd = draft();
@@ -2684,6 +2726,7 @@ document.addEventListener('click', async ev => {
     case 'medcancel': S.editMed = null; render(); break;
     case 'delmed': if (await ask({ title: 'Borrar medición', ok: 'Borrar', danger: true })) { busy(true); try { if (S.editMed === id) S.editMed = null; setData(await api('deleteMedida', id)); } catch (e) { toast(errMsg(e), true); } busy(false); } break;
     case 'exinfo': exInfo(id); break;
+    case 'exg': case 'exe': { const k = el.dataset.k; if (a === 'exg') S.exG = k; else S.exE = k; document.querySelectorAll(`[data-a="${a}"]`).forEach(b => { b.classList.toggle('on', b === el); b.setAttribute('aria-pressed', b === el); }); exFilter(); break; }
     case 'exedit': exEdit(id); break;
     case 'newej': { const e = await newExercise(); if (e) { busy(true); try { setData(await api('saveEjercicio', e)); toast('Ejercicio creado'); } catch (er) { toast(errMsg(er), true); } busy(false); } break; }
     case 'dcol': rd.dias[i].color = el.dataset.col; dirty(); render(); break;
@@ -2736,6 +2779,7 @@ document.addEventListener('input', ev => {
     else d.items[+t.dataset.j][f] = t.value;
     dirty();
   }
+  if (t.id === 'exq') { S.exQ = t.value; exFilter(); return; }
   if (t.dataset.c === 'libq') { S.libQ = t.value; const pos = t.selectionStart; render(); const n = $('#libq'); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
   if (t.dataset.c === 'tool') toolCalc();
   if (t.id === 'pk_q') pkFilter();
