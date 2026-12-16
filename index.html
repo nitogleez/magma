@@ -291,6 +291,12 @@ textarea.field{min-height:76px;resize:vertical}
 .pset input,.it-f input{width:100%;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-align:center;font:700 19px var(--display);outline:none}
 .pset-h{display:grid;grid-template-columns:40px 1fr 1fr 34px;gap:7px;font-size:12px;color:var(--dim);margin-top:8px}
 .pset-h span{text-align:center}
+.pset .pdrops{grid-column:2/-1;display:flex;flex-direction:column;gap:6px;margin:0 0 4px}
+.pdrop{display:grid;grid-template-columns:30px 1fr 1fr 34px;gap:6px;align-items:center}
+.pdrop input{width:100%;height:38px;border-radius:8px;border:1px solid rgba(180,140,255,.35);background:var(--bg);text-align:center;font:700 17px var(--display);outline:none}
+.pdrop input:focus{border-color:#b48cff}
+.pdrop .dlab,.pdrops .dlab{font:800 italic 14px var(--display);color:#b48cff;text-align:center}
+.pdrops .dadd{align-self:flex-start;color:#b48cff;border-color:rgba(180,140,255,.4)}
 .it-f{display:grid;grid-template-columns:110px 1fr;gap:8px;margin-top:8px}
 .it-f input{text-align:left;padding:0 10px;font:500 15px var(--body)}
 .it-f input.c{text-align:center;font:700 19px var(--display)}
@@ -964,6 +970,9 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const TIPOS = ['n', 'w', 'd', 'f'];
 const TNAME = { n: 'Normal', w: 'Calentamiento', d: 'Drop set', f: 'Al fallo' };
 const TLET = { w: 'C', d: 'D', f: 'F' };
+/* Bajadas del plan: "pesoxreps;pesoxreps" (reps puede ser un rango, p. ej. 8-10) */
+const planDrops = v => Array.isArray(v) ? v : String(v || '').split(';').filter(Boolean).map(x => { const i = x.indexOf('x'); return i < 0 ? { peso: '', reps: x.trim() } : { peso: x.slice(0, i).trim(), reps: x.slice(i + 1).trim() }; });
+const planDropsStr = a => (a || []).map(d => `${String(d.peso ?? '').replace(',', '.').trim()}x${String(d.reps ?? '').trim()}`).filter(s => s !== 'x').join(';');
 const nextTipo = t => TIPOS[(TIPOS.indexOf(t || 'n') + 1) % TIPOS.length];
 const tyLabel = (t, n) => TLET[t] || String(n);
 const dropsOf = s => Array.isArray(s && s.drops) ? s.drops : String((s && s.drops) || '').split(';').map(x => { const m = x.split('x'); return { peso: num(m[0]) || 0, reps: num(m[1]) || 0 }; }).filter(d => d.reps || d.peso);
@@ -1052,7 +1061,7 @@ const SCHEMA = {
   Ejercicios: ['id', 'nombre', 'grupo', 'notas', 'secundario', 'equipo', 'salto'],
   Dias: ['id', 'orden#', 'nombre', 'semana', 'color'],
   Rutina: ['dia_id', 'orden#', 'ejercicio_id', 'descanso_seg#', 'nota'],
-  Plan: ['dia_id', 'ej_orden#', 'serie#', 'tipo', 'peso#', 'reps'],
+  Plan: ['dia_id', 'ej_orden#', 'serie#', 'tipo', 'peso#', 'reps', 'drops'],
   Sesiones: ['id', 'fecha', 'dia_id', 'dia_nombre', 'inicio', 'fin', 'duracion_min#', 'notas'],
   Series: ['sesion_id', 'fecha', 'ejercicio_id', 'ejercicio', 'serie#', 'tipo', 'peso#', 'reps#', 'drops'],
   Medidas: ['id', 'fecha', 'peso#', 'grasa#', 'cintura#', 'pecho#', 'brazo#', 'muslo#', 'notas'],
@@ -1576,7 +1585,7 @@ function render() { requestAnimationFrame(() => { if (S.view === 'ejercicios') e
   tick();
   const on = document.querySelector('.exchip.on'); if (on) { const p = on.parentElement; p.scrollLeft = on.offsetLeft - p.clientWidth / 2 + on.clientWidth / 2; }
 }
-const pillsRaw = rows => rows.map(p => `<span class="pill ${p.tipo && p.tipo !== 'n' ? 't-' + p.tipo : ''}">${p.peso ? kg(p.peso) + '×' : ''}${esc(p.reps)}${TLET[p.tipo] ? ' ' + TLET[p.tipo] : ''}</span>`).join('');
+const pillsRaw = rows => rows.map(p => { const dd = p.tipo === 'd' ? planDrops(p.drops) : []; return `<span class="pill ${p.tipo && p.tipo !== 'n' ? 't-' + p.tipo : ''}">${p.peso ? kg(p.peso) + '×' : ''}${esc(p.reps)}${dd.map(d => ' ↘' + (num(d.peso) ? kg(num(d.peso)) + '×' : '') + esc(d.reps || '')).join('')}${TLET[p.tipo] ? ' ' + TLET[p.tipo] : ''}</span>`; }).join('');
 const pillsOf = rows => (rows.length > 1 && rows.every(r => !r.tipo || r.tipo === 'n') && rows.every(r => !r.peso && String(r.reps) === String(rows[0].reps))) ? `<span class="pill">${rows.length} × ${esc(rows[0].reps)}</span>` : pillsRaw(rows);
 
 /* ---------- Bienvenida (primera vez) ---------- */
@@ -1697,8 +1706,10 @@ function mkEx(ejId, it, planRows, skip) {
       peso = c.pesos[wk] != null ? c.pesos[wk] : (pv && pv.peso != null ? pv.peso : pl && pl.peso != null ? pl.peso : '');
       reps = c.reps[wk] ?? (pv ? pv.reps : ''); wk++;
     }
-    const drops = tipo === 'd' ? (pv && pv.tipo === 'd' && dropsOf(pv).length ? dropsOf(pv).map(d => ({ peso: String(d.peso || ''), reps: String(d.reps || '') })) : [{ peso: num(peso) ? String(snapW(num(peso) * .75, c.inc)) : '', reps: '' }]) : [];
-    sets.push({ tipo, peso: String(peso ?? ''), reps: String(reps ?? ''), drops, done: false, pv: pv ? { tipo: pv.tipo, peso: pv.peso, reps: pv.reps, drops: pv.drops } : null, pl: pl ? { tipo: pl.tipo, peso: pl.peso, reps: pl.reps } : null });
+    const pvd = pv && pv.tipo === 'd' ? dropsOf(pv) : [], pld = pl && pl.tipo === 'd' ? planDrops(pl.drops) : [];
+    const drops = tipo !== 'd' ? [] : pld.length ? pld.map((d, m) => ({ peso: String(pvd[m] && pvd[m].peso ? pvd[m].peso : num(d.peso) && num(pl.peso) && num(peso) ? snapW(num(peso) * num(d.peso) / num(pl.peso), c.inc) : num(d.peso) ? num(d.peso) : num(peso) ? snapW(num(peso) * Math.pow(.75, m + 1), c.inc) : ''), reps: String(pvd[m] && pvd[m].reps ? pvd[m].reps : topReps(d.reps) ?? d.reps ?? '') }))
+      : pvd.length ? pvd.map(d => ({ peso: String(d.peso || ''), reps: String(d.reps || '') })) : [{ peso: num(peso) ? String(snapW(num(peso) * .75, c.inc)) : '', reps: '' }];
+    sets.push({ tipo, peso: String(peso ?? ''), reps: String(reps ?? ''), drops, done: false, pv: pv ? { tipo: pv.tipo, peso: pv.peso, reps: pv.reps, drops: pv.drops } : null, pl: pl ? { tipo: pl.tipo, peso: pl.peso, reps: pl.reps, drops: pl.drops || '' } : null });
   }
   return { ejercicio_id: ejId, nombre: exName(ejId), descanso: (it && +it.descanso_seg) || AJ().descanso, nota: (it && it.nota) || '', prevF: prev ? prev.fecha : null, coach: c, sets };
 }
@@ -2160,7 +2171,7 @@ function vCuerpo() {
 
 /* ---------- Rutinas ---------- */
 function draftFrom() {
-  return { dirty: false, nuevos: [], dias: dias().map(d => ({ id: d.id, nombre: d.nombre, color: diaColor(d), semana: semanaOf(d), items: itemsDe(d.id).map(r => ({ uid: rid(), ejercicio_id: r.ejercicio_id, descanso_seg: r.descanso_seg ?? AJ().descanso, nota: r.nota || '', sets: planDe(d.id, r.orden).map(p => ({ tipo: p.tipo || 'n', peso: p.peso ?? '', reps: p.reps ?? '' })) })) })) };
+  return { dirty: false, nuevos: [], dias: dias().map(d => ({ id: d.id, nombre: d.nombre, color: diaColor(d), semana: semanaOf(d), items: itemsDe(d.id).map(r => ({ uid: rid(), ejercicio_id: r.ejercicio_id, descanso_seg: r.descanso_seg ?? AJ().descanso, nota: r.nota || '', sets: planDe(d.id, r.orden).map(p => ({ tipo: p.tipo || 'n', peso: p.peso ?? '', reps: p.reps ?? '', drops: planDrops(p.drops) })) })) })) };
 }
 function draft() { if (!S.rd) S.rd = draftFrom(); return S.rd; }
 function exOptions() {
@@ -2224,7 +2235,12 @@ function vRutinas() {
         <button class="ty sm ${s.tipo && s.tipo !== 'n' ? 't-' + s.tipo : ''}" data-a="pty" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="Tipo: ${TNAME[s.tipo || 'n']}">${tyLabel(s.tipo, k + 1)}</button>
         <input inputmode="decimal" data-rd="peso" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.peso)}" placeholder="—" aria-label="Kilos serie ${k + 1}">
         <input data-rd="reps" data-i="${i}" data-j="${j}" data-k="${k}" value="${esc(s.reps)}" placeholder="8-12" aria-label="Reps serie ${k + 1}">
-        <button class="mini ic" data-a="pdel" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="Quitar serie">${ICX}</button></div>`).join('')}
+        <button class="mini ic" data-a="pdel" data-i="${i}" data-j="${j}" data-k="${k}" aria-label="Quitar serie">${ICX}</button>
+        ${s.tipo === 'd' ? `<div class="pdrops" role="group" aria-label="Bajadas de la serie ${k + 1}">${planDrops(s.drops).map((dr, m) => `<div class="pdrop"><span class="dlab" aria-hidden="true">↘ ${m + 1}</span>
+          <input inputmode="decimal" data-rd="dpeso" data-i="${i}" data-j="${j}" data-k="${k}" data-m="${m}" value="${esc(dr.peso)}" placeholder="${num(s.peso) ? '≈' + kg(snapW(num(s.peso) * Math.pow(.75, m + 1), stepOf(it.ejercicio_id))) : 'kg'}" aria-label="Kilos de la bajada ${m + 1}">
+          <input data-rd="dreps" data-i="${i}" data-j="${j}" data-k="${k}" data-m="${m}" value="${esc(dr.reps)}" placeholder="${esc(s.reps || '8-12')}" aria-label="Reps de la bajada ${m + 1}">
+          <button class="mini ic" data-a="pddel" data-i="${i}" data-j="${j}" data-k="${k}" data-m="${m}" aria-label="Quitar bajada ${m + 1}">${ICX}</button></div>`).join('')}
+          <button class="mini dadd" data-a="pdadd" data-i="${i}" data-j="${j}" data-k="${k}">+ Bajada</button></div>` : ''}</div>`).join('')}
       <div class="it-f"><button class="mini" data-a="padd" data-i="${i}" data-j="${j}">Añadir serie</button><input data-rd="nota" data-i="${i}" data-j="${j}" value="${esc(it.nota)}" placeholder="Nota (agarre, asiento…)" aria-label="Nota"></div>
       <div class="it-f"><label class="xs mut" style="align-self:center">Descanso (seg)</label><input class="c" inputmode="numeric" data-rd="descanso_seg" data-i="${i}" data-j="${j}" value="${esc(it.descanso_seg)}" aria-label="Descanso en segundos"></div>
       <div class="row" style="margin-top:8px;gap:8px"><button class="mini" data-a="exinfo" data-id="${it.ejercicio_id}">Ver técnica</button><button class="mini" data-a="iswap" data-i="${i}" data-j="${j}">Cambiar ejercicio</button></div>
@@ -2247,7 +2263,7 @@ async function saveRutina(rd, msg) {
   const p = { nuevos: rd.nuevos, dias: rd.dias.map((d, i) => ({ id: d.id, orden: i + 1, nombre: d.nombre.trim() || 'Rutina ' + (i + 1), semana: d.semana.slice().sort().join(','), color: d.color || PALETA[i % PALETA.length] })), rutina: [], plan: [] };
   rd.dias.forEach(d => d.items.forEach((it, j) => {
     p.rutina.push({ dia_id: d.id, orden: j + 1, ejercicio_id: it.ejercicio_id, descanso_seg: num(it.descanso_seg) || AJ().descanso, nota: String(it.nota || '').trim() });
-    it.sets.forEach((s, k) => p.plan.push({ dia_id: d.id, ej_orden: j + 1, serie: k + 1, tipo: s.tipo || 'n', peso: num(s.peso), reps: String(s.reps ?? '').trim() }));
+    it.sets.forEach((s, k) => p.plan.push({ dia_id: d.id, ej_orden: j + 1, serie: k + 1, tipo: s.tipo || 'n', peso: num(s.peso), reps: String(s.reps ?? '').trim(), drops: s.tipo === 'd' ? planDropsStr(s.drops) : '' }));
   }));
   busy(true);
   try { const d = await api('saveRutina', p); S.rd = null; setData(d); toast(msg || 'Rutina guardada'); return true; }
@@ -2894,8 +2910,10 @@ document.addEventListener('click', async ev => {
       break; }
     case 'idel': { const [x] = rd.dias[i].items.splice(j, 1); S.undo = { i, j, x }; dirty(); render(); toastUndo('Quitado: ' + exName(x.ejercicio_id)); break; }
     case 'undo': if (S.undo && S.rd) { const u = S.undo; S.rd.dias[u.i].items.splice(u.j, 0, u.x); S.undo = null; dirty(); render(); const tt0 = $('.toast'); if (tt0) tt0.remove(); } break;
-    case 'pty': { const s = rd.dias[i].items[j].sets[k]; s.tipo = nextTipo(s.tipo); dirty(); render(); break; }
-    case 'padd': { const ss = rd.dias[i].items[j].sets, l = ss[ss.length - 1] || { tipo: 'n', peso: '', reps: '8-12' }; ss.push({ tipo: l.tipo === 'w' ? 'n' : l.tipo, peso: l.peso, reps: l.reps }); dirty(); render(); break; }
+    case 'pty': { const s = rd.dias[i].items[j].sets[k]; s.tipo = nextTipo(s.tipo); if (s.tipo === 'd') { s.drops = planDrops(s.drops); if (!s.drops.length) s.drops = [{ peso: '', reps: '' }]; } dirty(); render(); break; }
+    case 'pdadd': { const s = rd.dias[i].items[j].sets[k]; s.drops = planDrops(s.drops); if (s.drops.length < 6) s.drops.push({ peso: '', reps: '' }); dirty(); render(); const ins = document.querySelectorAll(`[data-rd="dpeso"][data-i="${i}"][data-j="${j}"][data-k="${k}"]`); if (ins.length) ins[ins.length - 1].focus(); break; }
+    case 'pddel': { const s = rd.dias[i].items[j].sets[k]; s.drops = planDrops(s.drops); s.drops.splice(+el.dataset.m, 1); if (!s.drops.length) s.tipo = 'n'; dirty(); render(); break; }
+    case 'padd': { const ss = rd.dias[i].items[j].sets, l = ss[ss.length - 1] || { tipo: 'n', peso: '', reps: '8-12' }; ss.push({ tipo: l.tipo === 'w' ? 'n' : l.tipo, peso: l.peso, reps: l.reps, drops: l.tipo === 'd' ? planDrops(l.drops).map(d => ({ ...d })) : [] }); dirty(); render(); break; }
     case 'pdel': rd.dias[i].items[j].sets.splice(k, 1); dirty(); render(); break;
     case 'r-discard': S.rd = null; render(); break;
     case 'r-save': { const sin = S.rd.dias.filter(d => !d.semana.length && d.items.length);
@@ -2914,6 +2932,7 @@ document.addEventListener('input', ev => {
   if (t.dataset.rd && S.rd) {
     const d = S.rd.dias[+t.dataset.i], f = t.dataset.rd;
     if (f === 'nombre') d.nombre = t.value;
+    else if (t.dataset.m !== undefined) { const s = d.items[+t.dataset.j].sets[+t.dataset.k]; s.drops = planDrops(s.drops); if (s.drops[+t.dataset.m]) s.drops[+t.dataset.m][f === 'dpeso' ? 'peso' : 'reps'] = t.value; }
     else if (t.dataset.k !== undefined) d.items[+t.dataset.j].sets[+t.dataset.k][f] = t.value;
     else d.items[+t.dataset.j][f] = t.value;
     dirty();
