@@ -308,6 +308,28 @@ details.grp summary::-webkit-details-marker{display:none}
 @keyframes fe{0%,30%{opacity:0}45%,80%{opacity:1}95%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.anim.fe img.b{animation:none}}
 .cues{margin:8px 0 0;padding-left:20px}
+.lvstart{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 12px;padding:12px 14px;min-height:56px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--s1));color:var(--text)}
+.lvstart b{display:block;font-size:15px}.lvstart>svg{width:20px;height:20px;flex:none;color:var(--c)}
+.lvdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2fd27a;margin-right:7px;box-shadow:0 0 0 0 rgba(47,210,122,.6);animation:lvp 1.8s infinite;flex:none;vertical-align:1px}
+@keyframes lvp{70%{box-shadow:0 0 0 7px rgba(47,210,122,0)}100%{box-shadow:0 0 0 0 rgba(47,210,122,0)}}
+.lvbar{padding:12px 14px;margin:0 0 12px}.lvh{gap:8px;margin-bottom:8px}
+.lvlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lvm{display:flex;align-items:center;gap:10px;min-width:0}.lvm .grow{min-width:0}.lvm b{display:block;font-size:14px}.lvst{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvtag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;vertical-align:1px;background:var(--s2);color:var(--mut)}
+.lvm.wait{opacity:.6}.lvm.fin .lvst{color:#2fd27a}
+.lvav{position:relative;flex:none;border-radius:50%}.lvav.on::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#2fd27a;border:2px solid var(--s1)}
+.lvx[hidden]{display:none}.lvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);display:grid;gap:6px}
+.lvx-r{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0}.lvx-r b{flex:none}
+.lvx-s{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}.lvx-s span:not(.mut){padding:1px 7px;border-radius:7px;background:color-mix(in srgb,#2fd27a 16%,transparent);color:#bff3d6;font-variant-numeric:tabular-nums}
+.lvpick{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:50vh;overflow:auto}
+.lvpk{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--text);text-align:left}
+.lvpk b{display:block}.lvpk.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--s1))}
+.lvck{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.lvpk.on .lvck{background:var(--c);border-color:var(--c)}.lvpk.on .lvck::after{content:"";width:10px;height:6px;border:solid var(--c-ink);border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.lvinv{position:fixed;z-index:60;left:12px;right:12px;top:calc(70px + env(safe-area-inset-top));max-width:520px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:12px 14px;border-radius:16px;background:var(--s2);border:1px solid color-mix(in srgb,var(--c) 50%,var(--line));box-shadow:0 18px 50px rgba(0,0,0,.55);animation:lvin .28s cubic-bezier(.2,.8,.2,1)}
+.lvinv b{display:block}.lvinv .xs{display:block}.lvinv>.grow{flex:1 1 calc(100% - 60px)}.lvinv-a{display:flex;gap:8px;width:100%;justify-content:flex-end}.lvinv-a .mini{min-height:40px;padding:0 16px}
+@keyframes lvin{from{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lvdot,.lvinv{animation:none}}
 .exphoto.anim.fe{display:block;width:calc(100% + 28px);max-width:none;box-sizing:border-box;margin:-16px -14px 12px;aspect-ratio:16/9;border:0;padding:0;border-radius:13px 13px 0 0;cursor:pointer}
 .exphoto:focus-visible{outline:3px solid var(--c);outline-offset:-3px}
 .exsearch{position:relative;margin-bottom:10px}.exsearch svg{position:absolute;left:14px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--dim);pointer-events:none}.exsearch .field{padding-left:44px;width:100%}
@@ -1647,7 +1669,7 @@ function editSession(id) {
     ex: order.map(eid => { const it = rut.find(r => r.ejercicio_id === eid); const x = mkEx(eid, it, [], id); x.sets = g[eid].sort((a, b) => a.serie - b.serie).map((s, i) => ({ tipo: s.tipo || 'n', peso: String(s.peso ?? ''), reps: String(s.reps ?? ''), drops: dropsOf(s).map(d => ({ peso: String(d.peso || ''), reps: String(d.reps || '') })), done: true, pv: x.sets[i] ? x.sets[i].pv : null, pl: null })); return x; }) };
   saveW(); S.view = 'hoy'; render(); window.scrollTo(0, 0);
 }
-const saveW = () => { store('fz_w3', S.w); if (typeof lockSoon === 'function') lockSoon(); };
+const saveW = () => { store('fz_w3', S.w); if (typeof lockSoon === 'function') lockSoon(); if (typeof lvSoon === 'function') lvSoon(); };
 
 function vWorkout() {
   const w = S.w;
@@ -1665,6 +1687,7 @@ function vWorkout() {
     <div class="row" style="gap:8px"><div class="exchips grow">${w.ex.map((x, i) => { const d = x.sets.filter(s => s.done).length; return `<button class="exchip ${foco && i === w.cur ? 'on' : ''} ${d === x.sets.length && d ? 'full' : ''}" data-a="goex" data-i="${i}"><span>${esc(x.nombre)}</span><small>${d}/${x.sets.length}</small></button>`; }).join('')}</div>
     <div class="seg" style="flex:none"><button class="${foco ? 'on' : ''}" data-a="wmode" data-m="foco" aria-label="Un ejercicio cada vez">Foco</button><button class="${foco ? '' : 'on'}" data-a="wmode" data-m="lista" aria-label="Todos los ejercicios">Lista</button></div></div>
   </div>
+  ${lvBar()}
   ${w.ex.length ? (foco ? `${exCard(cur, w.cur)}
     <div class="fnav"><button class="btn ghost" data-a="prevex" ${w.cur === 0 ? 'disabled style="opacity:.4"' : ''}>Anterior</button>
     ${last ? `<button class="btn hot" data-a="finish">${w.edit ? 'Guardar cambios' : 'Terminar entreno'}</button>` : `<button class="btn ${curDone ? 'hot' : 'ghost'}" data-a="nextex"><span>Siguiente: ${esc(w.ex[w.cur + 1].nombre)}</span></button>`}</div>`
@@ -1692,6 +1715,7 @@ function exCard(x, i) {
     <div class="ex-h"><button class="link grow" data-a="exinfo" data-id="${x.ejercicio_id}"><h3>${esc(x.nombre)}</h3><div class="meta">Descanso ${mmss(x.descanso)}${x.prevF ? '. Última vez el ' + fShort(x.prevF) : '. Primera vez'}</div></button>
       <button class="mini ic" data-a="exup" data-i="${i}" aria-label="Subir ejercicio">${ICUP}</button>
       <button class="mini ic" data-a="exdel" data-i="${i}" aria-label="Quitar ejercicio">${ICX}</button></div>
+    ${S.w.live ? (h => `<div class="lvx" data-lvx="${i}" aria-live="polite" ${h ? '' : 'hidden'}>${h}</div>`)(lvExInner(x)) : ''}
     ${x.nota ? `<div class="note">${esc(x.nota)}</div>` : ''}
     <button class="eqline" data-a="exedit" data-id="${x.ejercicio_id}">${esc(EQUIPOS[equipoOf(S.ix.ej[x.ejercicio_id])])} · sube de ${kg(stepOf(x.ejercicio_id))} en ${kg(stepOf(x.ejercicio_id))} kg <u>Cambiar</u></button>
     ${!S.w.edit && x.coach ? coachBox(x.coach) : ''}
@@ -1770,7 +1794,7 @@ async function sessionToPlan(p) {
   d.items.forEach(it => { const ss = p.series.filter(s => s.ejercicio_id === it.ejercicio_id); if (ss.length) it.sets = ss.map(s => ({ tipo: s.tipo, peso: s.peso || '', reps: String(s.reps) })); });
   await saveRutina(rd, 'Plan de ' + p.dia_nombre + ' actualizado');
 }
-function dropW(keepMsg) { const wasLive = S.w && !S.w.past; S.w = null; store('fz_w3', null); stopTimer(); wake(false); lockSend(true); if (wasLive) soLive(false); if (!keepMsg) render(); }
+function dropW(keepMsg) { if (S.w && S.w.live) lvEnd(); const wasLive = S.w && !S.w.past; S.w = null; store('fz_w3', null); stopTimer(); wake(false); lockSend(true); if (wasLive) soLive(false); if (!keepMsg) render(); }
 
 /* ---------- Temporizador ---------- */
 let actx = null;
@@ -2608,6 +2632,12 @@ document.addEventListener('click', async ev => {
     case 'exdel': if (await ask({ title: 'Quitar ejercicio', text: w.ex[i].nombre + ' saldrá de esta sesión.', ok: 'Quitar', danger: true })) { w.ex.splice(i, 1); if (w.cur >= w.ex.length) w.cur = Math.max(0, w.ex.length - 1); saveW(); render(); } break;
     case 'cancel': if (await ask({ title: w.edit ? 'Cancelar edición' : 'Descartar sesión', text: w.edit ? 'La sesión guardada se queda como estaba.' : 'Se perderá lo que has apuntado en esta sesión.', ok: w.edit ? 'Cancelar edición' : 'Descartar', danger: true })) dropW(); break;
     case 'finish': finish(); break;
+    case 'lvinv': lvInvite(); break;
+    case 'lvpick': { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.classList.toggle('on', on); const n = document.querySelectorAll('.lvpk[aria-pressed="true"]').length, b = $('#lvsend'); if (b) { b.disabled = !n; b.textContent = n > 1 ? `Invitar a ${n}` : 'Invitar'; } break; }
+    case 'lvsend': lvSend(); break;
+    case 'lvjoin': lvJoin(id); break;
+    case 'lvno': lvNo(id); break;
+    case 'lvleave': lvLeave(); break;
     case 'close': soCloseAsk().then(ok => { if (ok) close(); }); break;
     case 'toplan': close(); if (lastSaved) sessionToPlan(lastSaved); break;
     case 'tminus': if (S.timer) { S.timer.end -= 15000; store('fz_t', S.timer); tick(); lockSoon(); } break;
@@ -3098,7 +3128,7 @@ function soSugHtml() {
     <div class="sosug">${S.so.sug.slice(0, 12).map(p => `<div class="glass sosugc"><button class="soav-btn" data-a="soprof" data-id="${p.id}">${soAv(p, 56)}</button><b>${esc(p.name)}</b><span class="xs mut">${esc(p.reason || '@' + p.username)}</span><button class="btn hot sm" data-a="sofol" data-id="${p.id}">Seguir</button></div>`).join('')}</div>`;
 }
 function soAfterMe() {
-  soLoadNet(); soLoadNotif(); soLoadChats(); soLoadSaved(); soLoadMutes(); soCheckAdmin(); soLoadGym().then(() => { if (S.view === 'social' || S.view === 'perfil') render(); }); soRealtime(); soSyncChallenges();
+  soLoadNet(); soLoadNotif(); soLoadChats(); soLoadSaved(); soLoadMutes(); soCheckAdmin(); soLoadGym().then(() => { if (S.view === 'social' || S.view === 'perfil') render(); }); soRealtime(); soSyncChallenges(); if (S.w && S.w.live) lvOpen(S.w.live); else lvCheckInv();
   if (load('magma_push') === 'si') soPushEnable(false); if (load('magma_sosync') !== today() + '|rv3') soSync();
 }
 let soBooting = false;
@@ -3694,7 +3724,7 @@ async function soReportAct(id, u) {
 }
 
 /* ---------- Notificaciones (tabla propia, en tiempo real) ---------- */
-const NOTXT = { follow: 'ha empezado a seguirte', follow_request: 'quiere seguirte', follow_accepted: 'ha aceptado tu solicitud', fire: 'le ha dado 🔥 a tu publicación', comment: 'ha comentado', reply: 'ha respondido a tu comentario', comment_fire: 'le ha dado 🔥 a tu comentario', mention: 'te ha mencionado', workout: 'ha terminado un entreno', post: 'ha publicado algo nuevo' };
+const NOTXT = { follow: 'ha empezado a seguirte', follow_request: 'quiere seguirte', follow_accepted: 'ha aceptado tu solicitud', fire: 'le ha dado 🔥 a tu publicación', comment: 'ha comentado', reply: 'ha respondido a tu comentario', comment_fire: 'le ha dado 🔥 a tu comentario', mention: 'te ha mencionado', workout: 'ha terminado un entreno', post: 'ha publicado algo nuevo', live_invite: 'te invita a entrenar juntos en directo', live_join: 'se ha unido a tu entreno' };
 async function soLoadNotif() {
   if (S.so._lno) return; S.so._lno = true;
   try { const sb = await sbLoad(), me = S.so.me.id;
@@ -3710,7 +3740,7 @@ function vSoNotif() {
   if (n && n.items.some(x => !x.read)) setTimeout(async () => { try { const sb = await sbLoad(); await sb.from('notifications').update({ read: true }).eq('read', false).neq('kind', 'message'); n.items.forEach(x => x.read = true); } catch (e) {} }, 1500);
   const txt = x => `${NOTXT[x.kind] || ''}${x.data && x.data.body ? `: “${esc(String(x.data.body).slice(0, 80))}”` : ''}`;
   const unread = n ? n.items.filter(x => !x.read).length : 0;
-  const row = x => `<button class="sonot-r ${x.read ? '' : 'new'}" data-a="${x.activity_id ? 'sodetid' : 'soprof'}" data-id="${x.activity_id || x.actor}">${soAv(x.p || {}, 38)}<span class="grow"><b>${esc((x.p || {}).name || '')}</b> ${txt(x)}<span class="xs mut" style="display:block">${soAgo(x.created_at)}</span></span>${x.read ? '' : '<span class="sonew" aria-label="Sin leer"></span>'}</button>`;
+  const row = x => `<button class="sonot-r ${x.read ? '' : 'new'}" data-a="${x.kind === 'live_invite' && x.data && x.data.live ? 'lvjoin' : x.activity_id ? 'sodetid' : 'soprof'}" data-id="${x.kind === 'live_invite' && x.data && x.data.live ? x.data.live : x.activity_id || x.actor}">${soAv(x.p || {}, 38)}<span class="grow"><b>${esc((x.p || {}).name || '')}</b> ${txt(x)}<span class="xs mut" style="display:block">${soAgo(x.created_at)}</span></span>${x.read ? '' : '<span class="sonew" aria-label="Sin leer"></span>'}</button>`;
   return `<div class="narrow"><div class="sohead"><button class="btn ghost sm" data-a="soback">← Volver</button><h1 class="sotitle-s">Avisos</h1>${unread ? `<button class="mini soicb" data-a="sonotifread">${IC.checks}<span>Marcar leído</span></button>` : '<span style="width:70px"></span>'}</div>
     ${!n ? soSkel() : `
     ${n.req.length ? `<div class="sec-t">Solicitudes para seguirte (${n.req.length})</div>${n.req.map(r => soUserRow(r.p, `<div class="soreq"><button class="mini" data-a="sorej" data-id="${r.follower}">Rechazar</button><button class="mini hot" data-a="soacc" data-id="${r.follower}">Aceptar</button></div>`)).join('')}` : ''}
@@ -3726,7 +3756,7 @@ async function soRealtime() {
     soRT = sb.channel('magma-' + me)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notifications', filter: 'user_id=eq.' + me }, p => {
         const r = p.new; if (r.kind === 'message') { S.so.chats = null; soLoadChats(); if (S.so.chat && S.so.chat.id === r.conv_id) soLoadMsgs(r.conv_id, true); return; }
-        S.so.notif = null; soLoadNotif();
+        S.so.notif = null; soLoadNotif(); if (r.kind === 'live_invite') lvCheckInv();
       })
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'messages' }, p => { const r = p.new; if (S.so.chat && S.so.chat.id === r.conv_id) soLoadMsgs(r.conv_id, true); })
       .subscribe();
@@ -3932,6 +3962,232 @@ function vSoChallenge() {
       return `<button class="soboard-r ${r.user_id === S.so.me.id ? 'me' : ''}" data-a="soprof" data-id="${r.user_id}"><span class="pos">${p >= 1 ? '🏆' : i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</span>${soAv(r.p, 34)}<span class="grow nm">${esc(r.p.name)}<span class="rkbar" style="margin-top:4px;display:block"><i style="width:${Math.round(p * 100)}%"></i></span></span><b>${Math.round(r.progress).toLocaleString('es-ES')}</b></button>`; }).join('') : '<p class="mut sm" style="padding:12px">Nadie se ha unido todavía.</p>'}</div>
     <p class="xs mut" style="margin:8px 2px">El progreso se calcula solo con los entrenos que guardas en MAGMA entre esas fechas.</p></div>`;
 }
+
+/* ---------- Entrenar juntos en directo ---------- */
+let lvCh = null, lvT = null, lvPoll = null, lvLastEx = '';
+const lvN = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
+const lvMe = () => S.so.me && S.so.me.id;
+function lvKey(x) { const w = S.w; return (w && w.lvk && w.lvk[x.ejercicio_id]) || x.ejercicio_id; }
+function lvPayload() {
+  return S.w.ex.slice(0, 40).map(x => { const e = S.ix.ej[x.ejercicio_id] || {}; return { id: lvKey(x), nombre: x.nombre, grupo: e.grupo || '', secundario: e.secundario || '', equipo: e.equipo || '', sets: x.sets.length }; });
+}
+function lvState(fin) {
+  const w = S.w, ex = {}; let done = 0, total = 0;
+  w.ex.slice(0, 40).forEach(x => { ex[lvKey(x)] = { n: x.nombre, s: x.sets.slice(0, 20).map(s => { total++; if (s.done) done++; return [num(s.peso) || 0, num(s.reps) || 0, s.done ? 1 : 0, s.tipo || 'n']; }) }; });
+  const cx = w.ex[w.cur];
+  return { cur: cx ? cx.nombre : '', done, total, ex, fin: !!fin };
+}
+function lvSoon() {
+  if (!S.w || !S.w.live || !soReady()) return;
+  clearTimeout(lvT); lvT = setTimeout(lvPush, 700);
+}
+async function lvPush() {
+  const w = S.w; if (!w || !w.live) return;
+  try { const sb = await sbLoad(), st = lvState(false), now = new Date().toISOString();
+    soQ(await sb.from('live_members').update({ state: st, updated_at: now }).eq('live_id', w.live).eq('user_id', lvMe()));
+    if (S.lv && S.lv.host === lvMe()) { const ex = lvPayload(), js = JSON.stringify(ex); if (js !== lvLastEx) { lvLastEx = js; soQ(await sb.from('live_sessions').update({ exercises: ex }).eq('id', w.live)); } }
+    if (S.lv && S.lv.mem[lvMe()]) S.lv.mem[lvMe()].state = st;
+  } catch (e) {}
+}
+async function lvLoad(id) {
+  const sb = await sbLoad();
+  const s = soQ(await sb.from('live_sessions').select('*').eq('id', id).maybeSingle());
+  if (!s) return null;
+  const mem = soQ(await sb.from('live_members').select('user_id,state,joined_at,left_at').eq('live_id', id));
+  const ids = [...new Set([s.host, ...(s.invited || [])])];
+  const ps = soQ(await sb.from('profiles').select('id,name,username,avatar_url').in('id', ids));
+  const P = Object.fromEntries(ps.map(p => [p.id, p]));
+  const M = {}; mem.forEach(m => { M[m.user_id] = m; });
+  return { ...s, P, mem: M };
+}
+async function lvOpen(id) {
+  try { const L = await lvLoad(id);
+    if (!L) { if (S.w && S.w.live === id) { delete S.w.live; saveW(); render(); } return; }
+    S.lv = L; lvLastEx = JSON.stringify(L.exercises || []);
+    if (S.w && S.w.live === id && !L.mem[lvMe()]) { const sb = await sbLoad(); soQ(await sb.from('live_members').upsert({ live_id: id, user_id: lvMe(), state: lvState(false) })); L.mem[lvMe()] = { user_id: lvMe(), state: lvState(false) }; }
+    lvSub(id); lvPaint(true);
+  } catch (e) {}
+}
+async function lvSub(id) {
+  lvUnsub();
+  try { const sb = await sbLoad();
+    lvCh = sb.channel('live-' + id)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'live_members', filter: 'live_id=eq.' + id }, p => lvOnMember(p))
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'live_sessions', filter: 'id=eq.' + id }, p => lvOnSession(p.new))
+      .subscribe();
+  } catch (e) { lvCh = null; }
+  lvPoll = setInterval(async () => { if (!S.w || S.w.live !== id || document.hidden) return; try { const L = await lvLoad(id); if (L && S.lv) { const old = S.lv; S.lv = L; lvDiff(old, L); lvPaint(); if (JSON.stringify(L.exercises) !== JSON.stringify(old.exercises)) lvOnSession(L); } } catch (e) {} }, 20000);
+}
+async function lvUnsub() { clearInterval(lvPoll); lvPoll = null; if (lvCh) { try { const sb = await sbLoad(); sb.removeChannel(lvCh); } catch (e) {} lvCh = null; } }
+function lvName(uid) { const p = S.lv && S.lv.P[uid]; return p ? (p.name || '@' + p.username).split(' ')[0] : 'Alguien'; }
+function lvDiff(a, b) {
+  Object.values(b.mem).forEach(m => { if (m.user_id === lvMe()) return; const o = a.mem[m.user_id];
+    if (!o) toast(lvName(m.user_id) + ' se ha unido al entreno');
+    else if (m.state && m.state.fin && !(o.state && o.state.fin)) toast(lvName(m.user_id) + ' ha terminado el entreno');
+  });
+}
+async function lvOnMember(p) {
+  if (!S.lv) return; const r = p.new && p.new.user_id ? p.new : null; if (!r) return;
+  const old = { mem: { ...S.lv.mem } };
+  S.lv.mem[r.user_id] = r;
+  if (!S.lv.P[r.user_id]) { try { const sb = await sbLoad(); const q = soQ(await sb.from('profiles').select('id,name,username,avatar_url').eq('id', r.user_id).maybeSingle()); if (q) S.lv.P[q.id] = q; } catch (e) {} }
+  lvDiff(old, S.lv); lvPaint();
+}
+async function lvOnSession(s) {
+  if (!S.lv || !s) return;
+  const newInv = (s.invited || []).filter(u => !S.lv.P[u]);
+  S.lv.invited = s.invited || S.lv.invited; S.lv.status = s.status || S.lv.status; S.lv.title = s.title || S.lv.title;
+  if (newInv.length) { try { const sb = await sbLoad(); soQ(await sb.from('profiles').select('id,name,username,avatar_url').in('id', newInv)).forEach(q => { S.lv.P[q.id] = q; }); } catch (e) {} }
+  if (Array.isArray(s.exercises)) { S.lv.exercises = s.exercises; if (S.lv.host !== lvMe()) await lvMerge(s.exercises); }
+  lvPaint();
+}
+/* El invitado recibe los ejercicios que añade el anfitrión */
+async function lvMerge(list) {
+  const w = S.w; if (!w || !w.live) return;
+  const have = new Set(w.ex.map(x => lvKey(x))), names = new Set(w.ex.map(x => lvN(x.nombre)));
+  const miss = list.filter(sx => !have.has(sx.id) && !names.has(lvN(sx.nombre)));
+  if (!miss.length) return;
+  for (const sx of miss) { const id = await lvEnsure(sx); if (!S.w || S.w !== w) return; w.lvk = w.lvk || {}; w.lvk[id] = sx.id; w.ex.push(lvMkEx(id, sx.sets)); }
+  saveW(); render(); toast(lvName(S.lv.host) + ' ha añadido ' + miss.map(x => x.nombre).join(', '));
+}
+async function lvEnsure(sx) {
+  const mine = S.ix.ej[sx.id] || S.data.ejercicios.find(e => lvN(e.nombre) === lvN(sx.nombre));
+  if (mine) return mine.id;
+  const e = { id: /^e_/.test(sx.id) ? 'e_' + rid() : String(sx.id), nombre: String(sx.nombre).slice(0, 80), grupo: MUSCULOS.includes(sx.grupo) ? sx.grupo : (MUSCULOS[0] || ''), secundario: sx.secundario || '', equipo: EQUIPOS[sx.equipo] ? sx.equipo : '', salto: '', notas: '' };
+  const d = await api('saveEjercicio', e); S.data.ejercicios = d.ejercicios; index();
+  return e.id;
+}
+function lvMkEx(id, n) {
+  const x = mkEx(id, null, []); n = Math.max(1, Math.min(20, +n || x.sets.length || 3));
+  while (x.sets.length < n) { const l = x.sets[x.sets.length - 1]; x.sets.push({ tipo: 'n', peso: l ? l.peso : '', reps: l ? l.reps : '', drops: [], done: false, pv: null, pl: null }); }
+  x.sets.length = n; return x;
+}
+/* Pintar sin re-renderizar todo (para no perder el foco al escribir) */
+function lvPaint(full) {
+  if (!S.w || !S.w.live || S.view !== 'hoy') return;
+  if (full) { render(); return; }
+  const b = $('#lvbar'); if (b) b.outerHTML = lvBar();
+  document.querySelectorAll('[data-lvx]').forEach(el => { const x = S.w.ex[+el.dataset.lvx]; const h = x ? lvExInner(x) : ''; el.innerHTML = h; el.hidden = !h; });
+}
+function lvFind(st, x) {
+  if (!st || !st.ex) return null;
+  return st.ex[lvKey(x)] || Object.values(st.ex).find(v => lvN(v.n) === lvN(x.nombre)) || null;
+}
+function lvSetTxt(s) { return (s[0] ? kg(s[0]) + '×' : '') + s[1]; }
+function lvExInner(x) {
+  if (!S.lv) return '';
+  return Object.values(S.lv.mem).filter(m => m.user_id !== lvMe()).map(m => {
+    const e = lvFind(m.state, x); if (!e) return '';
+    const d = e.s.filter(s => s[2]);
+    return `<div class="lvx-r">${soAv(S.lv.P[m.user_id] || {}, 24)}<b>${esc(lvName(m.user_id))}</b><span class="grow lvx-s">${d.length ? d.map(s => `<span>${lvSetTxt(s)}</span>`).join('') : '<span class="mut">aún sin series</span>'}</span><span class="xs mut">${d.length}/${e.s.length}</span></div>`;
+  }).join('');
+}
+function lvBar() {
+  const w = S.w;
+  if (!soReady() || w.past || w.edit) return '';
+  if (!w.live) return `<button class="lvstart" id="lvbar" data-a="lvinv"><span class="lvdot" aria-hidden="true"></span><span class="grow"><b>Entrenar con amigos</b><span class="xs mut">Invita a quien sigues y veréis las series del otro al momento</span></span>${ICPLUS}</button>`;
+  const L = S.lv;
+  if (!L) return `<div class="glass lvbar" id="lvbar" aria-busy="true"><p class="mut sm" style="margin:0">Conectando con tus compañeros…</p></div>`;
+  const ids = [...new Set([L.host, ...(L.invited || [])])];
+  const host = L.host === lvMe();
+  const chip = uid => { const m = L.mem[uid], st = m && m.state, me = uid === lvMe(); const p = L.P[uid] || {};
+    const s = !m ? 'Invitado, aún no ha entrado' : st && st.fin ? 'Ha terminado ✓' : m.left_at ? 'Ha salido del directo' : st ? `${esc(st.cur || 'Empezando')} · ${st.done || 0}/${st.total || 0}` : 'Conectado';
+    const on = m && !(st && st.fin) && Date.now() - new Date(m.updated_at || m.joined_at || 0) < 10 * 60e3;
+    return `<li class="lvm ${m ? '' : 'wait'} ${st && st.fin ? 'fin' : ''}"><span class="lvav ${on ? 'on' : ''}">${soAv(p, 36)}</span><span class="grow"><b>${me ? 'Tú' : esc(lvName(uid))}${uid === L.host ? ' <span class="lvtag">anfitrión</span>' : ''}</b><span class="lvst">${s}</span></span></li>`; };
+  return `<section class="glass lvbar" id="lvbar" aria-label="Entreno en directo"><div class="row between lvh"><b class="sm"><span class="lvdot" aria-hidden="true"></span>En directo · ${ids.length} ${ids.length === 1 ? 'persona' : 'personas'}</b><span class="row" style="gap:6px">${host ? '<button class="mini" data-a="lvinv">Invitar</button>' : ''}<button class="mini" data-a="lvleave">Salir</button></span></div>
+    <ul class="lvlist" aria-live="polite">${ids.map(chip).join('')}</ul></section>`;
+}
+async function lvInvite() {
+  if (!soReady() || !S.w) return;
+  if (!S.so.net) { busy(true); await soLoadNet(); busy(false); }
+  const fr = ((S.so.net && S.so.net.ing) || []).filter(p => p.status === 'accepted');
+  const already = new Set(S.lv ? [S.lv.host, ...(S.lv.invited || [])] : []);
+  const list = fr.filter(p => !already.has(p.id));
+  sheet(`<h2>Entrenar con amigos</h2><p class="sm mut" style="margin:4px 0 12px">Haréis los mismos ejercicios en el mismo orden y cada uno apunta sus pesos. Veréis las series del otro en directo y al terminar se guarda en el historial de cada uno.</p>
+    ${list.length ? `<ul class="lvpick" role="group" aria-label="Elige a quién invitar">${list.map(p => `<li><button class="lvpk" data-a="lvpick" data-id="${p.id}" aria-pressed="false">${soAv(p, 40)}<span class="grow"><b>${esc(p.name)}</b><span class="xs mut">@${esc(p.username)}</span></span><span class="lvck" aria-hidden="true"></span></button></li>`).join('')}</ul>`
+      : `<div class="glass pad empty"><p class="mut sm" style="margin:0">${fr.length ? 'Ya has invitado a todas las personas que sigues.' : 'Solo puedes invitar a personas que sigues. Busca a tus amigos en Social y síguelos.'}</p></div>`}
+    <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button>${list.length ? '<button class="btn hot" data-a="lvsend" id="lvsend" disabled>Invitar</button>' : ''}</div>`);
+}
+async function lvSend() {
+  const ids = [...document.querySelectorAll('.lvpk[aria-pressed="true"]')].map(b => b.dataset.id).slice(0, 12);
+  if (!ids.length) return; close(); busy(true);
+  try { const sb = await sbLoad(), w = S.w;
+    if (!w.live) {
+      const s = soQ(await sb.from('live_sessions').insert({ host: lvMe(), title: String(w.dia_nombre || 'Entreno').slice(0, 80), exercises: lvPayload(), invited: ids }).select('id').single());
+      w.live = s.id; saveW();
+      soQ(await sb.from('live_members').insert({ live_id: s.id, user_id: lvMe(), state: lvState(false) }));
+      await lvOpen(s.id);
+      toast(ids.length === 1 ? 'Invitación enviada' : `${ids.length} invitaciones enviadas`);
+    } else {
+      const inv = [...new Set([...(S.lv.invited || []), ...ids])].slice(0, 12);
+      soQ(await sb.from('live_sessions').update({ invited: inv }).eq('id', w.live));
+      S.lv.invited = inv; await lvOpen(w.live); toast('Invitación enviada');
+    }
+  } catch (e) { toast('No se pudo invitar: ' + soErr(e), true); }
+  finally { busy(false); }
+}
+async function lvJoin(id) {
+  if (!soReady() || !id) return;
+  const ob = $('#lvinv'); if (ob) ob.remove(); close();
+  if (S.w && S.w.live === id) { S.view = 'hoy'; render(); return; }
+  busy(true); let L;
+  try { L = await lvLoad(id); } catch (e) { busy(false); toast(soErr(e), true); return; }
+  busy(false);
+  if (!L) { toast('Esta invitación ya no existe', true); return; }
+  if (L.status === 'done' || Date.now() - new Date(L.created_at) > 6 * 3600e3) { toast('Ese entreno ya ha terminado', true); return; }
+  const host = L.P[L.host] || {};
+  if (S.w && !await ask({ title: 'Tienes un entreno a medias', text: `Para entrenar con ${host.name || 'tu amigo'} se descartará la sesión que tienes abierta.`, ok: 'Descartar y unirme', danger: true })) return;
+  busy(true);
+  try {
+    const lvk = {}, ex = [];
+    for (const sx of (L.exercises || [])) { const myId = await lvEnsure(sx); lvk[myId] = sx.id; ex.push(lvMkEx(myId, sx.sets)); }
+    if (S.w) dropW(true);
+    S.w = { id: 's_' + Date.now().toString(36) + rid().slice(0, 4), dia_id: '', dia_nombre: `${L.title || 'Entreno'} · con ${(host.name || 'tu amigo').split(' ')[0]}`.slice(0, 80), libre: true, fecha: today(), start: Date.now(), dur: '', past: false, notas: '', edit: false, cur: 0, mode: 'foco', ex, live: id, lvk };
+    const sb = await sbLoad();
+    soQ(await sb.from('live_members').upsert({ live_id: id, user_id: lvMe(), state: lvState(false), left_at: null }));
+    saveW(); unlockAudio(); wake(true); setTimeout(() => soLive(true), 300);
+    S.lv = L; L.mem[lvMe()] = { user_id: lvMe(), state: lvState(false), joined_at: new Date().toISOString() };
+    S.view = 'hoy'; render(); window.scrollTo(0, 0); lvSub(id);
+    toast('Te has unido. ¡A entrenar!');
+  } catch (e) { toast('No se pudo unir: ' + (e && e.message ? soErr(e) : errMsg(e)), true); }
+  finally { busy(false); }
+}
+/* Al terminar o descartar: se avisa a los demás */
+function lvEnd(fin = true) {
+  const w = S.w; if (!w || !w.live) return;
+  const id = w.live, st = lvState(fin), L = S.lv; S.lv = null; clearTimeout(lvT); lvUnsub();
+  (async () => { try { const sb = await sbLoad(), now = new Date().toISOString();
+    soQ(await sb.from('live_members').update({ state: st, left_at: now, updated_at: now }).eq('live_id', id).eq('user_id', lvMe()));
+    if (L && L.host === lvMe()) { const rest = Object.values(L.mem).filter(m => m.user_id !== lvMe() && !(m.state && m.state.fin)); if (!rest.length) await sb.from('live_sessions').update({ status: 'done' }).eq('id', id); }
+  } catch (e) {} })();
+}
+async function lvLeave() {
+  if (!S.w || !S.w.live) return;
+  if (!await ask({ title: 'Salir del entreno en directo', text: 'Sigues con tu sesión y tus series, pero dejarás de ver las de los demás y ellos las tuyas.', ok: 'Salir' })) return;
+  lvEnd(false); delete S.w.live; delete S.w.lvk; saveW(); render(); toast('Has salido del directo');
+}
+/* Invitaciones pendientes (al abrir la app o al llegar el aviso) */
+async function lvCheckInv() {
+  if (!soReady()) return;
+  try { const sb = await sbLoad(), me = lvMe(), since = new Date(Date.now() - 3 * 3600e3).toISOString();
+    const rows = soQ(await sb.from('live_sessions').select('id,title,host,created_at').eq('status', 'open').contains('invited', [me]).gte('created_at', since).order('created_at', { ascending: false }).limit(3));
+    const no = load('magma_lvno') || [];
+    for (const r of rows) {
+      if (no.includes(r.id) || (S.w && S.w.live === r.id)) continue;
+      const m = soQ(await sb.from('live_members').select('user_id').eq('live_id', r.id).eq('user_id', me));
+      if (m.length) continue;
+      const p = soQ(await sb.from('profiles').select('id,name,username,avatar_url').eq('id', r.host).maybeSingle()) || {};
+      lvInvShow({ ...r, p }); return;
+    }
+  } catch (e) {}
+}
+function lvInvShow(r) {
+  const o = $('#lvinv'); if (o) o.remove();
+  document.body.insertAdjacentHTML('beforeend', `<div class="lvinv" id="lvinv" role="alertdialog" aria-labelledby="lvinv_t" aria-describedby="lvinv_d">${soAv(r.p, 44)}<div class="grow" style="min-width:0"><b id="lvinv_t">${esc((r.p.name || 'Un amigo').split(' ')[0])} te invita a entrenar</b><span class="xs mut" id="lvinv_d">${esc(r.title || 'Entreno')} · en directo, cada uno con sus pesos</span></div>
+    <div class="lvinv-a"><button class="mini" data-a="lvno" data-id="${r.id}">Ahora no</button><button class="mini hot" data-a="lvjoin" data-id="${r.id}">Unirme</button></div></div>`);
+  try { navigator.vibrate && navigator.vibrate([90, 60, 90]); } catch (e) {}
+}
+function lvNo(id) { const o = $('#lvinv'); if (o) o.remove(); const no = (load('magma_lvno') || []).slice(-30); no.push(id); store('magma_lvno', no); }
 
 /* ---------- Entrenando ahora ---------- */
 async function soLive(on) {
@@ -4497,7 +4753,7 @@ function animHtml(e) {
 }
 
 (async function boot() {
-  try { const q0 = new URLSearchParams(location.search); ['a', 'c', 'p'].forEach(k => { if (q0.get(k)) { store('magma_open', { k, v: q0.get(k) }); history.replaceState(null, '', location.pathname + location.hash); } }); } catch (e) {}
+  try { const q0 = new URLSearchParams(location.search); ['a', 'c', 'p', 'live'].forEach(k => { if (q0.get(k)) { store('magma_open', { k, v: q0.get(k) }); history.replaceState(null, '', location.pathname + location.hash); } }); } catch (e) {}
   try { const u = new URLSearchParams(location.search).get('u'); if (u) { store('magma_openu', u.replace(/^@/, '').toLowerCase()); history.replaceState(null, '', location.pathname + location.hash); } } catch (e) {}
   if (MODE === 'g' && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {}); } catch (e) {} }
   if (MODE === 'g') {
@@ -4510,7 +4766,7 @@ function animHtml(e) {
   }
   if (S.w && !S.w.past) { wake(true); setTimeout(() => { lockPull(); lockSend(true); }, 1500); }
   if (MODE === 'api') { const c = load('magma_data'); if (c) { try { setData(applyQueue(clone(c))); } catch (e) {} } }
-  try { setData(await api('getData')); const ou = load('magma_openu'); if (ou && soOK()) { store('magma_openu', null); soOpenUser(ou); } else if (soOK() && load('magma_soc')) { soBoot(); const op = load('magma_open'); if (op) { store('magma_open', null); setTimeout(async () => { await soLoadMe(); if (!S.so.me) return; if (op.k === 'a') { S.view = 'social'; render(); soDetailById(op.v); } if (op.k === 'c') soOpenChat(op.v); if (op.k === 'p') soOpen(op.v); }, 900); } } }
+  try { setData(await api('getData')); const ou = load('magma_openu'); if (ou && soOK()) { store('magma_openu', null); soOpenUser(ou); } else if (soOK() && load('magma_soc')) { soBoot(); const op = load('magma_open'); if (op) { store('magma_open', null); setTimeout(async () => { await soLoadMe(); if (!S.so.me) return; if (op.k === 'a') { S.view = 'social'; render(); soDetailById(op.v); } if (op.k === 'c') soOpenChat(op.v); if (op.k === 'p') soOpen(op.v); if (op.k === 'live') lvJoin(op.v); }, 900); } } }
   catch (e) {
     if (MODE === 'g' && e.auth) return G.login(true);
     if (MODE === 'g' && e.net && S.data) { S.offline = true; render(); return; }
