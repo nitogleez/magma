@@ -1447,12 +1447,16 @@ function vRangos() {
 /* ================= Perfil ================= */
 const SEXO = { hombre: 'Hombre', mujer: 'Mujer', otro: 'Prefiero no decirlo' };
 const META = { volumen: 'Ganar músculo', fuerza: 'Ganar fuerza', definicion: 'Perder grasa', mantener: 'Mantenerme' };
+const metasOf = a => [...new Set(String((a && a.meta) || '').split(',').map(s => s.trim()).filter(k => META[k]))];
+const isRecomp = m => m.includes('definicion') && (m.includes('volumen') || m.includes('fuerza'));
+const metaTxt = a => { const m = metasOf(a); if (!m.length) return ''; if (isRecomp(m)) return 'Perder grasa y ganar ' + (m.includes('volumen') ? 'músculo' : 'fuerza') + (m.includes('volumen') && m.includes('fuerza') ? ' y fuerza' : ''); return m.map(k => META[k]).join(' y '); };
 const NIVEL = { ini: 'Principiante', int: 'Intermedio', ava: 'Avanzado' };
 const ACT = { sed: 'Poco activa', lig: 'Algo activa', act: 'Muy activa' };
 const AVATARES = ['', '💪', '🔥', '🌋', '🏋️', '⚡', '🦍', '🐺', '🦁', '🐉', '👑', '🥷'];
 const ageOf = s => { if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; const b = dt(s), n = new Date(); let a = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a > 5 && a < 110 ? a : null; };
-function chipGroup(k, label, opts, val) {
-  return `<div><span class="flabel">${label}</span><div class="chips wrapc" data-grp="${k}" data-val="${esc(val || '')}">${Object.entries(opts).map(([v, l]) => `<button type="button" class="chip ${String(val) === v ? 'on' : ''}" data-a="pchip" data-pv="${v}">${l}</button>`).join('')}</div></div>`;
+function chipGroup(k, label, opts, val, multi) {
+  const sel = multi ? String(val || '').split(',') : [String(val ?? '')];
+  return `<div><span class="flabel" id="lb_${k}">${label}</span><div class="chips wrapc" role="group" aria-labelledby="lb_${k}" data-grp="${k}" ${multi ? 'data-multi="1"' : ''} data-val="${esc(val || '')}">${Object.entries(opts).map(([v, l]) => `<button type="button" class="chip ${sel.includes(v) ? 'on' : ''}" data-a="pchip" data-pv="${v}" aria-pressed="${sel.includes(v)}">${multi && sel.includes(v) ? '✓ ' : ''}${l}</button>`).join('')}</div>${multi ? '<p class="xs mut" style="margin:6px 2px 0">Puedes marcar varias, por ejemplo perder grasa y ganar músculo a la vez.</p>' : ''}</div>`;
 }
 function profileFields(a, full) {
   const bw = bodyW();
@@ -1464,7 +1468,7 @@ function profileFields(a, full) {
   <div><label class="flabel" for="pf_alt">Altura (cm)</label><input class="field" id="pf_alt" inputmode="numeric" value="${esc(a.altura || '')}" placeholder="175"></div></div>
   <div class="grid2"><div><label class="flabel" for="pf_peso">Peso actual (kg)</label><input class="field" id="pf_peso" inputmode="decimal" value="${bw ? kg(bw) : ''}" placeholder="70"></div>
   ${full ? `<div><label class="flabel" for="pf_obj">Peso objetivo (kg)</label><input class="field" id="pf_obj" inputmode="decimal" value="${esc(a.pesoobj || '')}" placeholder="75"></div>` : '<div></div>'}</div>
-  ${chipGroup('meta', 'Tu meta', META, a.meta)}
+  ${chipGroup('meta', '¿Qué buscas en el gimnasio?', META, metasOf(a).join(','), true)}
   ${chipGroup('nivel', 'Experiencia entrenando', NIVEL, a.nivel)}
   ${full ? `${chipGroup('actividad', 'Actividad fuera del gimnasio', ACT, a.actividad)}
   <div><label class="flabel" for="pf_gym">Tu gimnasio</label><input class="field" id="pf_gym" value="${esc(a.gimnasio || '')}" placeholder="Nombre del gimnasio"></div>
@@ -1512,8 +1516,10 @@ function nutricion(a) {
   if (!bw || !alt || !edad || !a.sexo) return null;
   const bmr = 10 * bw + 6.25 * alt - 5 * edad + (a.sexo === 'mujer' ? -161 : a.sexo === 'hombre' ? 5 : -78);
   const tdee = bmr * ({ sed: 1.375, lig: 1.55, act: 1.725 }[a.actividad] || 1.45);
-  const ajuste = { volumen: 300, fuerza: 150, definicion: -400, mantener: 0 }[a.meta] || 0;
-  return { tdee: Math.round(tdee / 10) * 10, meta: Math.round((tdee + ajuste) / 10) * 10, prot: Math.round(bw * (a.meta === 'definicion' ? 2.2 : 1.8)), agua: Math.round((bw * .035 + .5) * 10) / 10 };
+  const m = metasOf(a), rc = isRecomp(m);
+  // Recomposición (perder grasa y ganar músculo): déficit suave y proteína alta
+  const ajuste = rc ? -250 : m.includes('definicion') ? -400 : m.includes('volumen') ? 300 : m.includes('fuerza') ? 150 : 0;
+  return { tdee: Math.round(tdee / 10) * 10, meta: Math.round((tdee + ajuste) / 10) * 10, prot: Math.round(bw * (m.includes('definicion') ? 2.2 : 1.8)), rc, agua: Math.round((bw * .035 + .5) * 10) / 10 };
 }
 function vPerfil() {
   const a = AJ(), st = stats(), br = rankOf(S.rk.body), bw = bodyW(), alt = num(a.altura), edad = ageOf(a.nacimiento), obj = num(a.pesoobj);
@@ -1523,7 +1529,7 @@ function vPerfil() {
   const objP = obj && bw && w0 != null && w0 !== obj ? Math.max(0, Math.min(1, (bw - w0) / (obj - w0))) : null;
   const nu = nutricion(a), got = LOGROS.filter(l => l[3](st)).length;
   const av = a.avatar || (a.nombre || '').trim().charAt(0).toUpperCase() || '·', avc = a.avcolor || 'var(--c)';
-  const bits = [edad ? edad + ' años' : '', alt ? alt + ' cm' : '', bw ? kg(bw) + ' kg' : '', META[a.meta] || '', NIVEL[a.nivel] || ''].filter(Boolean);
+  const bits = [edad ? edad + ' años' : '', alt ? alt + ' cm' : '', bw ? kg(bw) + ' kg' : '', metaTxt(a), NIVEL[a.nivel] || ''].filter(Boolean);
   return `<div class="narrow">
   ${soMyHead(a, br, av, avc)}
   ${a.lesiones ? `<p class="hint" style="margin-top:12px"><b>Ten en cuenta:</b> ${esc(a.lesiones)}</p>` : ''}
@@ -1535,8 +1541,8 @@ function vPerfil() {
     ${objP != null ? `<div class="rkbar" style="--rc:var(--c)"><i style="width:${Math.round(objP * 100)}%"></i></div><div class="xs mut" style="margin-top:6px">${Math.round(objP * 100)}% del camino desde ${kg(w0)} kg. Te ${Math.abs(obj - bw) < .05 ? 'has plantado en tu objetivo' : 'faltan ' + kg(Math.round(Math.abs(obj - bw) * 10) / 10) + ' kg'}.</div>` : `<div class="xs mut" style="margin-top:6px">${obj ? 'Apunta tu peso con regularidad para ver el progreso.' : 'Pon un peso objetivo en tu perfil para seguir el progreso.'}</div>`}
     <button class="btn ghost block sm" style="margin-top:12px" data-a="goweight">Anotar peso o medidas</button></div>
   <div class="sec-t">Nutrición orientativa</div>
-  ${nu ? `<div class="stats"><div class="glass stat"><b>${nu.meta}</b><span>kcal al día para ${(META[a.meta] || 'tu meta').toLowerCase()}</span></div><div class="glass stat"><b>${nu.prot} g</b><span>proteína al día</span></div><div class="glass stat"><b>${kg(nu.agua)} L</b><span>agua al día</span></div></div>
-    <p class="xs mut" style="margin:8px 2px">Mantenimiento estimado: ${nu.tdee} kcal (fórmula de Mifflin-St Jeor según tu actividad). Son cifras orientativas, no sustituyen a un profesional.</p>`
+  ${nu ? `<div class="stats"><div class="glass stat"><b>${nu.meta}</b><span>kcal al día para ${(metaTxt(a) || 'tu meta').toLowerCase()}</span></div><div class="glass stat"><b>${nu.prot} g</b><span>proteína al día</span></div><div class="glass stat"><b>${kg(nu.agua)} L</b><span>agua al día</span></div></div>
+    <p class="xs mut" style="margin:8px 2px">Mantenimiento estimado: ${nu.tdee} kcal (fórmula de Mifflin-St Jeor según tu actividad). ${nu.rc ? ' Para perder grasa y ganar músculo a la vez se usa un déficit suave con proteína alta.' : ''} Son cifras orientativas, no sustituyen a un profesional.</p>`
   : '<div class="glass pad"><p class="sm mut" style="margin:0">Completa sexo, fecha de nacimiento, altura y peso en tu perfil para calcular calorías, proteína y agua.</p></div>'}
   <div class="sec-t">Logros <span class="lnk" style="color:var(--mut)">${got} de ${LOGROS.length}</span></div>
   <div class="logros">${LOGROS.map(l => { const on = l[3](st); return `<div class="logro ${on ? 'on' : ''}" title="${esc(l[2])}"><i aria-hidden="true">${l[0]}</i><b>${esc(l[1])}</b><span>${esc(l[2])}</span></div>`; }).join('')}</div>
@@ -2670,7 +2676,9 @@ document.addEventListener('click', async ev => {
     case 'sson': el.classList.toggle('on'); el.setAttribute('aria-pressed', el.classList.contains('on')); break;
     case 'ssave': { const aj = { objetivo: $('#s_obj').textContent, descanso: String(num($('#s_desc').value) || 90), inc_maq: String(num($('#s_imaq').value) || 5), inc_disco: String(num($('#s_idisco').value) || 5), inc_manc: String(num($('#s_imanc').value) || 2.5), inc_barra: String(num($('#s_ibarra').value) || 5), barra: String(num($('#s_barra').value) ?? 20), discos: $('#s_discos').value.split(/[,;\s]+/).map(num).filter(Boolean).join(',') || AJ_DEF.discos, sonido: $('#s_son').classList.contains('on') ? 'si' : 'no' }; close(); busy(true); try { setData(await api('saveAjustes', aj)); toast('Ajustes guardados'); } catch (e) { toast(errMsg(e), true); } busy(false); break; }
     case 'tplpick': S.tpl = id; document.querySelectorAll('[data-a="tplpick"]').forEach(b => b.classList.toggle('on', b.dataset.id === id)); break;
-    case 'pchip': { const grp = el.closest('[data-grp]'); if (!grp) break; const v = el.dataset.pv; grp.dataset.val = grp.dataset.val === v && grp.dataset.grp !== 'avatar' ? '' : v; grp.querySelectorAll('[data-a="pchip"]').forEach(b => b.classList.toggle('on', b.dataset.pv === grp.dataset.val)); break; }
+    case 'pchip': { const grp = el.closest('[data-grp]'); if (!grp) break; const v = el.dataset.pv;
+      if (grp.dataset.multi) { let s = grp.dataset.val ? grp.dataset.val.split(',') : []; s = s.includes(v) ? s.filter(x => x !== v) : v === 'mantener' ? ['mantener'] : [...s.filter(x => x !== 'mantener'), v]; grp.dataset.val = s.join(',');
+        grp.querySelectorAll('[data-a="pchip"]').forEach(b => { const on = s.includes(b.dataset.pv); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = (on ? '✓ ' : '') + META[b.dataset.pv]; }); break; } grp.dataset.val = grp.dataset.val === v && grp.dataset.grp !== 'avatar' ? '' : v; grp.querySelectorAll('[data-a="pchip"]').forEach(b => b.classList.toggle('on', b.dataset.pv === grp.dataset.val)); break; }
     case 'editprof': editProfile(); break;
     case 'appsettings': settings(); break;
     case 'goweight': S.view = 'progreso'; S.progTab = 'cuerpo'; render(); window.scrollTo(0, 0); break;
