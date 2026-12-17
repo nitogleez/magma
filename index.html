@@ -2435,7 +2435,7 @@ function pickEx(mode, i, swapJ) {
     <div class="pkgrps" role="group" aria-label="Filtrar por músculo">${['Todos'].concat(Object.keys(groups).sort()).map((g, n) => `<button class="chip ${n ? '' : 'on'}" data-a="pkgrp" data-g="${esc(g)}" aria-pressed="${n ? 'false' : 'true'}">${esc(g)}</button>`).join('')}</div>
     <div class="pkgrps pkeqs" role="group" aria-label="Filtrar por material">${[['', 'Todo el material'], ['maq', 'Máquina o polea'], ['disco', 'Discos'], ['manc', 'Mancuernas'], ['barra', 'Barra'], ['corp', 'Peso corporal']].map(([k, l]) => `<button class="chip ${k ? '' : 'on'}" data-a="pkeq" data-k="${k}" aria-pressed="${k ? 'false' : 'true'}">${l}</button>`).join('')}</div>
     <div class="pklist" id="pklist">
-      ${fr.length ? `<div class="pkh" data-sec="fr">Los que más haces</div>${fr.map(id => row(S.ix.ej[id])).join('')}` : ''}
+      ${fr.length ? `<div class="pkh" data-sec="fr">Los que más haces</div>${fr.map(id => row(S.ix.ej[id]).replace('<button class="pkrow', '<button data-fr="1" class="pkrow')).join('')}` : ''}
       ${Object.keys(groups).sort().map(g => `<div class="pkh" data-gh="${esc(g)}">${esc(g)}</div>${groups[g].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(row).join('')}`).join('')}
       <p class="mut sm pkno" style="display:none">Ningún ejercicio coincide. Prueba con otra palabra (también vale en inglés) o créalo.</p>
     </div>
@@ -2447,7 +2447,7 @@ function pkFilter() {
   const g = (document.querySelector('[data-a="pkgrp"].on') || {}).dataset ? document.querySelector('[data-a="pkgrp"].on').dataset.g : 'Todos';
   let shown = 0; const seen = new Set();
   document.querySelectorAll('#pklist .pkrow').forEach(r => {
-    const inFr = r.previousElementSibling && r.closest('#pklist') && r.dataset.fr;
+    if (r.dataset.fr && (q || g !== 'Todos' || eq)) { r.style.display = 'none'; return; }
     let ok = ws.every(w => r.dataset.n.includes(w)) && (g === 'Todos' || r.dataset.g === g) && (!eq || r.dataset.eq === eq);
     if (ok && (q || g !== 'Todos' || eq)) { if (seen.has(r.dataset.id)) ok = false; else seen.add(r.dataset.id); }
     r.style.display = ok ? '' : 'none'; if (ok) shown++;
