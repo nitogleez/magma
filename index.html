@@ -368,11 +368,10 @@ details.grp summary::-webkit-details-marker{display:none}
 .restgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.restgrid .exc2{justify-content:center}
 @media (max-width:370px){.sethd,.set.set2{grid-template-columns:36px minmax(0,1fr) 58px 50px 42px;gap:5px}.set.set2 .drops{padding-left:41px}}
 
-.brand{margin-right:0!important}
-.secsw{display:flex;margin:0 auto;padding:3px;border-radius:999px;background:var(--s1);border:1px solid var(--line);flex:none}
-.secsw button{border:0;background:none;color:var(--mut);padding:7px 12px;border-radius:999px;font:700 13px var(--body);min-height:34px}
-.secsw button.on{background:var(--c);color:var(--c-ink)}
-@media (max-width:420px){.brand{font-size:20px!important}.secsw button{padding:7px 9px;font-size:12.5px}header{gap:6px!important;padding-left:12px!important;padding-right:12px!important}}
+.brandsw{border:0;background:none;padding:2px 8px 2px 0;display:flex;flex-direction:column;align-items:flex-start;gap:3px;cursor:pointer;min-height:44px;justify-content:center;text-align:left}
+.brandsw small{font:700 11.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-style:normal;display:flex;align-items:center;gap:5px}
+.brandsw small i{font-style:normal;opacity:.8}
+.brandsw::after{display:none}.brandsw span::after{content:"";display:inline-block;width:8px;height:8px;background:var(--c);margin-left:3px;transform:skewX(-12deg)}
 body.food .hero{display:none}
 .adv{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.adv:first-of-type{border-top:0}
 .nucard .adv:first-of-type,.glass .sec-t+.adv{border-top:0}
@@ -959,8 +958,7 @@ path.m[data-r="6"]{filter:drop-shadow(0 0 4px rgba(120,170,255,.6))}
   <linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#ff5a36"/><stop offset="1" stop-color="#ff2e88"/></linearGradient>
 </defs></svg>
 <header>
-  <div class="brand">Magma</div>
-  <div class="secsw" role="group" aria-label="Sección de la app"><button data-a="secsw" data-k="gym" class="on" aria-pressed="true">Gym</button><button data-a="secsw" data-k="food" aria-pressed="false">Alimentación</button></div>
+  <button class="brand brandsw" data-a="secsw" aria-label="Magma Gym. Toca para cambiar a Magma Alimentación"><span>Magma</span><small id="brandsub">Gym <i aria-hidden="true">⇄</i></small></button>
   <button class="icon-btn" data-a="tools" aria-label="Herramientas: discos y 1RM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button>
   <button class="avatar" id="avatar" data-a="settings" aria-label="Perfil y ajustes">·</button>
 </header>
@@ -2750,7 +2748,7 @@ document.addEventListener('click', async ev => {
       if (grp.dataset.multi) { let s = grp.dataset.val ? grp.dataset.val.split(',') : []; s = s.includes(v) ? s.filter(x => x !== v) : v === 'mantener' ? ['mantener'] : [...s.filter(x => x !== 'mantener'), v]; grp.dataset.val = s.join(',');
         grp.querySelectorAll('[data-a="pchip"]').forEach(b => { const on = s.includes(b.dataset.pv); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = (on ? '✓ ' : '') + (b.dataset.l || META[b.dataset.pv]); }); break; } grp.dataset.val = grp.dataset.val === v && grp.dataset.grp !== 'avatar' ? '' : v; grp.querySelectorAll('[data-a="pchip"]').forEach(b => b.classList.toggle('on', b.dataset.pv === grp.dataset.val)); break; }
     case 'editprof': editProfile(); break;
-    case 'secsw': secGo(el.dataset.k); break;
+    case 'secsw': secGo(el.dataset.k || (S.sec === 'food' ? 'gym' : 'food')); store('magma_logohint', 1); break;
     case 'fday': { const n = +el.dataset.k; S.fday = n === 0 ? today() : addDays(S.fday || today(), n); if (S.fday > today()) S.fday = today(); render(); break; }
     case 'fadd': fAddSheet(el.dataset.k); setTimeout(() => { const q = $('#fq'); if (q && window.innerWidth >= 900) q.focus(); }, 60); break;
     case 'fpick': fQty(id); break;
@@ -4769,10 +4767,12 @@ function secSync() {
   if (FOOD_VIEWS.includes(S.view)) S.sec = 'food'; else if (S.view !== 'perfil') S.sec = 'gym';
   const want = S.sec === 'food' ? 'food' : 'gym';
   if (nav.dataset.sec !== want) { nav.innerHTML = want === 'food' ? NAV_FOOD : NAV_GYM; nav.dataset.sec = want; nav.classList.toggle('food', want === 'food'); }
-  document.querySelectorAll('.secsw button').forEach(b => { const on = b.dataset.k === want; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  document.body.classList.toggle('food', want === 'food');
+  const bs = $('#brandsub'); if (bs) bs.innerHTML = (want === 'food' ? 'Alimentación' : 'Gym') + ' <i aria-hidden="true">⇄</i>';
+  const bb = $('.brandsw'); if (bb) bb.setAttribute('aria-label', want === 'food' ? 'Magma Alimentación. Toca para cambiar a Magma Gym' : 'Magma Gym. Toca para cambiar a Magma Alimentación');
+  document.body.classList.toggle('food', want === 'food'); logoHint();
   if (want === 'food') { document.documentElement.style.setProperty('--c', '#3fd08a'); document.documentElement.style.setProperty('--c-ink', '#04160c'); }
 }
+function logoHint() { if (load('magma_logohint') || !S.data || !S.data.dias.length) return; store('magma_logohint', 1); setTimeout(() => toast('Toca el logo de MAGMA para ir a Alimentación'), 1500); }
 function secGo(k) {
   if (S.view === 'rutinas' && S.rd && S.rd.dirty) { toast('Guarda o descarta los cambios de la rutina primero', true); return; }
   S.sec = k; store('magma_sec', k);
