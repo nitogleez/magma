@@ -409,6 +409,8 @@ input.field.big{font:800 italic 28px var(--display);text-align:center}
 .vrow{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;padding:5px 0;font-size:13.5px}.vrow b{text-align:right;font-variant-numeric:tabular-nums}
 .vtrack{position:relative;height:12px;border-radius:7px;background:var(--s2);overflow:hidden}.vtrack .zone{position:absolute;top:0;bottom:0;background:color-mix(in srgb,#3fd08a 25%,transparent)}.vtrack .val{position:absolute;left:0;top:3px;bottom:3px;border-radius:6px;background:#3fd08a}.vtrack .val.low{background:#ff8f6b}.vtrack .val.high{background:#f5c542}
 .exst{padding:10px 0;border-top:1px solid var(--line)}
+.libbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 12px;padding:14px 16px;min-height:60px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--text)}.libbtn b{display:block;font-size:15.5px}.libbtn>span:last-child{font-size:22px;color:var(--mut)}
+@media (max-width:440px){.narrow>.seg button{font-size:12.5px!important;padding-left:4px!important;padding-right:4px!important;letter-spacing:0!important}}
 .lvx[hidden]{display:none}.lvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);display:grid;gap:6px}
 .lvx-r{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0}.lvx-r b{flex:none}
 .lvx-s{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}.lvx-s span:not(.mut){padding:1px 7px;border-radius:7px;background:color-mix(in srgb,#2fd27a 16%,transparent);color:#bff3d6;font-variant-numeric:tabular-nums}
@@ -959,7 +961,6 @@ path.m[data-r="6"]{filter:drop-shadow(0 0 4px rgba(120,170,255,.6))}
 </defs></svg>
 <header>
   <button class="brand brandsw" data-a="secsw" aria-label="Magma Gym. Toca para cambiar a Magma Alimentación"><span>Magma</span><small id="brandsub">Gym <i aria-hidden="true">⇄</i></small></button>
-  <button class="icon-btn" data-a="tools" aria-label="Herramientas: discos y 1RM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></svg></button>
   <button class="avatar" id="avatar" data-a="settings" aria-label="Perfil y ajustes">·</button>
 </header>
 <main id="main"><div class="empty"><div class="spin" style="margin:60px auto 14px"></div><p class="mut">Cargando tus datos…</p></div></main>
@@ -975,11 +976,9 @@ path.m[data-r="6"]{filter:drop-shadow(0 0 4px rgba(120,170,255,.6))}
 
 <nav id="nav">
   <button data-v="hoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg><span id="navHoy">Hoy</span></button>
-  <button data-v="historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Historial</button>
-  <button data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4.5-5 4 3L20 6"/><path d="M15 6h5v5"/></svg>Progreso</button>
-  <button data-v="ejercicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/><circle cx="12" cy="4" r="1.6"/></svg>Ejercicios</button>
-  <button data-v="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.4c2.6.1 4.3 1.8 4.8 4.6"/></svg>Social</button>
   <button data-v="rutinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>Rutinas</button>
+  <button data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 16l4.5-5 4 3L20 6"/><path d="M15 6h5v5"/></svg>Progreso</button>
+  <button data-v="social"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5.2 6-5.2s5.4 1.9 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16.2 14.4c2.6.1 4.3 1.8 4.8 4.6"/></svg>Social</button>
 </nav>
 
 <script>
@@ -1621,12 +1620,15 @@ function render() { requestAnimationFrame(() => { if (S.view === 'ejercicios') e
   const avb = $('#avatar'); avb.textContent = a.avatar || (a.nombre || '').trim().charAt(0).toUpperCase() || '·'; avb.style.background = a.avcolor || ''; avb.style.color = a.avcolor ? inkFor(a.avcolor) : ''; avb.classList.toggle('on', S.view === 'perfil'); { const ph = soMyPhoto(); avb.classList.toggle('photo', !!ph); avb.style.backgroundImage = ph ? `url("${ph}")` : ''; if (ph) avb.textContent = ''; }
   const nhb = $('#navHoy'); if (nhb) nhb.textContent = S.w ? 'Entreno' : 'Hoy';
   if (S.data.dias.length) { const cd = S.w ? S.data.dias.find(d => d.id === S.w.dia_id) : (S.data.dias.find(d => d.id === S.pickDia) || suggestDia()); const c = diaColor(cd); document.documentElement.style.setProperty('--c', c); document.documentElement.style.setProperty('--c-ink', inkFor(c)); }
+  if (S.view === 'historial') { S.view = 'progreso'; S.progTab = 'hist'; }
+  if (S.view === 'compra') { S.view = 'menu'; S.mtab = 'compra'; }
+  if (S.view === 'nutri') { S.view = 'cuerpo'; }
   secSync(); if (S.view !== 'perfil') store(S.sec === 'food' ? 'magma_fview' : 'magma_gview', S.view);
-  const v = { diario: vDiario, menu: vMenu, compra: vCompra, cuerpo: vCuerpo, nutri: vNutri, entrenador: vEntrenador, hoy: S.w ? vWorkout : (S.data.dias.length ? vHoy : vWelcome), historial: vHistorial, progreso: vProgreso, rutinas: vRutinas, perfil: vPerfil, social: vSocial, ejercicios: vEjercicios }[S.view] || vHoy;
+  const v = { diario: vDiario, menu: () => `<div class="seg" style="margin:0 0 12px" role="tablist"><button role="tab" class="${S.mtab !== 'compra' ? 'on' : ''}" aria-selected="${S.mtab !== 'compra'}" data-a="mtab" data-k="menu">Menú de la semana</button><button role="tab" class="${S.mtab === 'compra' ? 'on' : ''}" aria-selected="${S.mtab === 'compra'}" data-a="mtab" data-k="compra">Lista de la compra</button></div>` + (S.mtab === 'compra' ? vCompra() : vMenu()), cuerpo: () => vFCuerpo() + vNutri(), entrenador: vEntrenador, ejercicios: () => `<button class="mini" data-a="gotab" data-v="rutinas" style="margin:4px 0 10px">‹ Rutinas</button>` + vEjercicios(), hoy: S.w ? vWorkout : (S.data.dias.length ? vHoy : vWelcome), historial: vHistorial, progreso: vProgreso, rutinas: vRutinas, perfil: vPerfil, social: vSocial, ejercicios: vEjercicios }[S.view] || vHoy;
   const pend = MODE === 'api' ? outbox().length : MODE === 'g' ? G.dirty().length : 0;
   m.innerHTML = (MODE === 'demo' ? '<p class="demo">Vista de prueba: los cambios se guardan solo en este navegador.</p>' : '') + (S.offline ? `<p class="demo">Sin conexión: lo que apuntes se guarda en el móvil y se sube solo al volver la conexión.</p>` : '') + v();
   document.querySelectorAll('#nav button').forEach(b => {
-    b.classList.toggle('on', b.dataset.v === S.view);
+    b.classList.toggle('on', b.dataset.v === ({ ejercicios: 'rutinas', entrenador: 'hoy' }[S.view] || S.view));
     const dot = b.querySelector('.dot');
     if (b.dataset.v === 'hoy' && S.w && !dot) b.insertAdjacentHTML('beforeend', '<span class="dot"></span>');
     if (!(b.dataset.v === 'hoy' && S.w) && dot) dot.remove();
@@ -1866,7 +1868,7 @@ function exMenu(i) {
     ${b('exinfo', 'Ver técnica e historial')}
     ${i > 0 ? b('exup', 'Subir un puesto') : ''}
     ${b('exedit', `Equipo y saltos de peso <span class="xs mut">${esc(EQUIPOS[equipoOf(S.ix.ej[x.ejercicio_id])] || '')} · de ${kg(stepOf(x.ejercicio_id))} en ${kg(stepOf(x.ejercicio_id))} kg</span>`)}
-    ${b('plates', 'Calcular discos')}
+    ${b('plates', 'Calculadora de discos y 1RM')}
     ${x.sets.length > 1 ? b('delset', 'Quitar la última serie') : ''}
     ${b('exdel', 'Quitar ejercicio', '', 'bad')}
   </div><div class="acts"><button class="btn ghost" data-a="close">Cerrar</button></div>`);
@@ -2119,8 +2121,8 @@ function sesItem(s) {
 
 /* ---------- Progreso ---------- */
 function vProgreso() {
-  const tabs = [['rk', 'Rangos'], ['ej', 'Ejercicios'], ['mus', 'Músculos'], ['cuerpo', 'Cuerpo']];
-  return `<div class="narrow"><div class="seg" style="margin-bottom:14px">${tabs.map(t => `<button class="${S.progTab === t[0] ? 'on' : ''}" data-a="ptab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + ({ rk: vRangos, ej: vProgEj, mus: vProgMus, cuerpo: vCuerpo }[S.progTab] || vRangos)() + '</div>';
+  const tabs = [['hist', 'Historial'], ['rk', 'Rangos'], ['ej', 'Ejercicios'], ['mus', 'Músculos'], ['cuerpo', 'Cuerpo']];
+  return `<div class="narrow"><div class="seg" style="margin-bottom:14px">${tabs.map(t => `<button class="${S.progTab === t[0] ? 'on' : ''}" data-a="ptab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + ({ hist: vHistorial, rk: vRangos, ej: vProgEj, mus: vProgMus, cuerpo: vCuerpo }[S.progTab] || vRangos)() + '</div>';
 }
 const lastreBW = id => { const st = stdOf(S.ix.ej[id]); return st && st.t === 'r' && st.l ? (bodyW() || 75) : 0; };
 function exStats(id) {
@@ -2266,6 +2268,7 @@ function vRutinas() {
   const groups = {}; lib.forEach(e => (groups[e.grupo || 'Otro'] = groups[e.grupo || 'Otro'] || []).push(e));
   return `<div class="narrow">
   <div class="row between" style="margin:2px 2px 12px"><h1>Tus rutinas</h1><button class="btn ghost sm" data-a="tplsheet">Usar plantilla</button></div>
+  <button class="libbtn" data-a="gotab" data-v="ejercicios"><span class="grow"><b>Biblioteca de ejercicios</b><span class="xs mut">Busca cualquier ejercicio y mira su técnica</span></span><span aria-hidden="true">›</span></button>
   ${rd.dias.length ? '' : '<div class="glass pad empty"><p class="mut" style="margin:0">Aún no tienes rutinas. Crea una o usa una plantilla.</p></div>'}
   ${rd.dias.map((d, i) => `<div class="glass day-card" id="day-${d.id}" style="${colorVars(d.color || PALETA[i % PALETA.length])}">
     <div class="row"><input class="day-name grow" data-rd="nombre" data-i="${i}" value="${esc(d.nombre)}" aria-label="Nombre de la rutina">
@@ -2748,6 +2751,8 @@ document.addEventListener('click', async ev => {
       if (grp.dataset.multi) { let s = grp.dataset.val ? grp.dataset.val.split(',') : []; s = s.includes(v) ? s.filter(x => x !== v) : v === 'mantener' ? ['mantener'] : [...s.filter(x => x !== 'mantener'), v]; grp.dataset.val = s.join(',');
         grp.querySelectorAll('[data-a="pchip"]').forEach(b => { const on = s.includes(b.dataset.pv); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = (on ? '✓ ' : '') + (b.dataset.l || META[b.dataset.pv]); }); break; } grp.dataset.val = grp.dataset.val === v && grp.dataset.grp !== 'avatar' ? '' : v; grp.querySelectorAll('[data-a="pchip"]').forEach(b => b.classList.toggle('on', b.dataset.pv === grp.dataset.val)); break; }
     case 'editprof': editProfile(); break;
+    case 'nuall': S.nuAll = !S.nuAll; render(); break;
+    case 'mtab': S.mtab = el.dataset.k; render(); break;
     case 'secsw': secGo(el.dataset.k || (S.sec === 'food' ? 'gym' : 'food')); store('magma_logohint', 1); break;
     case 'fday': { const n = +el.dataset.k; S.fday = n === 0 ? today() : addDays(S.fday || today(), n); if (S.fday > today()) S.fday = today(); render(); break; }
     case 'fadd': fAddSheet(el.dataset.k); setTimeout(() => { const q = $('#fq'); if (q && window.innerWidth >= 900) q.focus(); }, 60); break;
@@ -4759,7 +4764,7 @@ const ICFOOD = {
   cuerpo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="16.5" rx="4"/><path d="M8.5 9.5a5 5 0 0 1 7 0L13 12.5"/></svg>',
   nutri: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.5-7-6-7-10a5 5 0 0 1 7-4.6A5 5 0 0 1 19 11c0 4-2.5 7.5-7 10z"/><path d="M12 6.4C12 4.5 13 3 15 2.5"/></svg>'
 };
-const NAV_FOOD = `<button data-v="diario">${ICFOOD.diario}Diario</button><button data-v="menu">${ICFOOD.menu}Plan</button><button data-v="compra">${ICFOOD.compra}Compra</button><button data-v="cuerpo">${ICFOOD.cuerpo}Cuerpo</button><button data-v="nutri">${ICFOOD.nutri}Nutricionista</button>`;
+const NAV_FOOD = `<button data-v="diario">${ICFOOD.diario}Hoy</button><button data-v="menu">${ICFOOD.menu}Plan</button><button data-v="cuerpo">${ICFOOD.cuerpo}Cuerpo</button>`;
 let NAV_GYM = null;
 function secSync() {
   const nav = $('#nav'); if (!nav) return;
@@ -4772,7 +4777,7 @@ function secSync() {
   document.body.classList.toggle('food', want === 'food'); logoHint();
   if (want === 'food') { document.documentElement.style.setProperty('--c', '#3fd08a'); document.documentElement.style.setProperty('--c-ink', '#04160c'); }
 }
-function logoHint() { if (load('magma_logohint') || !S.data || !S.data.dias.length) return; store('magma_logohint', 1); setTimeout(() => toast('Toca el logo de MAGMA para ir a Alimentación'), 1500); }
+function logoHint() { if (load('magma_logohint') || !S.data || !S.data.dias.length) return; store('magma_logohint', 1); setTimeout(() => toast(S.sec === 'food' ? 'Toca el logo de MAGMA para volver al Gym' : 'Toca el logo de MAGMA para ir a Alimentación'), 1500); }
 function secGo(k) {
   if (S.view === 'rutinas' && S.rd && S.rd.dirty) { toast('Guarda o descarta los cambios de la rutina primero', true); return; }
   S.sec = k; store('magma_sec', k);
@@ -4923,7 +4928,7 @@ function vDiario() {
   ${T ? `<section class="glass pad ksum" aria-label="Resumen del día"><div class="kwrap">${ring(tot.k, T.kcal)}<div class="kin"><b>${big(Math.abs(left))}</b><span>${left >= 0 ? 'kcal restantes' : 'kcal de más'}</span></div></div>
     <div class="grow kbars"><div class="row between xs mut"><span>Comido ${big(tot.k)}</span><span>Objetivo ${big(T.kcal)}</span></div>${bar('Proteína', tot.p, T.p, 'p')}${bar('Hidratos', tot.h, T.h, 'h')}${bar('Grasas', tot.g, T.g, 'g')}</div></section>`
     : `<section class="glass pad">${advHtml(nuAdvice()[0])}</section>`}
-  ${adv.length && T ? `<section class="glass pad nucard" aria-label="Tu nutricionista"><div class="row between"><h3 class="sec-t">${ICFOOD.nutri}Tu nutricionista</h3><button class="mini" data-a="gotab" data-v="nutri">Ver todo</button></div>${advHtml(adv[0])}</section>` : ''}
+  ${adv.length && T ? `<section class="glass pad nucard" aria-label="Tu nutricionista"><div class="row between"><h3 class="sec-t">${ICFOOD.nutri}Tu nutricionista</h3>${adv.length > 1 ? `<button class="mini" data-a="nuall" aria-expanded="${!!S.nuAll}">${S.nuAll ? 'Ver menos' : `Ver ${adv.length - 1} más`}</button>` : ''}</div>${(S.nuAll ? adv : adv.slice(0, 1)).map(advHtml).join('')}</section>` : ''}
   ${T ? `<section class="glass pad water" aria-label="Agua"><div class="row between"><div><b>Agua</b><span class="xs mut"> · ${(ag / 1000).toLocaleString('es-ES')} de ${(T.agua / 1000).toLocaleString('es-ES')} l</span></div><div class="row" style="gap:6px"><button class="mini ic" data-a="nuagua" data-k="-250" aria-label="Quitar 250 ml" ${ag ? '' : 'disabled'}>−</button><button class="mini hot" data-a="nuagua" data-k="250">+ Vaso</button></div></div>
     <div class="glasses" aria-hidden="true">${[...Array(Math.max(8, Math.ceil(T.agua / 250)))].map((_, i) => `<i class="${i < ag / 250 ? 'on' : ''}"></i>`).join('')}</div></section>` : ''}
   ${SLOT_ORDER.filter(s => s !== 'S' || nuPrefs().n > 3 || it.some(c => slotOf(c) === 'S')).map(s => { const rows = it.filter(c => slotOf(c) === s), k = rows.reduce((a, c) => a + (+c.kcal || 0), 0), pl = plan.filter(r => r.slot[0] === s);
@@ -4998,7 +5003,7 @@ async function fPlanEat(slot, fecha) {
 function vMenu() {
   const sem = S.mweek || monday(today()), rows = menuDe(sem), T = nuTargets(), pr = nuPrefs();
   const wd = S.mday != null ? S.mday : sem === monday(today()) ? (new Date().getDay() + 6) % 7 : 0;
-  const head = `<div class="row between" style="margin:4px 0 12px;gap:8px"><h1 class="h1">Plan de comidas</h1><button class="mini" data-a="nuprefs">Preferencias</button></div>
+  const head = `<div class="row between" style="margin:0 0 8px;gap:8px"><span class="sm mut">${NU_DIETA[pr.dieta]} · ${pr.n} comidas${pr.excl.length ? ' · ' + pr.excl.length + ' exclusiones' : ''}</span><button class="mini" data-a="nuprefs">Preferencias</button></div>
     <div class="fday-nav"><button class="icon-btn" data-a="mweek" data-k="-7" aria-label="Semana anterior" ${sem <= monday(today()) ? 'disabled' : ''}>‹</button><div class="fday-t"><b>${sem === monday(today()) ? 'Esta semana' : 'Semana siguiente'}</b><span class="xs mut">${esc(fShort(sem))} – ${esc(fShort(addDays(sem, 6)))}</span></div><button class="icon-btn" data-a="mweek" data-k="7" aria-label="Semana siguiente" ${sem > monday(today()) ? 'disabled' : ''}>›</button></div>`;
   if (!T) return head + `<section class="glass pad">${advHtml(nuAdvice()[0])}</section>`;
   if (!rows.length) return head + `<section class="glass pad empty"><h2>Tu nutricionista te prepara la semana</h2><p class="mut">${big(T.kcal)} kcal y ${T.p} g de proteína al día, ${pr.n} comidas, dieta ${NU_DIETA[pr.dieta].toLowerCase()}${pr.excl.length ? ', ' + pr.excl.map(k => NU_EXCL[k].toLowerCase()).join(', ') : ''}.</p><button class="btn hot" data-a="mgen">Crear mi plan</button></section>`;
@@ -5040,8 +5045,8 @@ function nuPrefsSheet() {
 /* Lista de la compra */
 function vCompra() {
   const sem = S.mweek || monday(today()), rows = menuDe(sem), fromToday = S.cfrom !== false && sem === monday(today());
-  const head = `<h1 class="h1" style="margin:4px 0 12px">Lista de la compra</h1>`;
-  if (!rows.length) return head + `<section class="glass pad empty"><h2>Primero, tu plan de comidas</h2><p class="mut">La lista sale sola a partir del plan de la semana.</p><button class="btn hot" data-a="gotab" data-v="menu">Ir al plan</button></section>`;
+  const head = '';
+  if (!rows.length) return head + `<section class="glass pad empty"><h2>Primero, tu plan de comidas</h2><p class="mut">La lista sale sola a partir del menú de la semana.</p><button class="btn hot" data-a="mtab" data-k="menu">Ir al menú</button></section>`;
   const wd0 = fromToday ? (new Date().getDay() + 6) % 7 : 0, tot = {};
   rows.filter(r => +r.dia >= wd0).forEach(r => parseItems(r.items).forEach(([id, g]) => { tot[id] = (tot[id] || 0) + g; }));
   const chk = load('magma_compra_' + sem) || {};
@@ -5054,7 +5059,7 @@ function vCompra() {
     ${Object.keys(FCAT).filter(c => cats[c]).map(c => `<section class="glass clist"><h3>${FCAT[c]}</h3>${cats[c].sort((a, b) => a[0].n.localeCompare(b[0].n)).map(([f, g]) => `<label class="citem ${chk[f.id] ? 'on' : ''}"><input type="checkbox" data-a="cchk" data-id="${esc(f.id)}" ${chk[f.id] ? 'checked' : ''}><span class="grow">${esc(f.crn || f.n)}</span><b>${qty(f, g)}</b></label>`).join('')}</section>`).join('')}`;
 }
 /* Cuerpo: peso y agua */
-function vCuerpo() {
+function vFCuerpo() {
   const T = nuTargets(), a = AJ(), ms = S.data.medidas.filter(m => m.peso).sort((x, y) => x.fecha.localeCompare(y.fecha)), last = ms[ms.length - 1], tw = ms.find(m => m.fecha === today());
   const tr = weightTrend(28), obj = num(a.pesoobj);
   const pts = ms.filter(m => m.fecha >= addDays(today(), -89)), from = pts.length ? (pts[0].fecha < addDays(today(), -14) ? pts[0].fecha : addDays(today(), -14)) : today(), span = Math.max(1, (dt(today()) - dt(from)) / 864e5);
@@ -5079,10 +5084,8 @@ function vNutri() {
   const T = nuTargets(), adv = nuAdvice(), pr = nuPrefs();
   const ds = [...Array(7)].map((_, i) => addDays(today(), -i - 1)).filter(f => dayItems(f).length);
   const av = ds.length ? ds.reduce((s, f) => { const x = dayTot(f); return { k: s.k + x.k / ds.length, p: s.p + x.p / ds.length }; }, { k: 0, p: 0 }) : null;
-  return `<h1 class="h1" style="margin:4px 0 4px">Tu nutricionista</h1><p class="sm mut" style="margin:0 0 12px">Revisa tu peso, lo que comes y tus entrenos, y te ajusta el plan.</p>
-    ${T ? `<section class="glass pad"><h3 class="sec-t">Tus objetivos diarios</h3><div class="mtot big"><div><b>${big(T.kcal)}</b><span>kcal</span></div><div><b>${T.p}</b><span>g proteína</span></div><div><b>${T.h}</b><span>g hidratos</span></div><div><b>${T.g}</b><span>g grasas</span></div></div>
+  return `${T ? `<section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Tus objetivos diarios</h3><div class="mtot big"><div><b>${big(T.kcal)}</b><span>kcal</span></div><div><b>${T.p}</b><span>g proteína</span></div><div><b>${T.h}</b><span>g hidratos</span></div><div><b>${T.g}</b><span>g grasas</span></div></div>
       <p class="xs mut" style="margin:10px 0 0">Gasto estimado ${big(T.tdee)} kcal · meta (${esc((metaTxt(AJ()) || 'mantenerte').toLowerCase())}) ${big(T.base)} kcal${T.adj ? ` · ajuste del nutricionista ${T.adj > 0 ? '+' : ''}${T.adj} kcal <button class="linkb" data-a="nuadj" data-k="${-T.adj}">quitar</button>` : ''}. Agua ${(T.agua / 1000).toLocaleString('es-ES')} l.</p></section>` : ''}
-    <section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Consejos de hoy</h3>${adv.map(advHtml).join('')}</section>
     ${av && T ? `<section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Tus últimos 7 días</h3><p class="sm" style="margin:0">${ds.length} días apuntados. Media de <b>${big(av.k)} kcal</b> (objetivo ${big(T.kcal)}) y <b>${r0(av.p)} g de proteína</b> (objetivo ${T.p} g).</p></section>` : ''}
     <section class="glass pad" style="margin-top:12px"><div class="row between"><h3 class="sec-t" style="margin:0">Preferencias</h3><button class="mini" data-a="nuprefs">Cambiar</button></div><p class="sm mut" style="margin:8px 0 0">Dieta ${NU_DIETA[pr.dieta].toLowerCase()} · ${pr.n} comidas al día${pr.excl.length ? ' · ' + pr.excl.map(k => NU_EXCL[k].toLowerCase()).join(', ') : ''}</p></section>
     <p class="xs mut" style="margin:14px 4px 0">Recomendaciones automáticas y orientativas basadas en guías generales. Si tienes alguna enfermedad, estás embarazada o tomas medicación, consulta con un profesional sanitario.</p>`;
