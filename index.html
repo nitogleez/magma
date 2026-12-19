@@ -1036,6 +1036,11 @@ path.m[data-r="6"]{filter:drop-shadow(0 0 4px rgba(120,170,255,.6))}
 @media (max-width:370px){.set{grid-template-columns:40px 1fr 12px 1fr 46px;gap:5px}.mus{grid-template-columns:78px 1fr 26px}.strip b{font-size:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .pkeqs{margin-top:-2px}.pkeqs .chip{font-size:12.5px}
+
+.coach.mini{padding:10px 12px}.coach.mini summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}.coach.mini summary::-webkit-details-marker{display:none}
+.coach.mini .why{margin-left:auto;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}.coach.mini[open] .why{opacity:.5}.coach.mini p{margin:8px 0 0}
+.rdays{margin:2px 2px 0}
+.setlist{margin-top:16px;padding:0;overflow:hidden}.setlist button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;background:none;border:0;color:inherit;font:inherit;border-top:1px solid var(--line,rgba(255,255,255,.08))}.setlist button:first-child{border-top:0}.setlist b{display:block;font-size:15px}.setlist .xs{display:block;margin-top:2px}.setlist [aria-hidden]{color:var(--mut);font-size:20px}
 </style>
 </head>
 <body>
@@ -1678,14 +1683,6 @@ function vPerfil() {
   <div class="sec-t">Tus números</div>
   <div class="stats"><div class="glass stat"><b>${st.n}</b><span>entrenos</span></div><div class="glass stat"><b>${Math.round(st.mins / 60)}</b><span>horas entrenando</span></div><div class="glass stat"><b>${kg(Math.round(st.ton * 10) / 10)}</b><span>toneladas</span></div></div>
   <div class="stats" style="border-top:0"><div class="glass stat"><b>${st.racha}</b><span>mejor racha (semanas)</span></div><div class="glass stat"><b>${st.exs}</b><span>ejercicios distintos</span></div><div class="glass stat"><b>${imc ? kg(Math.round(imc * 10) / 10) : '—'}</b><span>IMC${imcTxt ? ', ' + imcTxt : ''}</span></div></div>
-  <div class="sec-t">Peso</div>
-  <div class="glass pad"><div class="row between"><div><div class="xs mut">Actual</div><b class="bignum">${bw ? kg(bw) + ' kg' : '—'}</b></div><div style="text-align:right"><div class="xs mut">Objetivo</div><b class="bignum">${obj ? kg(obj) + ' kg' : '—'}</b></div></div>
-    ${objP != null ? `<div class="rkbar" style="--rc:var(--c)"><i style="width:${Math.round(objP * 100)}%"></i></div><div class="xs mut" style="margin-top:6px">${Math.round(objP * 100)}% del camino desde ${kg(w0)} kg. Te ${Math.abs(obj - bw) < .05 ? 'has plantado en tu objetivo' : 'faltan ' + kg(Math.round(Math.abs(obj - bw) * 10) / 10) + ' kg'}.</div>` : `<div class="xs mut" style="margin-top:6px">${obj ? 'Apunta tu peso con regularidad para ver el progreso.' : 'Pon un peso objetivo en tu perfil para seguir el progreso.'}</div>`}
-    <button class="btn ghost block sm" style="margin-top:12px" data-a="goweight">Anotar peso o medidas</button></div>
-  <div class="sec-t">Nutrición orientativa</div>
-  ${nu ? `<div class="stats"><div class="glass stat"><b>${nu.meta}</b><span>kcal al día para ${(metaTxt(a) || 'tu meta').toLowerCase()}</span></div><div class="glass stat"><b>${nu.prot} g</b><span>proteína al día</span></div><div class="glass stat"><b>${kg(nu.agua)} L</b><span>agua al día</span></div></div>
-    <p class="xs mut" style="margin:8px 2px">Mantenimiento estimado: ${nu.tdee} kcal (fórmula de Mifflin-St Jeor según tu actividad). ${nu.rc ? ' Para perder grasa y ganar músculo a la vez se usa un déficit suave con proteína alta.' : ''} Son cifras orientativas, no sustituyen a un profesional.</p>`
-  : '<div class="glass pad"><p class="sm mut" style="margin:0">Completa sexo, fecha de nacimiento, altura y peso en tu perfil para calcular calorías, proteína y agua.</p></div>'}
   <div class="sec-t">Logros <span class="lnk" style="color:var(--mut)">${got} de ${LOGROS.length}</span></div>
   <div class="logros">${LOGROS.map(l => { const on = l[3](st); return `<div class="logro ${on ? 'on' : ''}" title="${esc(l[2])}"><i aria-hidden="true">${l[0]}</i><b>${esc(l[1])}</b><span>${esc(l[2])}</span></div>`; }).join('')}</div>
   ${soMyWorkouts()}
@@ -1784,14 +1781,14 @@ function vHoy() {
   const tabs = ds.length > 1 || rest ? `<div class="rtabs">${ds.map(d => `<button class="${!rest && d.id === dia.id ? 'on' : ''}" data-a="pick" data-id="${d.id}">${esc(d.nombre)}</button>`).join('')}${S.pickDia && !td ? '<button data-a="pick" data-id="">Descanso</button>' : ''}</div>` : '';
   const ICPLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   const hero = rest ? `<section class="hero rest" id="hero" style="${colorVars('#e9e9e4')}">
-    <div class="copy">${tabs}
+    <div class="copy">
       <div class="kicker">${hecho ? 'Hoy ya has entrenado' : 'Hoy no toca entrenar'}</div>
       <div class="day" style="font-size:${dayFs('Descanso')}">Descanso</div>
       <div class="meta">${n ? `El ${WDN[n.wd]} toca ${esc(n.d.nombre)}` : 'No tienes días asignados en tus rutinas'}</div>
       <div class="acts"><button class="btn hot" data-a="nuevo">Entrenar igualmente</button><button class="icon-btn" data-a="nuevo" data-f="${addDays(today(), -1)}" aria-label="Anotar un entreno de otro día" title="Anotar un entreno de otro día"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4"/></svg></button></div>
     </div></section>`
   : `<section class="hero" id="hero" style="${colorVars(diaColor(dia))}">
-    <div class="copy">${tabs}
+    <div class="copy">
       <div class="kicker">${S.pickDia && (!td || td.id !== dia.id) ? (td ? 'Has elegido' : 'Entreno extra') : hecho ? 'Hoy ya has entrenado. Tocaba' : 'Hoy toca'}</div>
       <div class="day" style="font-size:${dayFs(dia.nombre)}">${esc(dia.nombre)}</div>
       <div class="meta">${its.length} ejercicios, ${sets} series</div>
@@ -1924,7 +1921,7 @@ function exCard(x, i) {
     ${x.nota ? `<button class="note ex2-note" data-a="exnota" data-i="${i}">${esc(x.nota)}</button>` : ''}
     ${S.w.live ? (h => `<div class="lvx" data-lvx="${i}" aria-live="polite" ${h ? '' : 'hidden'}>${h}</div>`)(lvExInner(x)) : ''}
     ${S.w.duo ? (h => h ? `<div class="lvx duox">${h}</div>` : '')(duoExInner(x)) : ''}
-    ${!S.w.edit && x.coach ? coachBox(x.coach) : ''}
+    ${!S.w.edit && x.coach ? coachBox(x.coach, 1) : ''}
     <div class="sethd" aria-hidden="true"><span>Serie</span><span>Anterior</span><span>${ICDB}Kg</span><span>Reps</span><span class="ok">${ICOK}</span></div>
     ${x.sets.map((s, j) => { if (s.tipo !== 'w') n++;
       const prev = s.pv ? `<button class="prev" data-a="usepv" data-i="${i}" data-j="${j}" aria-label="Anterior ${esc(pvTxt(s.pv))}. Toca para copiarlo">${esc(pvTxt(s.pv))}</button>`
@@ -2206,7 +2203,7 @@ function sesItem(s) {
 
 /* ---------- Progreso ---------- */
 function vProgreso() {
-  const tabs = [['hist', 'Historial'], ['rk', 'Rangos'], ['ej', 'Ejercicios'], ['mus', 'Músculos'], ['cuerpo', 'Cuerpo']];
+  const tabs = [['hist', 'Historial'], ['rk', 'Rangos'], ['ej', 'Ejercicios'], ['cuerpo', 'Cuerpo']];
   return `<div class="narrow"><div class="seg" style="margin-bottom:14px">${tabs.map(t => `<button class="${S.progTab === t[0] ? 'on' : ''}" data-a="ptab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>` + ({ hist: vHistorial, rk: vRangos, ej: vProgEj, mus: vProgMus, cuerpo: vCuerpo }[S.progTab] || vRangos)() + '</div>';
 }
 const lastreBW = id => { const st = stdOf(S.ix.ej[id]); return st && st.t === 'r' && st.l ? (bodyW() || 75) : 0; };
@@ -2352,17 +2349,17 @@ function vRutinas() {
   const lib = S.data.ejercicios.concat(rd.nuevos).filter(e => !q || nrm(q).split(/\s+/).every(w => exHay(e).includes(w)));
   const groups = {}; lib.forEach(e => (groups[e.grupo || 'Otro'] = groups[e.grupo || 'Otro'] || []).push(e));
   return `<div class="narrow">
-  <div class="row between" style="margin:2px 2px 12px"><h1>Tus rutinas</h1><button class="btn ghost sm" data-a="tplsheet">Usar plantilla</button></div>
+  <div class="row between" style="margin:2px 2px 12px"><h1>Tus rutinas</h1><button class="btn ghost sm" data-a="tplsheet">Plantillas</button></div>
   <button class="libbtn" data-a="gotab" data-v="ejercicios"><span class="grow"><b>Biblioteca de ejercicios</b><span class="xs mut">Busca cualquier ejercicio y mira su técnica</span></span><span aria-hidden="true">›</span></button>
   ${rd.dias.length ? '' : '<div class="glass pad empty"><p class="mut" style="margin:0">Aún no tienes rutinas. Crea una o usa una plantilla.</p></div>'}
   ${rd.dias.map((d, i) => `<div class="glass day-card" id="day-${d.id}" style="${colorVars(d.color || PALETA[i % PALETA.length])}">
     <div class="row"><input class="day-name grow" data-rd="nombre" data-i="${i}" value="${esc(d.nombre)}" aria-label="Nombre de la rutina">
       <button class="mini ic" data-a="dup" data-i="${i}" aria-label="Subir rutina">${ICUP}</button>
-      <button class="mini ic" data-a="ddel" data-i="${i}" aria-label="Borrar rutina">${ICTRASH}</button></div>
-    <div class="colors" role="group" aria-label="Color de la rutina">${PALETA.map(c => `<button class="${(d.color || PALETA[i % PALETA.length]) === c ? 'on' : ''}" style="background:${c}" data-a="dcol" data-i="${i}" data-col="${c}" aria-label="Color ${c}"></button>`).join('')}</div>
-    <div class="wd" role="group" aria-label="Días de la semana">${WD.map(([n, l]) => `<button class="${d.semana.includes(n) ? 'on' : ''}" data-a="wd" data-i="${i}" data-n="${n}" aria-pressed="${d.semana.includes(n)}" aria-label="${WDN[n]}">${l}</button>`).join('')}</div>
+      ${S.rOpen[d.id] ? `<button class="mini ic" data-a="ddel" data-i="${i}" aria-label="Borrar rutina">${ICTRASH}</button>` : ''}</div>
+    ${S.rOpen[d.id] ? `<div class="colors" role="group" aria-label="Color de la rutina">${PALETA.map(c => `<button class="${(d.color || PALETA[i % PALETA.length]) === c ? 'on' : ''}" style="background:${c}" data-a="dcol" data-i="${i}" data-col="${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+    <div class="wd" role="group" aria-label="Días de la semana">${WD.map(([n, l]) => `<button class="${d.semana.includes(n) ? 'on' : ''}" data-a="wd" data-i="${i}" data-n="${n}" aria-pressed="${d.semana.includes(n)}" aria-label="${WDN[n]}">${l}</button>`).join('')}</div>` : `<div class="xs mut rdays">${d.semana.length ? d.semana.slice().sort().map(n => WDN[n]).join(' · ') : 'Sin día fijo'} · ${d.items.length} ejercicios</div>`}
     ${!S.rOpen[d.id] ? `<ul class="plan" style="margin-top:6px">${d.items.map(it => `<li><span>${esc(exName(it.ejercicio_id))}</span><span class="pills">${pillsOf(it.sets)}</span></li>`).join('') || '<li class="mut">Sin ejercicios todavía.</li>'}</ul>
-    <button class="btn ghost block sm" style="margin-top:10px" data-a="ropen" data-id="${d.id}">Editar ejercicios</button></div>` : `
+    <button class="btn ghost block sm" style="margin-top:10px" data-a="ropen" data-id="${d.id}">Editar rutina</button></div>` : `
     <div class="edlist" data-i="${i}">${d.items.map((it, j) => { const op = S.itOpen[it.uid]; return `<div class="edrow ${op ? 'open' : ''}" data-j="${j}">
       <div class="edrow-h">
         <span class="handle" data-handle="1" role="button" aria-label="Mantén y arrastra para mover ${esc(exName(it.ejercicio_id))}">${ICGRIP}</span>
@@ -2391,11 +2388,6 @@ function vRutinas() {
     <button class="btn ghost block sm" style="margin-top:10px" data-a="ropen" data-id="${d.id}">Listo</button>
   </div>`}`).join('')}
   <button class="btn ghost block" style="margin-top:14px" data-a="dadd">Añadir rutina</button>
-  <div class="sec-t">Biblioteca de ejercicios</div>
-  <div class="glass pad">
-    <div class="row" style="margin-bottom:8px"><input class="field grow" id="libq" data-c="libq" value="${esc(S.libQ)}" placeholder="Buscar entre ${S.data.ejercicios.length} ejercicios" aria-label="Buscar ejercicio"><button class="btn cool sm" data-a="newej">Nuevo</button></div>
-    ${Object.keys(groups).sort().map(g => `<details class="grp" ${q ? 'open' : ''}><summary><span>${esc(g)}</span><span class="mut sm">${groups[g].length}</span></summary><div class="row wrap" style="gap:6px;margin-top:10px">${groups[g].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(e => `<button class="mini" data-a="exinfo" data-id="${e.id}">${esc(e.nombre)}</button>`).join('')}</div></details>`).join('') || '<p class="mut sm">Ningún ejercicio coincide.</p>'}
-  </div>
   <div style="height:70px"></div></div>`;
 }
 function dirty() { S.rd.dirty = true; $('#savebar').classList.add('show'); }
@@ -2549,8 +2541,9 @@ const coachTxt = c => {
   if (same) return `${c.pesos[0] ? kg(c.pesos[0]) + ' kg · ' : ''}${c.reps.join('/')}`;
   return c.pesos.map((p, k) => `${p ? kg(p) + '×' : ''}${c.reps[k]}`).join(' · ');
 };
-function coachBox(c) {
+function coachBox(c, mini) {
   const rg = c.lo === c.hi ? c.lo : c.lo + '-' + c.hi;
+  if (mini) return `<details class="coach mini k-${c.kind}"><summary class="coach-h"><span class="coach-tag">${COACH_LBL[c.kind]}</span><b>${coachTxt(c)}</b><span class="why">¿Por qué?</span></summary><p>${esc(c.msg)}</p><p class="xs mut">Rango de tu rutina: ${rg} reps. ${esc(c.tip)}</p></details>`;
   return `<div class="coach k-${c.kind}"><div class="coach-h"><span class="coach-tag">${COACH_LBL[c.kind]}</span><b>${coachTxt(c)}</b></div>
     ${c.lines && c.lines.length > 1 ? `<div class="coach-sets">${c.lines.map(l => `<span class="k-${l.kd}"><i>S${l.k + 1}</i>${l.de} → <b>${l.a}</b></span>`).join('')}</div>` : ''}
     <p>${esc(c.msg)}</p><p class="xs mut">Rango de tu rutina: ${rg} reps. ${esc(c.tip)}</p></div>`;
@@ -2896,7 +2889,7 @@ document.addEventListener('click', async ev => {
     case 'pick': S.pickDia = id || null; render(); break;
     case 'pickwd': if (id) { S.pickDia = id; render(); } break;
     case 'gotoday': S.view = 'historial'; S.selDay = el.dataset.f; S.calM = el.dataset.f.slice(0, 7); render(); window.scrollTo(0, 0); break;
-    case 'gomus': S.view = 'progreso'; S.progTab = 'mus'; render(); window.scrollTo(0, 0); break;
+    case 'gomus': S.view = 'entrenador'; render(); window.scrollTo(0, 0); break;
     case 'editday': S.view = 'rutinas'; S.rOpen[id] = true; render(); { const c = document.getElementById('day-' + id); if (c) c.scrollIntoView({ block: 'start' }); } break;
     case 'start': lockAuto(); startWorkout(id); break;
     case 'past': case 'nuevo': nuevoSheet(el.dataset.f); break;
@@ -3829,15 +3822,17 @@ function soMyHead(a, br, av, avc) {
     ${me ? soInfoChips(me) : ''}
     <button class="rkpill" data-a="gorank" style="--rc:${br.color};margin-top:10px">${emblem(br, 22)} ${rkLabel(br)}</button>
     ${me && (stats().n) ? `<div class="sologros sm" style="margin-top:10px">${LOGROS.filter(l => { try { return l[3](stats()); } catch (e) { return false; } }).slice(0, 8).map(l => `<span title="${esc(l[1])}"><i>${l[0]}</i>${esc(l[1])}</span>`).join('')}</div>` : ''}
-    <div class="btn-row" style="margin-top:12px"><button class="btn ghost" data-a="${me ? 'soedit' : 'editprof'}">Editar perfil</button>${me ? '<button class="btn ghost" data-a="soshare">Compartir perfil</button>' : soOK() ? '<button class="btn hot" data-a="gosocial">Activar perfil social</button>' : ''}</div>
+    ${me ? '<div class="btn-row" style="margin-top:12px"><button class="btn ghost" data-a="soedit">Editar perfil</button><button class="btn ghost" data-a="soshare">Compartir perfil</button></div>' : soOK() ? '<button class="btn hot block" style="margin-top:12px" data-a="gosocial">Activar perfil social</button>' : ''}
     </div>${me ? '</div>' : ''}
   ${me ? soCompleteHtml(me) : ''}
   ${me ? soPinnedHtml(me.pinned, soExtra().best) : ''}
   ${soGraph(soWeekRows(), true)}
-  <div class="sec-t">Panel</div>
-  <div class="sopanel"><button class="glass" data-a="gotab" data-v="progreso">${IC.chart}<b>Estadísticas</b></button><button class="glass" data-a="gotab" data-v="progreso">${IC.gym}<b>Ejercicios</b></button><button class="glass" data-a="goweight">${IC.ruler}<b>Medidas</b></button><button class="glass" data-a="gotab" data-v="historial">${IC.cal}<b>Calendario</b></button></div>
-  ${me ? `<div class="sopanel" style="margin-top:8px"><button class="glass" data-a="sosaved">${IC.mark}<b>Guardados</b></button><button class="glass" data-a="sopagego" data-p="chats">${IC.chat}<b>Mensajes</b></button><button class="glass" data-a="sopagego" data-p="rkfriends">${IC.users}<b>Rangos de amigos</b></button>${S.so.myGym ? `<button class="glass" data-a="sogym" data-id="${S.so.myGym.id}">${IC.gym}<b>${esc(S.so.myGym.name)}</b></button>` : ''}<button class="glass" data-a="soqr">${IC.qr}<b>Mi código QR</b></button>${S.so.admin ? `<button class="glass" data-a="soadmin">${IC.shield}<b>Moderación</b></button>` : ''}</div>` : ''}
-  <div class="btn-row" style="margin-top:10px"><button class="btn ghost" data-a="editprof">Datos personales</button><button class="btn ghost" data-a="appsettings">Ajustes de la app</button></div>
+  <div class="setlist glass">
+    <button data-a="pzopen"><span class="grow"><b>Personalizar entreno y comida</b><span class="xs mut">${esc(pzSummary())}</span></span><span aria-hidden="true">›</span></button>
+    <button data-a="editprof"><span class="grow"><b>Datos personales</b><span class="xs mut">Edad, altura, peso, objetivo y nivel</span></span><span aria-hidden="true">›</span></button>
+    <button data-a="appsettings"><span class="grow"><b>Ajustes de la app</b><span class="xs mut">Descanso, discos, sonido y tu hoja de Google</span></span><span aria-hidden="true">›</span></button>
+  </div>
+  ${me ? `<div class="sec-t">Social</div><div class="sopanel"><button class="glass" data-a="sosaved">${IC.mark}<b>Guardados</b></button><button class="glass" data-a="sopagego" data-p="chats">${IC.chat}<b>Mensajes</b></button><button class="glass" data-a="sopagego" data-p="rkfriends">${IC.users}<b>Rangos de amigos</b></button>${S.so.myGym ? `<button class="glass" data-a="sogym" data-id="${S.so.myGym.id}">${IC.gym}<b>${esc(S.so.myGym.name)}</b></button>` : ''}<button class="glass" data-a="soqr">${IC.qr}<b>Mi código QR</b></button>${S.so.admin ? `<button class="glass" data-a="soadmin">${IC.shield}<b>Moderación</b></button>` : ''}</div>` : ''}
   ${me && (S.so.me.live || S.w) ? '' : ''}`;
 }
 function soMyWorkouts() {
@@ -5188,7 +5183,7 @@ function vFCuerpo() {
       <div class="row" style="gap:8px;margin:12px 0"><input class="field" id="wkg" inputmode="decimal" placeholder="Peso de hoy en kg" value="${tw ? esc(tw.peso) : ''}" aria-label="Peso de hoy en kilos"><button class="btn hot" data-a="wsave" style="flex:none">Guardar</button></div>
       ${chart || '<p class="sm mut">Apunta tu peso 2 o 3 veces por semana y aquí verás la gráfica con tu media semanal.</p>'}
       ${obj && last && tr && Math.abs(tr.wk) > .05 && Math.sign(obj - last.peso) === Math.sign(tr.wk) ? `<p class="sm" style="margin:10px 0 0">A este ritmo llegarás a ${kg(obj)} kg en unas <b>${Math.ceil(Math.abs(obj - last.peso) / Math.abs(tr.wk))} semanas</b>.</p>` : ''}</section>
-    ${T ? `<section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Agua esta semana</h3><div class="wbars">${wk.map(f => { const v = aguaDe(f); return `<div><i style="height:${Math.min(100, v / T.agua * 100)}%" class="${v >= T.agua ? 'ok' : ''}"></i><span>${DIAS7[(dt(f).getDay() + 6) % 7].slice(0, 1)}</span></div>`; }).join('')}</div><p class="xs mut" style="margin:8px 0 0">Objetivo: ${(T.agua / 1000).toLocaleString('es-ES')} l al día (35 ml por kilo + medio litro por entrenar).</p></section>` : ''}`;
+    ${T && wk.some(f => aguaDe(f) > 0) ? `<section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Agua esta semana</h3><div class="wbars">${wk.map(f => { const v = aguaDe(f); return `<div><i style="height:${Math.min(100, v / T.agua * 100)}%" class="${v >= T.agua ? 'ok' : ''}"></i><span>${DIAS7[(dt(f).getDay() + 6) % 7].slice(0, 1)}</span></div>`; }).join('')}</div><p class="xs mut" style="margin:8px 0 0">Objetivo: ${(T.agua / 1000).toLocaleString('es-ES')} l al día (35 ml por kilo + medio litro por entrenar).</p></section>` : ''}`;
 }
 /* Nutricionista */
 function vNutri() {
