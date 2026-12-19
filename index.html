@@ -7,7 +7,8 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1041,6 +1042,35 @@ path.m[data-r="6"]{filter:drop-shadow(0 0 4px rgba(120,170,255,.6))}
 .coach.mini .why{margin-left:auto;font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap}.coach.mini[open] .why{opacity:.5}.coach.mini p{margin:8px 0 0}
 .rdays{margin:2px 2px 0}
 .setlist{margin-top:16px;padding:0;overflow:hidden}.setlist button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;background:none;border:0;color:inherit;font:inherit;border-top:1px solid var(--line,rgba(255,255,255,.08))}.setlist button:first-child{border-top:0}.setlist b{display:block;font-size:15px}.setlist .xs{display:block;margin-top:2px}.setlist [aria-hidden]{color:var(--mut);font-size:20px}
+
+/* ===== Identidad MAGMA (mezcla): carácter en logo, tarjeta de hoy, entreno y cifras; textos rectos y legibles ===== */
+:root{--brandf:"Barlow Condensed","Arial Narrow",sans-serif}
+.brand,.brandsw span{font:800 italic 28px/1 var(--brandf)!important;letter-spacing:.4px!important;text-transform:uppercase!important}
+.brand::after,.brandsw span::after{width:8px!important;height:8px!important;border-radius:0!important;transform:skewX(-12deg)!important;margin-left:3px!important}
+.avatar{font:800 italic 22px var(--brandf)!important}
+/* Hoy: bloque con el color de la rutina, rayas y mancuerna 3D */
+.hero{background:var(--c)!important;color:var(--c-ink)!important;border-top:0!important;border-radius:18px;min-height:250px;overflow:hidden}
+.hero::before{display:block!important;content:"";position:absolute;inset:0;background:repeating-linear-gradient(-62deg,transparent 0 22px,rgba(0,0,0,.06) 22px 44px)!important;pointer-events:none}
+.hero .stage{position:absolute;inset:0;pointer-events:none}
+.hero .copy{position:relative;z-index:1;min-height:250px;display:flex;flex-direction:column;padding:18px 18px 18px!important}
+.hero .kicker{color:inherit!important;opacity:.72!important;font:600 15px var(--body)!important;max-width:62%!important}
+.hero .day{font-family:var(--brandf)!important;font-weight:900!important;font-style:italic!important;text-transform:uppercase!important;font-size:58px!important;line-height:.88!important;letter-spacing:-.3px!important;max-width:64%!important;margin:6px 0 8px!important}
+.hero .meta{color:inherit!important;opacity:.78!important;font:600 15px var(--body)!important}
+.hero .acts{margin-top:auto!important;padding-top:18px}
+.hero .acts .btn.hot{background:var(--c-ink)!important;color:var(--c)!important;font:800 italic 21px/1 var(--brandf)!important;text-transform:uppercase!important;letter-spacing:.4px!important}
+.hero .acts .icon-btn{background:transparent!important;border:2px solid currentColor!important;color:inherit!important}
+/* Entreno: cabecera con el color de la rutina */
+.wbar{background:var(--c)!important;color:var(--c-ink)!important;border-bottom:0!important}
+.wbar h2,.clock{font-family:var(--brandf)!important;font-weight:800!important;font-style:italic!important;text-transform:uppercase!important;font-size:32px!important;letter-spacing:.2px!important;color:inherit!important}
+.wprog{background:rgba(0,0,0,.18)!important}.wprog i{background:var(--c-ink)!important}
+.wbar .exchip{background:rgba(0,0,0,.16)!important;color:inherit!important}
+.wbar .exchip.on{background:var(--c-ink)!important;color:var(--c)!important}
+.wbar .seg{background:rgba(0,0,0,.16)!important}.wbar .seg button{color:inherit!important;opacity:.75}.wbar .seg button.on{background:var(--c-ink)!important;color:var(--c)!important;opacity:1}
+.timer .tt{font-family:var(--brandf)!important;font-weight:800!important;font-style:italic!important;font-size:42px!important}
+/* Cifras grandes con la letra de la marca */
+.strip b,.stat b,.rec b,.kin b,.wnow b,.mtot b,.toprec b,.fprev b,.gring span,.bignum{font-family:var(--brandf)!important;font-weight:800!important;font-style:italic!important;letter-spacing:.2px}
+.strip b{font-size:36px!important}
+.plan.num li::before{font-family:var(--brandf)!important;font-weight:800!important;font-style:italic!important;font-size:22px!important}
 </style>
 </head>
 <body>
@@ -1781,6 +1811,7 @@ function vHoy() {
   const tabs = ds.length > 1 || rest ? `<div class="rtabs">${ds.map(d => `<button class="${!rest && d.id === dia.id ? 'on' : ''}" data-a="pick" data-id="${d.id}">${esc(d.nombre)}</button>`).join('')}${S.pickDia && !td ? '<button data-a="pick" data-id="">Descanso</button>' : ''}</div>` : '';
   const ICPLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
   const hero = rest ? `<section class="hero rest" id="hero" style="${colorVars('#e9e9e4')}">
+    <div class="stage" id="hero3d"></div>
     <div class="copy">
       <div class="kicker">${hecho ? 'Hoy ya has entrenado' : 'Hoy no toca entrenar'}</div>
       <div class="day" style="font-size:${dayFs('Descanso')}">Descanso</div>
@@ -1788,6 +1819,7 @@ function vHoy() {
       <div class="acts"><button class="btn hot" data-a="nuevo">Entrenar igualmente</button><button class="icon-btn" data-a="nuevo" data-f="${addDays(today(), -1)}" aria-label="Anotar un entreno de otro día" title="Anotar un entreno de otro día"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6M3 4v4h4"/></svg></button></div>
     </div></section>`
   : `<section class="hero" id="hero" style="${colorVars(diaColor(dia))}">
+    <div class="stage" id="hero3d"></div>
     <div class="copy">
       <div class="kicker">${S.pickDia && (!td || td.id !== dia.id) ? (td ? 'Has elegido' : 'Entreno extra') : hecho ? 'Hoy ya has entrenado. Tocaba' : 'Hoy toca'}</div>
       <div class="day" style="font-size:${dayFs(dia.nombre)}">${esc(dia.nombre)}</div>
