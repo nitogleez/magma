@@ -482,6 +482,13 @@ h3,.sec-t{font-weight:700!important;letter-spacing:-.1px!important;text-transfor
 .nucard .sec-t{font-size:17px;white-space:nowrap}
 nav#nav button{font-size:11px!important}
 body{font-feature-settings:'cv11','ss01';font-variant-numeric:tabular-nums}
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;min-height:48px}
+.scanbox{position:relative;border-radius:14px;overflow:hidden;background:#111;aspect-ratio:4/3}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanline{position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ff3b30;box-shadow:0 0 0 1px rgba(255,59,48,.3)}
+.citem label{display:flex;flex-direction:column;min-width:0;cursor:pointer}.citem label small{font-size:12.5px;color:var(--mut);margin-top:2px}.cprod{font-size:15px}
+.pklist.fprod:empty{display:none}.pklist.fprod{max-height:none;margin-bottom:6px}
+#scrim .sheet .flabel{margin-top:14px}
+.citem.on .cprod{text-decoration:line-through;color:var(--dim)}.citem>b{text-align:right;max-width:42%}
 .lvx[hidden]{display:none}.lvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);display:grid;gap:6px}
 .lvx-r{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0}.lvx-r b{flex:none}
 .lvx-s{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}.lvx-s span:not(.mut){padding:1px 7px;border-radius:7px;background:color-mix(in srgb,#2fd27a 16%,transparent);color:#bff3d6;font-variant-numeric:tabular-nums}
@@ -2773,7 +2780,7 @@ function settings() {
 
 /* ================= Diálogos ================= */
 function sheet(html) { const af = document.activeElement, had = !!$('#scrim'); close(true); document.body.insertAdjacentHTML('beforeend', `<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`); if (!had) soLastFocus = af; soSheetA11y(); }
-function close(keep) { const s = $('#scrim'); if (s) s.remove(); soSheetGuard = null; if (!keep && s && soLastFocus) { try { if (document.contains(soLastFocus)) soLastFocus.focus({ preventScroll: true }); } catch (e) {} soLastFocus = null; } }
+function close(keep) { if (typeof scanStop === 'function') scanStop(); const s = $('#scrim'); if (s) s.remove(); soSheetGuard = null; if (!keep && s && soLastFocus) { try { if (document.contains(soLastFocus)) soLastFocus.focus({ preventScroll: true }); } catch (e) {} soLastFocus = null; } }
 function ask({ title, text = '', ok = 'Aceptar', no = 'Cancelar', danger = false, fields = null }) {
   return new Promise(res => {
     sheet(`<h2>${esc(title)}</h2>${text ? `<p class="mut">${esc(text)}</p>` : ''}
@@ -2821,6 +2828,11 @@ document.addEventListener('click', async ev => {
         grp.querySelectorAll('[data-a="pchip"]').forEach(b => { const on = s.includes(b.dataset.pv); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = (on ? '✓ ' : '') + (b.dataset.l || META[b.dataset.pv]); }); break; } grp.dataset.val = grp.dataset.val === v && grp.dataset.grp !== 'avatar' ? '' : v; grp.querySelectorAll('[data-a="pchip"]').forEach(b => b.classList.toggle('on', b.dataset.pv === grp.dataset.val)); break; }
     case 'editprof': editProfile(); break;
     case 'nuall': S.nuAll = !S.nuAll; render(); break;
+    case 'scan': scanOpen(); break;
+    case 'scanman': scanStop(); scanFound(($('#scancode') || {}).value); break;
+    case 'prodsave': prodSave(); break;
+    case 'prodpick': prodPickSheet(el.dataset.k); break;
+    case 'prodpref': { let m = {}; try { m = JSON.parse(AJ().nu_prod || '{}'); } catch (e) {} m[el.dataset.k] = id; close(); try { const d = await api('saveAjustes', { nu_prod: JSON.stringify(m) }); setData(d); } catch (e) { toast(errMsg(e), true); } break; }
     case 'mtab': S.mtab = el.dataset.k; render(); break;
     case 'secsw': secGo(el.dataset.k || (S.sec === 'food' ? 'gym' : 'food')); store('magma_logohint', 1); break;
     case 'fday': { const n = +el.dataset.k; S.fday = n === 0 ? today() : addDays(S.fday || today(), n); if (S.fday > today()) S.fday = today(); render(); break; }
@@ -2839,7 +2851,7 @@ document.addEventListener('click', async ev => {
     case 'mday': S.mday = +el.dataset.k; render(); break;
     case 'mweek': S.mweek = addDays(S.mweek || monday(today()), +el.dataset.k); S.mday = null; render(); window.scrollTo(0, 0); break;
     case 'nuprefs': nuPrefsSheet(); break;
-    case 'nuprefsv': { const gv = k => (document.querySelector(`[data-grp="${k}"]`) || {}).dataset; const x = { nu_dieta: (gv('nu_dieta') || {}).val || 'omni', nu_excl: (gv('nu_excl') || {}).val || '', nu_comidas: (gv('nu_comidas') || {}).val || '4' };
+    case 'nuprefsv': { const gv = k => (document.querySelector(`[data-grp="${k}"]`) || {}).dataset; const x = { nu_dieta: (gv('nu_dieta') || {}).val || 'omni', nu_excl: (gv('nu_excl') || {}).val || '', nu_comidas: (gv('nu_comidas') || {}).val || '4', nu_super: (gv('nu_super') || {}).val || '' };
       close(); try { const d = await api('saveAjustes', x); setData(d); toast(menuDe(monday(today())).length ? 'Guardado. Pulsa «Rehacer la semana» para aplicarlo al plan' : 'Preferencias guardadas'); } catch (e) { toast(errMsg(e), true); } break; }
     case 'cfrom': S.cfrom = el.dataset.k === '1'; render(); break;
     case 'ccopy': { const txt = 'Lista de la compra (MAGMA)\n\n' + (S.clist || ''); if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) { navigator.share({ text: txt }).catch(() => {}); } else { navigator.clipboard.writeText(txt).then(() => toast('Lista copiada'), () => toast('No se pudo copiar', true)); } break; }
@@ -4844,7 +4856,7 @@ function secSync() {
   const bs = $('#brandsub'); if (bs) bs.innerHTML = (want === 'food' ? 'Alimentación' : 'Gym') + ' <i aria-hidden="true">⇄</i>';
   const bb = $('.brandsw'); if (bb) bb.setAttribute('aria-label', want === 'food' ? 'Magma Alimentación. Toca para cambiar a Magma Gym' : 'Magma Gym. Toca para cambiar a Magma Alimentación');
   document.body.classList.toggle('food', want === 'food'); logoHint();
-  if (want === 'food') { document.documentElement.style.setProperty('--c', '#3fd08a'); document.documentElement.style.setProperty('--c-ink', '#04160c'); }
+  if (want === 'food') { prodLoad(); document.documentElement.style.setProperty('--c', '#3fd08a'); document.documentElement.style.setProperty('--c-ink', '#04160c'); }
 }
 function logoHint() { if (load('magma_logohint') || !S.data || !S.data.dias.length) return; store('magma_logohint', 1); setTimeout(() => toast(S.sec === 'food' ? 'Toca el logo de MAGMA para volver al Gym' : 'Toca el logo de MAGMA para ir a Alimentación'), 1500); }
 function secGo(k) {
@@ -4858,6 +4870,7 @@ function secGo(k) {
 const nuD = () => { const d = S.data; d.comidas = d.comidas || []; d.agua = d.agua || []; d.menu = d.menu || []; d.alimentos = d.alimentos || []; return d; };
 function foodById(id) {
   if (FOODS[id]) return FOODS[id];
+  if (String(id).startsWith('p:')) { const o = PROD.map.get(String(id).slice(2)); return o ? prodFood(o) : null; }
   const c = nuD().alimentos.find(x => x.id === id);
   return c ? { id: c.id, n: c.nombre, c: c.cat || 'otros', k: +c.kcal || 0, p: +c.prot || 0, h: +c.carb || 0, g: +c.grasa || 0, u: c.unidad || '', ug: +c.ug || 0, t: [], own: 1 } : null;
 }
@@ -5007,20 +5020,22 @@ function vDiario() {
   <p class="xs mut" style="margin:14px 4px 0">Valores aproximados de tablas de composición de alimentos. Orientativo: no sustituye a un dietista-nutricionista.</p>`;
 }
 function fAddSheet(slot) {
-  S.fslot = slot;
+  S.fslot = slot; prodLoad();
   const rec = [...new Set(nuD().comidas.slice().reverse().map(c => c.alimento))].filter(id => foodById(id)).slice(0, 8);
   const row = f => `<button class="pkrow" data-a="fpick" data-id="${esc(f.id)}" data-n="${esc(nrm(f.n + ' ' + (FCAT[f.c] || '')))}"><span class="grow"><b>${esc(f.n)}</b><small>${r0(f.k)} kcal · ${r1(f.p).toLocaleString('es-ES')} g prot. / 100 g${f.own ? ' · tuyo' : ''}</small></span></button>`;
   sheet(`<div class="pk"><h2>Añadir a ${SLOTS[slot].toLowerCase()}</h2>
-    <input class="field" id="fq" placeholder="Buscar alimento" autocomplete="off" aria-label="Buscar alimento">
-    <div class="pklist" id="flist">${rec.length ? `<div class="pkh" data-sec="fr">Recientes</div>${rec.map(id => row(foodById(id)).replace('<button class="pkrow', '<button data-fr="1" class="pkrow')).join('')}` : ''}
+    <button class="btn ghost wide scanbtn" data-a="scan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>Escanear código de barras</button>
+    <input class="field" id="fq" placeholder="Buscar alimento o producto" autocomplete="off" aria-label="Buscar alimento o producto">
+    <div class="pklist fprod" id="fprod"></div><div class="pklist" id="flist">${rec.length ? `<div class="pkh" data-sec="fr">Recientes</div>${rec.map(id => row(foodById(id)).replace('<button class="pkrow', '<button data-fr="1" class="pkrow')).join('')}` : ''}
       ${Object.keys(FCAT).map(c => { const fs = foodAll().filter(f => f.c === c); return fs.length ? `<div class="pkh" data-gh="${c}">${FCAT[c]}</div>${fs.sort((a, b) => a.n.localeCompare(b.n)).map(row).join('')}` : ''; }).join('')}
-      <p class="mut sm pkno" style="display:none">No está en la lista. Créalo con sus datos de la etiqueta.</p></div>
+      <p class="mut sm pkno" style="display:none">No está en la lista. Escanéalo o créalo con los datos de la etiqueta.</p></div>
     <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button><button class="btn ghost" data-a="fnew">Crear alimento</button></div></div>`);
 }
 function fFilter() {
   const ws = nrm(($('#fq') || {}).value || '').split(/\s+/).filter(Boolean);
   let n = 0; document.querySelectorAll('#flist .pkrow').forEach(r => { const ok = r.dataset.fr ? !ws.length : ws.every(w => r.dataset.n.includes(w)); r.style.display = ok ? '' : 'none'; if (ok) n++; });
   document.querySelectorAll('#flist .pkh').forEach(h => { let x = h.nextElementSibling, any = false; while (x && x.classList.contains('pkrow')) { if (x.style.display !== 'none') any = true; x = x.nextElementSibling; } h.style.display = any ? '' : 'none'; });
+  const fp = $('#fprod'); if (fp) { const ps = ws.join('').length >= 2 ? prodSearch(ws, 25) : []; fp.innerHTML = ps.length ? '<div class="pkh">Productos del súper</div>' + ps.map(o => `<button class="pkrow" data-a="fpick" data-id="p:${esc(o.code)}"><span class="grow"><b>${esc(o.n)}</b><small>${esc(o.b)}${o.b ? ' · ' : ''}${r0(o.k)} kcal / 100 g${o.st.length ? ' · ' + o.st.slice(0, 3).map(s => SUPERS[s]).join(', ') : ''}</small></span></button>`).join('') : ''; n += ps.length; if (!PROD.loaded && ws.length) prodLoad().then(() => { if ($('#fq')) fFilter(); }); }
   const no = $('#flist .pkno'); if (no) no.style.display = n ? 'none' : '';
 }
 function fQty(id, editId) {
@@ -5108,6 +5123,7 @@ function nuPrefsSheet() {
   sheet(`<h2>Preferencias de comida</h2>
     ${chipGroup('nu_dieta', 'Tipo de dieta', NU_DIETA, pr.dieta)}
     ${chipGroup('nu_excl', 'Alergias e intolerancias', NU_EXCL, pr.excl.join(','), true).replace('Puedes marcar varias, por ejemplo perder grasa y ganar músculo a la vez.', 'Marca todo lo que no puedas o no quieras comer.')}
+    ${chipGroup('nu_super', 'Tus supermercados', SUPERS, String(AJ().nu_super || ''), true).replace('Puedes marcar varias, por ejemplo perder grasa y ganar músculo a la vez.', 'Marca los que tengas a mano; el primero que marques es tu favorito.')}
     ${chipGroup('nu_comidas', 'Comidas al día', { 3: '3 comidas', 4: '4 (con tentempié)', 5: '5 (dos tentempiés)' }, String(pr.n))}
     <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="nuprefsv">Guardar</button></div>`);
 }
@@ -5120,12 +5136,21 @@ function vCompra() {
   rows.filter(r => +r.dia >= wd0).forEach(r => parseItems(r.items).forEach(([id, g]) => { tot[id] = (tot[id] || 0) + g; }));
   const chk = load('magma_compra_' + sem) || {};
   const qty = (f, g) => { if (f.cr) { const raw = g / f.cr; return `${raw >= 1000 ? (Math.round(raw / 100) / 10).toLocaleString('es-ES') + ' kg' : Math.round(raw / 10) * 10 + ' g'} en crudo`; } if (f.ug && ['huevo', 'clara', 'platano', 'manzana', 'naranja', 'kiwi', 'pera', 'aguacate', 'tomate', 'pimiento', 'cebolla', 'zanahoria', 'calabacin', 'patata', 'boniato', 'tortillatrigo', 'melocoton', 'mango'].includes(f.id)) { const n = Math.ceil(g / f.ug - .15); return `${n} ${f.u}${n > 1 ? (/[aeiouáéó]$/.test(f.u) ? 's' : 'es') : ''}`; } return g >= 1000 ? (Math.round(g / 100) / 10).toLocaleString('es-ES') + ' kg' : Math.round(g / 10) * 10 + ' g'; };
-  const cats = {}; Object.keys(tot).forEach(id => { const f = foodById(id); (cats[f.c] = cats[f.c] || []).push([f, tot[id]]); });
+  const mine = nuSupers(), ready = PROD.loaded;
+  if (!ready) prodLoad().then(() => { if (S.view === 'menu' && S.mtab === 'compra') render(); });
+  const groups = {};
+  Object.keys(tot).forEach(id => { const f = foodById(id); if (!f) return; const o = ready && mine.length && FOODS[id] ? prodFor(id) : null; const s = o ? (mine.find(k => o.st.includes(k)) || o.st[0]) : null; const key = s || 'gen:' + f.c;
+    (groups[key] = groups[key] || { t: s ? SUPERS[s] : FCAT[f.c], st: s ? 1 : 0, items: [] }).items.push({ id, f, g: tot[id], o }); });
+  const order = Object.keys(groups).sort((a, b) => (groups[b].st - groups[a].st) || (mine.indexOf(a) - mine.indexOf(b)) || groups[a].t.localeCompare(groups[b].t));
   const n = Object.keys(tot).length, done = Object.keys(tot).filter(id => chk[id]).length;
-  S.clist = Object.keys(FCAT).filter(c => cats[c]).map(c => FCAT[c] + ':\n' + cats[c].map(([f, g]) => `- ${f.crn || f.n}: ${qty(f, g)}`).join('\n')).join('\n\n');
+  const amt = it => it.o ? (packs(it.f, it.o, it.g) || qty(it.f, it.g)) : qty(it.f, it.g);
+  S.clist = order.map(k => groups[k].t + ':\n' + groups[k].items.map(it => '- ' + (it.o ? `${it.o.n}${it.o.b ? ' (' + it.o.b + ')' : ''}` : (it.f.crn || it.f.n)) + ': ' + amt(it)).join('\n')).join('\n\n');
+  const nm = it => it.o ? it.o.n : (it.f.crn || it.f.n);
   return head + `${sem === monday(today()) ? `<div class="seg" role="group" aria-label="Qué días incluir"><button class="${fromToday ? 'on' : ''}" aria-pressed="${fromToday}" data-a="cfrom" data-k="1">De hoy al domingo</button><button class="${!fromToday ? 'on' : ''}" aria-pressed="${!fromToday}" data-a="cfrom" data-k="0">Semana entera</button></div>` : ''}
+    <button class="libbtn" data-a="nuprefs" style="margin-top:12px"><span class="grow"><b>${mine.length ? esc(mine.map(k => SUPERS[k]).join(', ')) : 'Elige tus supermercados'}</b><span class="xs mut">${mine.length ? 'Tus supermercados · toca para cambiar' : 'Y te digo qué productos reales comprar en cada uno'}</span></span><span aria-hidden="true">›</span></button>
     <div class="row between" style="margin:12px 2px"><span class="sm mut">${done} de ${n} en el carro</span><span class="row" style="gap:6px"><button class="mini" data-a="ccopy">Copiar lista</button>${done ? '<button class="mini" data-a="creset">Desmarcar</button>' : ''}</span></div>
-    ${Object.keys(FCAT).filter(c => cats[c]).map(c => `<section class="glass clist"><h3>${FCAT[c]}</h3>${cats[c].sort((a, b) => a[0].n.localeCompare(b[0].n)).map(([f, g]) => `<label class="citem ${chk[f.id] ? 'on' : ''}"><input type="checkbox" data-a="cchk" data-id="${esc(f.id)}" ${chk[f.id] ? 'checked' : ''}><span class="grow">${esc(f.crn || f.n)}</span><b>${qty(f, g)}</b></label>`).join('')}</section>`).join('')}`;
+    ${order.map(k => { const G = groups[k]; return `<section class="glass clist"><h3>${esc(G.t)}</h3>${G.items.sort((a, b) => nm(a).localeCompare(nm(b))).map(it => `<div class="citem ${chk[it.id] ? 'on' : ''}"><input type="checkbox" id="ck_${esc(it.id)}" data-a="cchk" data-id="${esc(it.id)}" ${chk[it.id] ? 'checked' : ''}><label for="ck_${esc(it.id)}" class="grow">${it.o ? `<span class="cprod">${esc(it.o.n)}</span><small>${esc(it.o.b)}${it.o.b ? ' · ' : ''}${esc((it.f.crn || it.f.n).toLowerCase())}</small>` : `<span class="cprod">${esc(it.f.crn || it.f.n)}</span>`}</label><b>${amt(it)}</b>${ready && mine.length && (PROD.byFood[it.id] || []).some(o => o.st.some(s => mine.includes(s))) ? `<button class="mini ic" data-a="prodpick" data-k="${esc(it.id)}" aria-label="Cambiar el producto de ${esc(it.f.n)}">⇄</button>` : ''}</div>`).join('')}</section>`; }).join('')}
+    <p class="xs mut" style="margin:12px 4px 0">${mine.length && ready ? 'Lo que no sale con marca no está aún en la base de tus supermercados: escanéalo cuando lo compres y quedará guardado para todos. ' : ''}Productos de Open Food Facts (base de datos abierta) y de lo que escanean los usuarios de MAGMA. No incluye precios.</p>`;
 }
 /* Cuerpo: peso y agua */
 function vFCuerpo() {
@@ -5232,6 +5257,124 @@ function vEntrenador() {
     <section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Series por músculo · últimos 7 días</h3><p class="xs mut" style="margin:0 0 10px">La franja clara es lo ideal para crecer. Cuenta 1 serie para el músculo principal y media para los secundarios.</p>${RK_GROUPS.filter(g => VOL_ZONE[g]).map(vrow).join('')}</section>
     ${c.stalled.length ? `<section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Estancados</h3>${c.stalled.map(x => `<button class="frow-b exst" data-a="exinfo" data-id="${esc(x.id)}"><b>${esc(x.n)}</b><span class="xs mut">3 sesiones sin mejorar tu marca</span></button>`).join('')}</section>` : ''}
     ${c.improved.length ? `<section class="glass pad" style="margin-top:12px"><h3 class="sec-t">Lo que más ha mejorado</h3>${c.improved.slice(0, 5).map(x => `<div class="frow"><span class="grow">${esc(x.n)}</span><span class="pill up">+${r0(x.pct)} %</span></div>`).join('')}</section>` : ''}`;
+}
+
+/* ================= Productos reales (Open Food Facts + los que añaden los usuarios) ================= */
+const SUPERS = { me: 'Mercadona', li: 'Lidl', ca: 'Carrefour', di: 'Dia', al: 'Alcampo', er: 'Eroski', ad: 'Aldi', co: 'Consum', hd: 'HiperDino', sp: 'Spar', ah: 'Ahorramas' };
+const PROD = { map: new Map(), list: [], loaded: false, loading: null, byFood: {} };
+const stPairs = s => (String(s || '').match(/../g) || []).filter(k => SUPERS[k]);
+function prodAdd(x) {
+  // x: [code, name, brand, qty, grams, k, p, h, g, stores, food]
+  const o = { code: x[0], n: x[1], b: x[2] || '', q: x[3] || '', gr: +x[4] || 0, k: +x[5] || 0, p: +x[6] || 0, h: +x[7] || 0, g: +x[8] || 0, st: stPairs(x[9]), f: x[10] || '' };
+  const old = PROD.map.get(o.code);
+  if (old) { o.st = [...new Set(old.st.concat(o.st))]; if (!o.f) o.f = old.f; const i = PROD.list.indexOf(old); if (i >= 0) PROD.list[i] = o; } else PROD.list.push(o);
+  PROD.map.set(o.code, o);
+  return o;
+}
+function prodIndex() { PROD.byFood = {}; PROD.list.forEach(o => { if (o.f) (PROD.byFood[o.f] = PROD.byFood[o.f] || []).push(o); }); }
+function prodLoad() {
+  if (PROD.loaded) return Promise.resolve();
+  if (PROD.loading) return PROD.loading;
+  PROD.loading = (async () => {
+    try { const j = await fetch('./products-es.json').then(r => r.json()); (j.p || []).forEach(prodAdd); } catch (e) {}
+    try { const sb = await sbLoad(); const r = await sb.from('food_products').select('code,name,brand,qty,grams,kcal,prot,carb,fat,stores,food').order('updated_at', { ascending: false }).limit(5000);
+      (r.data || []).forEach(x => prodAdd([x.code, x.name, x.brand, x.qty, x.grams, x.kcal, x.prot, x.carb, x.fat, x.stores, x.food])); } catch (e) {}
+    prodIndex(); PROD.loaded = true;
+  })();
+  return PROD.loading;
+}
+const prodFood = o => ({ id: 'p:' + o.code, n: o.n + (o.b ? ' · ' + o.b : ''), c: (FOODS[o.f] || {}).c || 'otros', k: o.k, p: o.p, h: o.h, g: o.g, u: o.gr ? 'envase' : '', ug: o.gr || 0, t: (FOODS[o.f] || {}).t || [], prod: o });
+function prodSearch(ws, n) {
+  if (!ws.length) return [];
+  const mine = nuSupers(), out = [];
+  for (const o of PROD.list) { const s = o._s || (o._s = nrm(o.n + ' ' + o.b)); if (ws.every(w => s.includes(w))) { out.push(o); if (out.length >= 400) break; } }
+  return out.sort((a, b) => (b.st.some(s => mine.includes(s)) ? 1 : 0) - (a.st.some(s => mine.includes(s)) ? 1 : 0)).slice(0, n || 30);
+}
+function nuSupers() { return String(AJ().nu_super || '').split(',').filter(k => SUPERS[k]); }
+/* ---------- Escáner ---------- */
+let SCAN = null;
+async function scanOpen() {
+  sheet(`<h2>Escanear producto</h2><p class="sm mut" style="margin:4px 0 12px">Apunta al código de barras del envase.</p>
+    <div class="scanbox"><video id="scanv" playsinline muted autoplay></video><i class="scanline" aria-hidden="true"></i></div>
+    <p class="xs mut" id="scanmsg" style="margin:8px 2px" aria-live="polite">Abriendo la cámara…</p>
+    <div class="row" style="gap:8px"><input class="field" id="scancode" inputmode="numeric" placeholder="O escribe el número del código" aria-label="Número del código de barras"><button class="btn ghost" data-a="scanman" style="flex:none">Buscar</button></div>
+    <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button></div>`);
+  try {
+    if (!window.ZXing) await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+    const hints = new Map(); hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [ZXing.BarcodeFormat.EAN_13, ZXing.BarcodeFormat.EAN_8, ZXing.BarcodeFormat.UPC_A, ZXing.BarcodeFormat.UPC_E]);
+    const rd = new ZXing.BrowserMultiFormatReader(hints, 300); SCAN = rd;
+    const v = $('#scanv'); if (!v) return;
+    await rd.decodeFromConstraints({ video: { facingMode: 'environment' } }, v, (res) => { if (res && SCAN === rd) { const code = res.getText(); scanStop(); try { navigator.vibrate && navigator.vibrate(60); } catch (e) {} scanFound(code); } });
+    const m = $('#scanmsg'); if (m) m.textContent = 'Buscando el código…';
+  } catch (e) { const m = $('#scanmsg'); if (m) m.textContent = 'No se pudo abrir la cámara. Dale permiso en los ajustes del navegador o escribe el número del código.'; }
+}
+function scanStop() { if (SCAN) { try { SCAN.reset(); } catch (e) {} SCAN = null; } }
+async function offLookup(code) {
+  try { const r = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,product_name_es,brands,quantity,nutriments,stores_tags`); if (!r.ok) return null; const j = await r.json(); if (!j || j.status !== 1 || !j.product) return null;
+    const p = j.product, nu = p.nutriments || {}, k = num(nu['energy-kcal_100g']); const name = (p.product_name_es || p.product_name || '').trim(); if (!name || k == null) return null;
+    const st = (p.stores_tags || []).map(s => Object.keys(SUPERS).find(k2 => nrm(SUPERS[k2]).replace(/\s/g, '') === nrm(s).replace(/[-\s]/g, '') || (k2 === 'hd' && /dino/.test(s)))).filter(Boolean);
+    return { code, name: name.slice(0, 80), brand: String(p.brands || '').split(',')[0].trim().slice(0, 40), qty: String(p.quantity || '').slice(0, 30), kcal: k, prot: num(nu.proteins_100g) || 0, carb: num(nu.carbohydrates_100g) || 0, fat: num(nu.fat_100g) || 0, stores: st.join('') };
+  } catch (e) { return null; }
+}
+const qtyGrams = q => { const s = nrm(q).replace(',', '.'); let m = s.match(/(\d+)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(kg|g|gr|ml|cl|l)\b/); let n = 1, v, u; if (m) { n = +m[1]; v = +m[2]; u = m[3]; } else { m = s.match(/(\d+(?:\.\d+)?)\s*(kg|g|gr|ml|cl|l)\b/); if (!m) return 0; v = +m[1]; u = m[2]; } return Math.round(n * v * ({ kg: 1000, g: 1, gr: 1, ml: 1, cl: 10, l: 1000 })[u]); };
+async function scanFound(code) {
+  code = String(code || '').replace(/\D/g, ''); if (code.length < 6) { toast('Código no válido', true); return; }
+  close(); busy(true);
+  await prodLoad();
+  let o = PROD.map.get(code);
+  if (!o) {
+    const off = await offLookup(code);
+    if (off) { o = prodAdd([off.code, off.name, off.brand, off.qty, qtyGrams(off.qty), off.kcal, off.prot, off.carb, off.fat, off.stores, '']); prodIndex();
+      if (soReady()) { try { const sb = await sbLoad(); await sb.from('food_products').insert({ code, name: off.name, brand: off.brand, qty: off.qty, grams: qtyGrams(off.qty), kcal: off.kcal, prot: Math.min(100, off.prot), carb: Math.min(100, off.carb), fat: Math.min(100, off.fat), stores: off.stores.slice(0, 40), src: 'off', added_by: S.so.me.id }); } catch (e) {} } }
+  }
+  busy(false);
+  if (!o) { prodNewSheet(code); return; }
+  fQty('p:' + code, null, true);
+}
+function prodNewSheet(code) {
+  const ms = nuSupers();
+  sheet(`<h2>Producto nuevo</h2><p class="sm mut" style="margin:4px 0 12px">El código ${esc(code)} aún no está. Añádelo con los datos de la etiqueta (por 100 g) y quedará guardado para todos.</p>
+    <input type="hidden" id="pcode" value="${esc(code)}">
+    <label class="flabel" for="pn">Nombre</label><input class="field" id="pn" maxlength="80" placeholder="Ej.: Pechuga de pollo">
+    <div class="grid2"><div><label class="flabel" for="pb">Marca</label><input class="field" id="pb" maxlength="40"></div><div><label class="flabel" for="pq">Cantidad del envase</label><input class="field" id="pq" maxlength="30" placeholder="500 g"></div>
+    <div><label class="flabel" for="pk">Kcal</label><input class="field" id="pk" inputmode="decimal"></div><div><label class="flabel" for="pp">Proteína (g)</label><input class="field" id="pp" inputmode="decimal"></div>
+    <div><label class="flabel" for="ph">Hidratos (g)</label><input class="field" id="ph" inputmode="decimal"></div><div><label class="flabel" for="pg">Grasas (g)</label><input class="field" id="pg" inputmode="decimal"></div></div>
+    ${chipGroup('pst', '¿Dónde lo compras?', SUPERS, ms[0] || '', true).replace(/<p class="xs mut"[^]*?<\/p>/, '')}
+    <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="prodsave">Guardar</button></div>`);
+}
+async function prodSave() {
+  const v = id => num(($('#' + id) || {}).value), code = ($('#pcode') || {}).value, name = (($('#pn') || {}).value || '').trim();
+  if (name.length < 2 || v('pk') == null || v('pk') < 0 || v('pk') > 950) { toast('Pon el nombre y las kcal por 100 g (entre 0 y 950)', true); return; }
+  const st = ((document.querySelector('[data-grp="pst"]') || {}).dataset || {}).val || '';
+  const x = { code, name: name.slice(0, 80), brand: (($('#pb') || {}).value || '').trim().slice(0, 40), qty: (($('#pq') || {}).value || '').trim().slice(0, 30), kcal: v('pk'), prot: Math.min(100, v('pp') || 0), carb: Math.min(100, v('ph') || 0), fat: Math.min(100, v('pg') || 0), stores: st.split(',').filter(k => SUPERS[k]).join('') };
+  x.grams = qtyGrams(x.qty);
+  prodAdd([x.code, x.name, x.brand, x.qty, x.grams, x.kcal, x.prot, x.carb, x.fat, x.stores, '']); prodIndex();
+  close();
+  if (soReady()) { try { const sb = await sbLoad(); soQ(await sb.from('food_products').upsert({ ...x, src: 'user', added_by: S.so.me.id })); toast('Producto guardado para todos'); } catch (e) { toast('Guardado solo en este móvil: ' + soErr(e), true); } }
+  else toast('Guardado en este móvil. Conecta Social para compartirlo con todos');
+  fQty('p:' + code, null, true);
+}
+/* ---------- Lista de la compra con productos reales ---------- */
+function prodFor(fid) {
+  const mine = nuSupers(), pref = (() => { try { return JSON.parse(AJ().nu_prod || '{}'); } catch (e) { return {}; } })();
+  const c = (PROD.byFood[fid] || []).filter(o => !mine.length || o.st.some(s => mine.includes(s)));
+  const p = pref[fid] && PROD.map.get(pref[fid]);
+  if (p && (!mine.length || p.st.some(s => mine.includes(s)))) return p;
+  return c.sort((a, b) => mine.indexOf(a.st.find(s => mine.includes(s))) - mine.indexOf(b.st.find(s => mine.includes(s))))[0] || null;
+}
+function packs(f, o, g) {
+  const need = f.cr && o.k > f.k * 2 ? g / f.cr : g;
+  if (!o.gr) return '';
+  const n = Math.max(1, Math.ceil(need / o.gr - .1));
+  if (f.id === 'huevo') return `${n} × ${Math.round(o.gr / 60)} huevos`;
+  return `${n} × ${o.q && o.q.length <= 12 ? o.q : o.gr + ' g'}`;
+}
+function prodPickSheet(fid) {
+  const mine = nuSupers(), f = FOODS[fid];
+  const c = (PROD.byFood[fid] || []).filter(o => !mine.length || o.st.some(s => mine.includes(s))).slice(0, 40);
+  sheet(`<h2>${esc(f ? f.n : '')}</h2><p class="sm mut" style="margin:4px 0 12px">Elige el producto que sueles comprar.</p>
+    <div class="pklist">${c.map(o => `<button class="pkrow" data-a="prodpref" data-k="${esc(fid)}" data-id="${esc(o.code)}"><span class="grow"><b>${esc(o.n)}</b><small>${esc(o.b)}${o.q ? ' · ' + esc(o.q) : ''} · ${o.st.filter(s => !mine.length || mine.includes(s)).map(s => SUPERS[s]).join(', ')}</small></span></button>`).join('') || '<p class="mut sm">No hay productos de este tipo en tus supermercados todavía. Escanéalo cuando lo compres y quedará guardado.</p>'}</div>
+    <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button></div>`);
 }
 
 /* ---------- Entrenando ahora ---------- */
