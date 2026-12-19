@@ -5,6 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -17,7 +20,7 @@
 :root{
   --bg:#000000; --s1:#1c1c1e; --s2:#2c2c2e; --line:#2c2c2e; --text:#ffffff; --mut:#98989f; --dim:#7c7c83;
   --c:#ff6b1a; --c-ink:#141414; --bad:#ff4d5e; --warm:#ffcf3a; --drop:#9b7bff;
-  --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --body:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --nav:64px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -478,6 +481,7 @@ h3,.sec-t{font-weight:700!important;letter-spacing:-.1px!important;text-transfor
 .toast{background:#2c2c2e!important;color:var(--text)!important;font-weight:600;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.5)}.toast.err{background:#5c1a20!important}
 .nucard .sec-t{font-size:17px;white-space:nowrap}
 nav#nav button{font-size:11px!important}
+body{font-feature-settings:'cv11','ss01';font-variant-numeric:tabular-nums}
 .lvx[hidden]{display:none}.lvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);display:grid;gap:6px}
 .lvx-r{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0}.lvx-r b{flex:none}
 .lvx-s{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}.lvx-s span:not(.mut){padding:1px 7px;border-radius:7px;background:color-mix(in srgb,#2fd27a 16%,transparent);color:#bff3d6;font-variant-numeric:tabular-nums}
@@ -1452,7 +1456,7 @@ function rankOf(s) {
   return { i, name: RANKS[i][0], color: RANKS[i][1], div, p, s, pts: Math.floor(s * 100 + 1e-9), next: RANKS[i + 1] ? RANKS[i + 1][0] : null };
 }
 const rkLabel = r => r.name + (r.div ? ' ' + r.div : '');
-const emblem = (r, size) => `<svg class="emb" viewBox="0 0 64 72" width="${size}" height="${Math.round(size * 72 / 64)}" aria-hidden="true"><polygon points="32,2 62,19 62,53 32,70 2,53 2,19" fill="${r.color}"/><polygon points="32,10 55,23 55,49 32,62 9,49 9,23" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/><text x="32" y="45" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-weight="900"  font-size="${r.div && r.div.length > 2 ? 19 : 23}" fill="${inkFor(r.color)}">${r.div || (r.i ? 'M' : '·')}</text></svg>`;
+const emblem = (r, size) => `<svg class="emb" viewBox="0 0 64 72" width="${size}" height="${Math.round(size * 72 / 64)}" aria-hidden="true"><polygon points="32,2 62,19 62,53 32,70 2,53 2,19" fill="${r.color}"/><polygon points="32,10 55,23 55,49 32,62 9,49 9,23" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="2.5"/><text x="32" y="45" text-anchor="middle" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-weight="900"  font-size="${r.div && r.div.length > 2 ? 19 : 23}" fill="${inkFor(r.color)}">${r.div || (r.i ? 'M' : '·')}</text></svg>`;
 function rkHint(g) {
   const r = rankOf(S.rk.mus[g]);
   if (!r.next) return 'Rango máximo. Eres lava pura.';
@@ -2256,7 +2260,7 @@ function chart(pts, unit) {
     <circle cx="${X(lp)}" cy="${Y(lp.y)}" r="7" style="fill:var(--c)" stroke="#0e0e10" stroke-width="3"/>
     <text class="ax" x="${L}" y="${H - 8}">${fShort(pts[0].x)}</text>
     ${pts.length > 1 ? `<text class="ax" x="${W - R}" y="${H - 8}" text-anchor="end">${fShort(lp.x)}</text>` : ''}
-    <text x="${Math.min(X(lp) + (pts.length === 1 ? 40 : 0), W - R - 4)}" y="${ly}" text-anchor="end" fill="#f5f5f2" font-weight="800"  font-size="20" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">${lp.y >= 1000 ? big(lp.y) : kg(Math.round(lp.y * 10) / 10)}${unit ? ' ' + unit : ''}</text>
+    <text x="${Math.min(X(lp) + (pts.length === 1 ? 40 : 0), W - R - 4)}" y="${ly}" text-anchor="end" fill="#f5f5f2" font-weight="800"  font-size="20" font-family="Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif">${lp.y >= 1000 ? big(lp.y) : kg(Math.round(lp.y * 10) / 10)}${unit ? ' ' + unit : ''}</text>
   </svg>`;
 }
 
@@ -5255,7 +5259,7 @@ async function soShareCard(id) {
   const d = a.data || {}, p = a.profiles || S.so.me || {}, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16161a'); g.addColorStop(1, '#0b0b0d'); x.fillStyle = g; x.fillRect(0, 0, W, H);
   const col = d.color || '#ff6b1a'; x.fillStyle = col; x.fillRect(0, 0, W, 14);
-  const F = (w, s) => `${Math.min(+w || 700, 700)} ${s}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
+  const F = (w, s) => `${Math.min(+w || 700, 700)} ${s}px Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
   x.fillStyle = '#fff'; x.font = F(900, 64); x.fillText('MAGMA', 80, 140); x.fillStyle = col; x.fillRect(80 + x.measureText('MAGMA').width + 10, 112, 26, 26);
   x.fillStyle = '#a1a1aa'; x.font = '500 36px system-ui, sans-serif'; x.fillText('@' + (p.username || ''), 80, 200);
   x.fillStyle = col; x.font = F(900, 110); x.fillText(String(d.dia || '').toUpperCase().slice(0, 18), 80, 340);
