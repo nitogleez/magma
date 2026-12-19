@@ -489,6 +489,12 @@ body{font-feature-settings:'cv11','ss01';font-variant-numeric:tabular-nums}
 .pklist.fprod:empty{display:none}.pklist.fprod{max-height:none;margin-bottom:6px}
 #scrim .sheet .flabel{margin-top:14px}
 .citem.on .cprod{text-decoration:line-through;color:var(--dim)}.citem>b{text-align:right;max-width:42%}
+.pzh{font-size:20px;margin:20px 0 2px;padding-top:12px;border-top:.5px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pzw{color:#ffb340;font-weight:600}
+.pzwarn{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:rgba(255,179,64,.12);color:#ffcf80;font-size:13.5px}
+.pzcard{margin:12px 0 0;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line))}
+.meal.now{box-shadow:inset 3px 0 0 var(--c)}.nowtag{font:600 12px var(--body);color:var(--c-ink);background:var(--c);border-radius:999px;padding:2px 8px;vertical-align:3px;margin-left:6px}
 .lvx[hidden]{display:none}.lvx{margin:0 0 10px;padding:8px 10px;border-radius:10px;background:var(--s2);display:grid;gap:6px}
 .lvx-r{display:flex;align-items:center;gap:8px;font-size:13.5px;min-width:0}.lvx-r b{flex:none}
 .lvx-s{display:flex;flex-wrap:wrap;gap:4px 6px;min-width:0}.lvx-s span:not(.mut){padding:1px 7px;border-radius:7px;background:color-mix(in srgb,#2fd27a 16%,transparent);color:#bff3d6;font-variant-numeric:tabular-nums}
@@ -1686,7 +1692,7 @@ function vPerfil() {
   <div style="height:20px"></div></div>`;
 }
 function editProfile() {
-  sheet(`<h2>Editar perfil</h2><div class="stack" style="margin-top:12px">${profileFields(AJ(), true)}</div>
+  sheet(`<h2>Editar perfil</h2><button class="libbtn" data-a="pzopen" style="margin-top:12px"><span class="grow"><b>Personalizar entreno y comida</b><span class="xs mut">${esc(pzSummary())}</span></span><span aria-hidden="true">›</span></button><div class="stack" style="margin-top:12px">${profileFields(AJ(), true)}</div>
     <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button><button class="btn hot" data-a="saveprof">Guardar</button></div>`);
 }
 
@@ -1727,6 +1733,7 @@ function vWelcome() {
     ${chipGroup('objetivo', '¿Cuántos días por semana quieres entrenar?', { 2: '2 días', 3: '3 días', 4: '4 días', 5: '5 días', 6: '6 días' }, String(a.objetivo))}
   </div>
   <div class="sec-t">Elige una rutina para empezar</div>
+  <button class="glass tpl ${S.tpl === 'pz' ? 'on' : ''}" data-a="tplpick" data-id="pz"><h3>Hecha para ti</h3><p>Te hago unas preguntas (dónde entrenas, tiempo, lesiones y músculos a priorizar) y creo tu rutina.</p></button>
   ${PLANTILLAS.map(t => `<button class="glass tpl ${S.tpl === t.id ? 'on' : ''}" data-a="tplpick" data-id="${t.id}"><h3>${esc(t.nombre)}</h3><p>${esc(t.desc)}</p><p>${t.dias.map(d => esc(d[0])).join(', ')}</p></button>`).join('')}
   <button class="glass tpl ${S.tpl === 'blank' ? 'on' : ''}" data-a="tplpick" data-id="blank"><h3>Empezar en blanco</h3><p>Creas tus rutinas desde cero en la pestaña Rutinas.</p></button>
   <p class="xs mut" style="margin:12px 2px">Podrás cambiar todo después desde tu perfil y la pestaña Rutinas.</p>
@@ -1794,6 +1801,7 @@ function vHoy() {
   ${hero}
   <div class="weekhead"><b>Tu semana</b><span>${semana.length} de ${a.objetivo} entrenos</span></div>
   ${weekStrip()}
+  ${pzCard()}
   ${coachCard()}
   <div class="strip">
     <div><b>${r}</b><span>${r === 1 ? 'semana' : 'semanas'} de racha</span></div>
@@ -1912,6 +1920,7 @@ function exCard(x, i) {
       <button class="ex2-m" data-a="exmenu" data-i="${i}" data-id="${x.ejercicio_id}" aria-label="Opciones de ${esc(x.nombre)}">${ICVDOTS}</button>
     </div>
     <div class="ex2-c"><button class="exc2" data-a="exrest" data-i="${i}">${ICSTOP}Descanso: ${+x.descanso ? mmss(x.descanso) : '--'}</button><button class="exc2 ${x.nota ? 'on' : ''}" data-a="exnota" data-i="${i}">${ICNOTA}${x.nota ? 'Nota' : 'Nota'}</button></div>
+    ${(z => z ? `<div class="pzwarn">⚠ Cuida tu ${PZ_LES[z].toLowerCase()}: ve con calma${(a => a ? `. Alternativa: ${esc((S.ix.ej[a] || {}).nombre || '')}` : '')(altFor(x.ejercicio_id))}</div>` : '')(riskOf(x.ejercicio_id))}
     ${x.nota ? `<button class="note ex2-note" data-a="exnota" data-i="${i}">${esc(x.nota)}</button>` : ''}
     ${S.w.live ? (h => `<div class="lvx" data-lvx="${i}" aria-live="polite" ${h ? '' : 'hidden'}>${h}</div>`)(lvExInner(x)) : ''}
     ${S.w.duo ? (h => h ? `<div class="lvx duox">${h}</div>` : '')(duoExInner(x)) : ''}
@@ -2324,7 +2333,7 @@ function vEjercicios() {
   <p class="mut sm" id="excount" role="status" aria-live="polite" style="margin:6px 4px 8px"></p>
   <ul class="exlist" id="exlist">${exs.map(e => { const th = feThumb(e); return `<li data-n="${esc(exHay(e))}" data-g="${esc(e.grupo || '')}" data-eq="${equipoOf(e)}"><button class="exrow" data-a="exinfo" data-id="${e.id}">
     <span class="exth ${th ? '' : 'none'}">${th ? `<img src="${th}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('none');this.remove()">` : ''}${th ? '' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>'}</span>
-    <span class="grow"><b>${esc(e.nombre)}</b><span class="mut sm">${esc(e.grupo || '')} · ${esc((EQUIPOS[equipoOf(e)] || '').replace(' o lastre', ''))}</span></span>
+    <span class="grow"><b>${esc(e.nombre)}</b><span class="mut sm">${esc(e.grupo || '')} · ${esc((EQUIPOS[equipoOf(e)] || '').replace(' o lastre', ''))}${pzTag(e.id)}</span></span>
     <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></li>`; }).join('')}</ul>
   <p class="mut sm exnone" id="exnone" hidden>Ningún ejercicio coincide. Prueba con otra palabra o crea uno nuevo.</p>
   <div style="height:70px"></div></div>`;
@@ -2403,6 +2412,7 @@ async function saveRutina(rd, msg) {
 }
 function tplSheet() {
   sheet(`<h2>Usar una plantilla</h2><p class="mut sm">Sustituye tus rutinas actuales por la plantilla. Tu historial no se toca y luego puedes ajustarla.</p>
+  <button class="glass tpl" data-a="pzroutine"><h3>Hecha para ti</h3><p>${esc(pzSummary())}. Cambia lo que quieras antes de crearla.</p></button>
   ${PLANTILLAS.map(t => `<button class="glass tpl" data-a="tplapply" data-id="${t.id}"><h3>${esc(t.nombre)}</h3><p>${esc(t.desc)}</p></button>`).join('')}
   <div class="acts"><button class="btn ghost" data-a="close">Cancelar</button></div>`);
 }
@@ -2559,7 +2569,7 @@ function pickEx(mode, i, swapJ) {
   const used = new Set(mode === 'r' ? S.rd.dias[i].items.map(x => x.ejercicio_id) : (S.w ? S.w.ex.map(x => x.ejercicio_id) : []));
   S.pick = { mode, i, swapJ, sel: [] };
   const groups = {}; lib.forEach(e => (groups[e.grupo || 'Otro'] = groups[e.grupo || 'Otro'] || []).push(e));
-  const row = e => `<button class="pkrow ${used.has(e.id) ? 'used' : ''}" data-a="pktog" data-id="${esc(e.id)}" data-n="${esc(exHay(e))}" data-g="${esc(e.grupo || 'Otro')}" data-eq="${equipoOf(e)}"><span class="grow"><b>${esc(e.nombre)}</b><small>${esc(musTxt(e))}${used.has(e.id) ? ' · ya está' : ''}</small></span><i class="pkchk" aria-hidden="true"></i></button>`;
+  const row = e => `<button class="pkrow ${used.has(e.id) ? 'used' : ''}" data-a="pktog" data-id="${esc(e.id)}" data-n="${esc(exHay(e))}" data-g="${esc(e.grupo || 'Otro')}" data-eq="${equipoOf(e)}"><span class="grow"><b>${esc(e.nombre)}</b><small>${esc(musTxt(e))}${used.has(e.id) ? ' · ya está' : ''}${pzTag(e.id)}</small></span><i class="pkchk" aria-hidden="true"></i></button>`;
   const fr = freqEx();
   sheet(`<div class="pk"><h2>${swapJ != null ? 'Cambiar ejercicio' : 'Añadir ejercicios'}</h2>
     <input class="field" id="pk_q" placeholder="Buscar entre ${lib.length} ejercicios" autocomplete="off" aria-label="Buscar ejercicio">
@@ -2833,6 +2843,10 @@ document.addEventListener('click', async ev => {
     case 'prodsave': prodSave(); break;
     case 'prodpick': prodPickSheet(el.dataset.k); break;
     case 'prodpref': { let m = {}; try { m = JSON.parse(AJ().nu_prod || '{}'); } catch (e) {} m[el.dataset.k] = id; close(); try { const d = await api('saveAjustes', { nu_prod: JSON.stringify(m) }); setData(d); } catch (e) { toast(errMsg(e), true); } break; }
+    case 'pzopen': close(); pzSheet(); break;
+    case 'pzroutine': close(); pzSheet('routine'); break;
+    case 'pzsave': pzSave(); break;
+    case 'pzfix': pzFix(); break;
     case 'mtab': S.mtab = el.dataset.k; render(); break;
     case 'secsw': secGo(el.dataset.k || (S.sec === 'food' ? 'gym' : 'food')); store('magma_logohint', 1); break;
     case 'fday': { const n = +el.dataset.k; S.fday = n === 0 ? today() : addDays(S.fday || today(), n); if (S.fday > today()) S.fday = today(); render(); break; }
@@ -2873,6 +2887,7 @@ document.addEventListener('click', async ev => {
       try { await saveProfile(aj, pt); } catch (e) { busy(false); toast(errMsg(e), true); break; }
       busy(false);
       if (S.tpl === 'blank') { S.view = 'rutinas'; S.rd = { dirty: true, nuevos: [], dias: [{ id: 'd_' + rid(), nombre: 'Mi rutina', semana: [], items: [] }] }; S.rOpen[S.rd.dias[0].id] = true; render(); toast('Añade ejercicios y pulsa Guardar rutina'); }
+      else if (S.tpl === 'pz') pzSheet('first');
       else await saveRutina(tplToDraft(PLANTILLAS.find(t => t.id === S.tpl)), '¡Listo! Ya tienes tu rutina');
       break;
     }
@@ -4891,7 +4906,7 @@ const monday = s => { const d = dt(s), w = (d.getDay() + 6) % 7; d.setDate(d.get
 const DIAS7 = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
 /* ---------- Plan de comidas ---------- */
 function exclTags(pr) { const t = new Set(pr.excl); if (pr.dieta !== 'omni') ['carne', 'cerdo', 'pescado', 'marisco'].forEach(x => t.add(x)); if (pr.dieta === 'vegana') ['huevo', 'lactosa', 'miel'].forEach(x => t.add(x)); return t; }
-function dishFor(d, pr) {
+function dishFor(d, pr, loose) {
   const ex = exclTags(pr); let items = d[3].map(([id, g]) => [id, g]), name = d[2];
   if (pr.dieta === 'vegana' && items.some(([id]) => ['skyr', 'quesobatido', 'griego', 'yogur', 'quesoburgos'].includes(id))) return null;
   if (ex.has('lactosa') && items.some(([id]) => ['skyr', 'quesobatido'].includes(id))) name = name.replace(/^Skyr/, 'Yogur sin lactosa').replace(/^Queso batido/, 'Yogur sin lactosa');
@@ -4901,7 +4916,7 @@ function dishFor(d, pr) {
   if (ex.has('gluten')) sub(FSUB.gluten);
   if (ex.has('soja') && pr.dieta === 'vegana') return null;
   for (const [id] of items) { const f = FOODS[id]; if (!f || f.t.some(t => ex.has(t))) return null; }
-  return { id: d[0], slot: d[1], n: name, items };
+  return pzDishFix({ id: d[0], slot: d[1], n: name, items }, pr, loose);
 }
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const itemsMac = items => items.reduce((t, [id, g]) => { const m = fMac(FOODS[id] || foodById(id) || { k: 0, p: 0, h: 0, g: 0 }, g); return { k: t.k + m.k, p: t.p + m.p, h: t.h + m.h, g: t.g + m.g }; }, { k: 0, p: 0, h: 0, g: 0 });
@@ -4917,7 +4932,8 @@ function slotsFor(n) { return n === 3 ? [['D', .25], ['C', .40], ['N', .35]] : n
 function genDay(T, pr, rnd, used, prev) {
   const out = [];
   slotsFor(pr.n).forEach(([slot, share], k) => {
-    const cands = DISHES.filter(d => d[1] === slot).map(d => dishFor(d, pr)).filter(Boolean);
+    let cands = DISHES.filter(d => d[1] === slot).map(d => dishFor(d, pr)).filter(Boolean);
+    if (cands.length < 2) cands = DISHES.filter(d => d[1] === slot).map(d => dishFor(d, pr, true)).filter(Boolean);
     if (!cands.length) return;
     const taken = new Set(out.map(o => o.plato));
     const td = T.p * 4 / T.kcal, sc = cands.map(c => { const m = itemsMac(c.items); return { c, s: (used[c.id] || 0) * 3 + (prev && prev.has(c.id) ? 4 : 0) + (taken.has(c.id) ? 9 : 0) + Math.max(0, td - m.p * 4 / Math.max(1, m.k)) * 12 + rnd() * 2.5 }; }).sort((a, b) => a.s - b.s);
@@ -4994,6 +5010,7 @@ function nuAdvice() {
   if (h >= 17 && T.kcal - td.k > 350 && dayItems(t0).length) { const rest = T.kcal - td.k, need = T.p - td.p; const d = DISHES.filter(x => x[1] === (h >= 19 ? 'N' : 'S')).map(x => dishFor(x, pr)).filter(Boolean).sort((x, y) => Math.abs(itemsMac(x.items).k - rest * .8) - Math.abs(itemsMac(y.items).k - rest * .8))[0];
     out.push({ lvl: 'tip', t: `Te quedan ${big(rest)} kcal hoy`, d: `${need > 15 ? `Y ${r0(need)} g de proteína. ` : ''}${d ? `Una buena opción: ${d.n.toLowerCase()}.` : ''}` }); }
   if (h >= 16 && aguaDe(t0) < T.agua * .5) out.push({ lvl: 'tip', t: 'Bebe agua', d: `Llevas ${(aguaDe(t0) / 1000).toLocaleString('es-ES')} l de ${(T.agua / 1000).toLocaleString('es-ES')} l. Ten una botella a mano durante la tarde.`, a: 'nuagua', k: 250, l: '+250 ml' });
+  pzNuAdvice(out);
   return out.sort((x, y) => ({ warn: 0, tip: 1, ok: 2 }[x.lvl] - { warn: 0, tip: 1, ok: 2 }[y.lvl]));
 }
 const ADV_IC = { warn: '!', tip: '›', ok: '✓' };
@@ -5014,7 +5031,7 @@ function vDiario() {
   ${T ? `<section class="glass pad water" aria-label="Agua"><div class="row between"><div><b>Agua</b><span class="xs mut"> · ${(ag / 1000).toLocaleString('es-ES')} de ${(T.agua / 1000).toLocaleString('es-ES')} l</span></div><div class="row" style="gap:6px"><button class="mini ic" data-a="nuagua" data-k="-250" aria-label="Quitar 250 ml" ${ag ? '' : 'disabled'}>−</button><button class="mini hot" data-a="nuagua" data-k="250">+ Vaso</button></div></div>
     <div class="glasses" aria-hidden="true">${[...Array(Math.max(8, Math.ceil(T.agua / 250)))].map((_, i) => `<i class="${i < ag / 250 ? 'on' : ''}"></i>`).join('')}</div></section>` : ''}
   ${SLOT_ORDER.filter(s => s !== 'S' || nuPrefs().n > 3 || it.some(c => slotOf(c) === 'S')).map(s => { const rows = it.filter(c => slotOf(c) === s), k = rows.reduce((a, c) => a + (+c.kcal || 0), 0), pl = plan.filter(r => r.slot[0] === s);
-    return `<section class="glass meal" aria-label="${SLOTS[s]}"><div class="meal-h"><h3>${SLOTS[s]}</h3><span class="mut sm">${k ? big(k) + ' kcal' : ''}</span></div>
+    return `<section class="glass meal ${f === today() && s === slotNow() ? 'now' : ''}" aria-label="${SLOTS[s]}"><div class="meal-h"><h3>${SLOTS[s]}${f === today() && s === slotNow() ? ' <span class="nowtag">Ahora</span>' : ''}</h3><span class="mut sm">${k ? big(k) + ' kcal' : ''}</span></div>
       ${rows.map(c => `<div class="frow"><button class="grow frow-b" data-a="fedit" data-id="${esc(c.id)}"><b>${esc(c.nombre)}</b><span class="xs mut">${r0(c.gramos)} g · ${r0(c.prot)} g proteína</span></button><span class="fk">${r0(c.kcal)}</span><button class="mini ic" data-a="fdel" data-id="${esc(c.id)}" aria-label="Quitar ${esc(c.nombre)}">${ICX}</button></div>`).join('')}
       <div class="meal-a">${pl.filter(r => !rows.some(c => c.plan === r.slot)).map(r => `<button class="mini planbtn" data-a="fplan" data-k="${esc(r.slot)}">✓ Comí lo del plan: ${esc(r.nombre)}</button>`).join('')}<button class="mini" data-a="fadd" data-k="${s}">+ Añadir alimento</button></div></section>`; }).join('')}
   <p class="xs mut" style="margin:14px 4px 0">Valores aproximados de tablas de composición de alimentos. Orientativo: no sustituye a un dietista-nutricionista.</p>`;
@@ -5240,6 +5257,7 @@ function coachAdvice() {
   // Punto débil
   const tr = RK_GROUPS.filter(g => c.vol14[g] > 0 && S.rk && S.rk.mus && S.rk.mus[g] != null);
   if (tr.length >= 4) { const weak = tr.slice().sort((a, b) => rankOf(S.rk.mus[a]).i - rankOf(S.rk.mus[b]).i)[0], r = rankOf(S.rk.mus[weak]); out.push({ lvl: 'tip', t: `Tu punto débil: ${weak.toLowerCase()}`, d: `Es tu músculo con el rango más bajo (${r.name || r.n || ''}). Ponlo al principio de la sesión, cuando estás más fresco.` }); }
+  pzCoach(out);
   return out.sort((x, y) => ({ warn: 0, tip: 1, ok: 2 }[x.lvl] - { warn: 0, tip: 1, ok: 2 }[y.lvl]));
 }
 function coachCard() {
@@ -5377,6 +5395,196 @@ function prodPickSheet(fid) {
     <div class="acts"><button class="btn ghost" data-a="close">Cerrar</button></div>`);
 }
 
+/* ================= Personalización de cada usuario ================= */
+const PZ_EQ = { gym: 'Gimnasio completo', basico: 'Gimnasio básico (barra, mancuernas y poleas)', casa: 'En casa con mancuernas', peso: 'Sin material (peso corporal)' };
+const PZ_EQOK = { gym: null, basico: ['barra', 'manc', 'corp', 'maq'], casa: ['manc', 'corp'], peso: ['corp'] };
+const PZ_MIN = { 30: '30 min', 45: '45 min', 60: '1 hora', 90: '1 h 30 min' };
+const PZ_LES = { hombro: 'Hombro', codo: 'Codo', muneca: 'Muñeca', espalda: 'Espalda baja', rodilla: 'Rodilla', cadera: 'Cadera', cuello: 'Cuello' };
+const PZ_PRI = ['Pecho', 'Espalda', 'Hombro', 'Bíceps', 'Tríceps', 'Glúteo', 'Cuádriceps', 'Femoral', 'Gemelo', 'Core'];
+const PZ_COC = { rapido: '15 min o menos', normal: 'Entre 15 y 30 min', elaborado: 'Me gusta cocinar' };
+const PZ_HORA = { manana: 'Por la mañana', mediodia: 'A mediodía', tarde: 'Por la tarde', noche: 'Por la noche', varia: 'Varía' };
+const PZ_NO = ['salmon', 'sardinas', 'atunlata', 'merluza', 'gambas', 'pavo', 'ternera', 'lomo', 'huevo', 'tofu', 'quesoburgos', 'quesobatido', 'skyr', 'garbanzos', 'lentejas', 'alubias', 'hummus', 'quinoa', 'boniato', 'avena', 'champinones', 'brocoli', 'coliflor', 'espinacas', 'berenjena', 'calabacin', 'cebolla', 'pimiento', 'calabaza', 'esparragos', 'aguacate', 'platano', 'kiwi'];
+const RISK = {
+  hombro: ['militar', 'militarsent', 'militarsmith', 'pushpress', 'pike', 'hspu', 'fondos', 'fondospecho', 'fondosbanco', 'fondoslastreb', 'trinuca', 'remoment', 'mentonmanc', 'mentonpolea', 'pullover', 'banca', 'bancadecl', 'bancapausa', 'arnold', 'muscleup'],
+  codo: ['frances', 'francesmanc', 'francespolea', 'trinuca', 'trinucapolea', 'trinucauni', 'jm', 'cerrado', 'cerradosmith', 'fondos', 'fondosbanco', 'curlbarra', 'dragcurl', 'curl21', 'tatepress'],
+  muneca: ['curlbarra', 'frontal', 'flexiones', 'flexdiam', 'flexarquero', 'curlmuneca', 'curlmunecainv', 'clean', 'hangclean', 'frontbarra', 'curl21', 'pushpress'],
+  espalda: ['pesomuerto', 'rackpull', 'buenosdias', 'remobarra', 'remopendlay', 'remoyates', 'sentadilla', 'pmdeficit', 'pmhex', 'zercher', 'ssb', 'sentpausa', 'kettleswing', 'arrancada', 'dostiempos', 'envion', 'clean', 'thruster', 'militar', 'remot', 'goodmorning', 'talones'],
+  rodilla: ['sentadilla', 'frontal', 'zancadas', 'zancadaspaseo', 'zancbarra', 'zancsmith', 'bulgara', 'bulgbarra', 'bulgsmith', 'sissy', 'extension', 'extuni', 'pistol', 'sentsalto', 'boxjump', 'hack', 'hackbarra', 'pendulo', 'saltorana', 'sentpausa', 'vsquat'],
+  cadera: ['sumo', 'sentsumo', 'sumomanc', 'bulgara', 'bulgbarra', 'pistol', 'zancadas', 'aductora', 'abductora', 'copenhague'],
+  cuello: ['encogimientos', 'encogmanc', 'encogmaq', 'encogsmith', 'hspu', 'militar']
+};
+const PZ_SLOTS = {
+  PUSH_H: ['banca', 'bancamanc', 'pressmaq', 'manclneutro', 'flexiones', 'flexdecl'],
+  PUSH_I: ['inclmanc', 'bancainc', 'inclmaq', 'smithinc', 'flexdecl'],
+  PULL_H: ['remobarra', 'remopecho', 'remomanc', 'remopolea', 'remomaq', 'remoinv'],
+  PULL_V: ['dominadas', 'jalon', 'jalonneutro', 'dominasist', 'remomanc', 'remoinv'],
+  PUSH_V: ['militar', 'pressmanc', 'pressmaqh', 'landmine', 'pike'],
+  LAT: ['laterales', 'latpolea', 'latmaq', 'yraise'],
+  REAR: ['facepull', 'pajaros', 'revpec', 'pajarosbanco', 'superman'],
+  BI: ['curlbarra', 'curlmanc', 'martillo', 'curlpolea', 'curlinc', 'chinups'],
+  TRI: ['triceppolea', 'tricuerda', 'francesmanc', 'patada', 'fondosbanco', 'flexdiam'],
+  SQUAT: ['sentadilla', 'prensa', 'goblet', 'hack', 'sentmanc', 'sentaire'],
+  HINGE: ['rumano', 'rumanomanc', 'hiperext', 'pullthrough', 'puenteuni'],
+  LUNGE: ['bulgara', 'zancinv', 'stepup', 'zancadas', 'prensauni', 'puenteuni'],
+  KNEE: ['femoral', 'femtumbado', 'femsentado', 'curlfemmanc', 'curlfemslider', 'curlfemball'],
+  GLUTE: ['hipthrust', 'hipmaq', 'hipmanc', 'puente', 'frogpump'],
+  QISO: ['extension', 'prensa', 'goblet', 'wallsit'],
+  CALF: ['gemelos', 'gemsentado', 'gemmanc', 'gemsinpeso'],
+  CORE: ['plancha', 'rueda', 'deadbug', 'crunch', 'elevpiernas']
+};
+const SLOT_GRP = { PUSH_H: 'Pecho', PUSH_I: 'Pecho', PULL_H: 'Espalda', PULL_V: 'Espalda', PUSH_V: 'Hombro', LAT: 'Hombro', REAR: 'Hombro', BI: 'Bíceps', TRI: 'Tríceps', SQUAT: 'Cuádriceps', HINGE: 'Femoral', LUNGE: 'Glúteo', KNEE: 'Femoral', GLUTE: 'Glúteo', QISO: 'Cuádriceps', CALF: 'Gemelo', CORE: 'Core' };
+const GRP_SLOT = { Pecho: 'PUSH_I', Espalda: 'PULL_V', Hombro: 'LAT', 'Bíceps': 'BI', 'Tríceps': 'TRI', 'Glúteo': 'GLUTE', 'Cuádriceps': 'QISO', Femoral: 'KNEE', Gemelo: 'CALF', Core: 'CORE' };
+const COMPOUND = new Set(['PUSH_H', 'PUSH_I', 'PULL_H', 'PULL_V', 'PUSH_V', 'SQUAT', 'HINGE', 'LUNGE', 'GLUTE']);
+const DAYDEF = {
+  'Cuerpo completo A': ['SQUAT', 'PUSH_H', 'PULL_H', 'PUSH_V', 'HINGE', 'BI', 'CORE', 'CALF'],
+  'Cuerpo completo B': ['HINGE', 'PUSH_I', 'PULL_V', 'LUNGE', 'LAT', 'TRI', 'CORE', 'REAR'],
+  'Cuerpo completo C': ['GLUTE', 'PUSH_H', 'PULL_V', 'QISO', 'REAR', 'KNEE', 'BI', 'TRI'],
+  'Torso A': ['PUSH_H', 'PULL_H', 'PUSH_V', 'PULL_V', 'LAT', 'BI', 'TRI', 'REAR'],
+  'Pierna A': ['SQUAT', 'HINGE', 'LUNGE', 'KNEE', 'CALF', 'CORE', 'QISO'],
+  'Torso B': ['PUSH_I', 'PULL_V', 'LAT', 'PULL_H', 'REAR', 'TRI', 'BI', 'PUSH_H'],
+  'Pierna B': ['GLUTE', 'LUNGE', 'QISO', 'KNEE', 'CALF', 'CORE', 'HINGE'],
+  'Empuje': ['PUSH_H', 'PUSH_I', 'PUSH_V', 'LAT', 'TRI', 'TRI', 'CORE'],
+  'Tirón': ['PULL_V', 'PULL_H', 'PULL_H', 'REAR', 'BI', 'BI', 'CORE'],
+  'Pierna': ['SQUAT', 'HINGE', 'LUNGE', 'KNEE', 'QISO', 'CALF', 'CORE']
+};
+const SPLITS = {
+  2: [['Cuerpo completo A', [1]], ['Cuerpo completo B', [4]]],
+  3: [['Cuerpo completo A', [1]], ['Cuerpo completo B', [3]], ['Cuerpo completo C', [5]]],
+  4: [['Torso A', [1]], ['Pierna A', [2]], ['Torso B', [4]], ['Pierna B', [5]]],
+  5: [['Torso A', [1]], ['Pierna A', [2]], ['Empuje', [4]], ['Tirón', [5]], ['Pierna B', [6]]],
+  6: [['Empuje', [1, 4]], ['Tirón', [2, 5]], ['Pierna', [3, 6]]]
+};
+function pzPrefs() { const a = AJ(), L = k => String(a[k] || '').split(',').filter(Boolean);
+  return { eq: PZ_EQ[a.tr_equipo] ? a.tr_equipo : 'gym', min: +a.tr_min || 60, les: L('tr_lesion').filter(k => PZ_LES[k]), pri: L('tr_prior').filter(g => PZ_PRI.includes(g)).slice(0, 3), dias: Math.max(2, Math.min(6, +a.objetivo || 3)),
+    coc: PZ_COC[a.nu_cocina] ? a.nu_cocina : 'normal', no: L('nu_no').filter(id => FOODS[id]), hora: PZ_HORA[a.tr_hora] ? a.tr_hora : '' }; }
+const eqOk = (id, p) => { const e = S.ix.ej[id]; if (!e) return false; const ok = PZ_EQOK[(p || pzPrefs()).eq]; return !ok || ok.includes(equipoOf(e)); };
+function riskOf(id, p) { return ((p || pzPrefs()).les).find(z => RISK[z] && RISK[z].includes(id)) || null; }
+function altFor(id, p) {
+  p = p || pzPrefs(); const e = S.ix.ej[id]; if (!e) return null;
+  const slot = Object.keys(PZ_SLOTS).find(s => PZ_SLOTS[s].includes(id));
+  const pool = (slot ? PZ_SLOTS[slot] : []).concat(S.data.ejercicios.filter(x => x.grupo === e.grupo).map(x => x.id));
+  return pool.find(x => x !== id && S.ix.ej[x] && eqOk(x, p) && !riskOf(x, p)) || null;
+}
+/* Rutina hecha para la persona */
+function pzRoutine() {
+  const p = pzPrefs(), m = metasOf(AJ()), niv = AJ().nivel || 'inter';
+  const split = SPLITS[p.dias] || SPLITS[3], nEx = Math.max(3, Math.min(8, Math.round(p.min / 9.5)));
+  const used = {};
+  const reps = (slot) => { const c = COMPOUND.has(slot); if (slot === 'CORE') return '10-15';
+    if (m.includes('fuerza') && niv !== 'ini') return c ? '4-6' : '8-10'; if (niv === 'ini') return c ? '8-10' : '10-12';
+    if (m.includes('definicion') && !m.includes('volumen')) return c ? '8-10' : '12-15'; return c ? '6-10' : '10-15'; };
+  const pick = (slot, taken) => { const c = (PZ_SLOTS[slot] || []).filter(id => S.ix.ej[id] && eqOk(id, p) && !riskOf(id, p) && !taken.has(id));
+    return c.find(id => !used[id]) || c[0] || null; };
+  const dias = split.map(([nombre, sem], k) => {
+    let slots = DAYDEF[nombre].slice();
+    // Prioridades: su ejercicio va primero y se añade si el día lo admite
+    p.pri.forEach(g => { const s = GRP_SLOT[g]; const legDay = /Pierna|completo/.test(nombre), up = ['Glúteo', 'Cuádriceps', 'Femoral', 'Gemelo'].includes(g);
+      if ((up && !legDay) || (!up && /^Pierna/.test(nombre) && g !== 'Core')) return; if (!slots.includes(s)) slots.splice(2, 0, s); });
+    slots = slots.slice(0, nEx + (p.pri.length ? 1 : 0));
+    const taken = new Set(), items = [];
+    slots.forEach((s, i) => { const id = pick(s, taken); if (!id) return; taken.add(id); used[id] = (used[id] || 0) + 1;
+      const pri = p.pri.includes(SLOT_GRP[s]); let sets = COMPOUND.has(s) && i < 2 ? (p.min >= 90 ? 4 : 3) : p.min <= 30 ? 2 : 3; if (pri) sets++;
+      items.push([id, Math.min(5, sets), reps(s)]); });
+    return [nombre, sem, items, PALETA[k % PALETA.length]];
+  });
+  return { id: 'pz', nombre: 'Hecha para ti', desc: '', dias };
+}
+function pzSummary(p) { p = p || pzPrefs(); return [`${p.dias} días`, PZ_MIN[p.min] || p.min + ' min', PZ_EQ[p.eq].split(' (')[0].toLowerCase(), p.les.length ? 'cuidando ' + p.les.map(k => PZ_LES[k].toLowerCase()).join(', ') : '', p.pri.length ? 'prioridad ' + p.pri.join(', ').toLowerCase() : ''].filter(Boolean).join(' · '); }
+/* Cuestionario */
+function pzSheet(mode) {
+  const p = pzPrefs(), a = AJ();
+  S.pzMode = mode || '';
+  const hint = (html, txt) => html.replace(/<p class="xs mut" style="margin:6px 2px 0">[^<]*<\/p>/, txt ? `<p class="xs mut" style="margin:6px 2px 0">${txt}</p>` : '');
+  sheet(`<h2>Hazlo tuyo</h2><p class="sm mut" style="margin:4px 0 6px">MAGMA adapta tus rutinas, tu entrenador y tu plan de comidas a esto. Lo puedes cambiar cuando quieras desde tu perfil.</p>
+    <h3 class="pzh">Entreno</h3>
+    ${chipGroup('tr_equipo', '¿Dónde entrenas?', PZ_EQ, p.eq)}
+    ${chipGroup('objetivo', 'Días por semana', { 2: '2', 3: '3', 4: '4', 5: '5', 6: '6' }, String(p.dias))}
+    ${chipGroup('tr_min', 'Tiempo por sesión', PZ_MIN, String(p.min))}
+    ${hint(chipGroup('tr_lesion', '¿Alguna lesión o molestia?', PZ_LES, p.les.join(','), true), 'Evitaré los ejercicios que cargan esa zona y te propondré alternativas.')}
+    ${hint(chipGroup('tr_prior', 'Músculos a priorizar (hasta 3)', Object.fromEntries(PZ_PRI.map(g => [g, g])), p.pri.join(','), true), 'Tendrán más series y saldrán al principio de la sesión.')}
+    ${chipGroup('tr_hora', '¿Cuándo sueles entrenar?', PZ_HORA, p.hora)}
+    <h3 class="pzh">Comida</h3>
+    ${chipGroup('nu_cocina', 'Tiempo para cocinar', PZ_COC, p.coc)}
+    ${hint(chipGroup('nu_no', '¿Qué no te gusta?', Object.fromEntries(PZ_NO.map(id => [id, FOODS[id].n.replace(/ \(.*\)/, '').replace(/^Pechuga de /, '')])), p.no.join(','), true), 'Tu plan de comidas lo cambiará por algo parecido.')}
+    <div class="grid3"><div><label class="flabel" for="h_d">Desayuno</label><input class="field" type="time" id="h_d" value="${esc(a.h_des || '08:00')}"></div><div><label class="flabel" for="h_c">Comida</label><input class="field" type="time" id="h_c" value="${esc(a.h_com || '14:00')}"></div><div><label class="flabel" for="h_n">Cena</label><input class="field" type="time" id="h_n" value="${esc(a.h_cen || '21:00')}"></div></div>
+    <div class="acts"><button class="btn ghost" data-a="close">${mode === 'first' ? 'Ahora no' : 'Cancelar'}</button><button class="btn hot" data-a="pzsave">${mode === 'first' || mode === 'routine' ? 'Crear mi rutina' : 'Guardar'}</button></div>`);
+}
+async function pzSave() {
+  const root = $('#scrim') || document, g = k => ((root.querySelector(`[data-grp="${k}"]`) || {}).dataset || {}).val || '';
+  const x = { tr_equipo: g('tr_equipo') || 'gym', objetivo: g('objetivo') || String(AJ().objetivo || 3), tr_min: g('tr_min') || '60', tr_lesion: g('tr_lesion'), tr_prior: g('tr_prior').split(',').filter(Boolean).slice(0, 3).join(','), tr_hora: g('tr_hora'),
+    nu_cocina: g('nu_cocina') || 'normal', nu_no: g('nu_no'), h_des: ($('#h_d') || {}).value || '', h_com: ($('#h_c') || {}).value || '', h_cen: ($('#h_n') || {}).value || '', pz_done: today() };
+  const mode = S.pzMode; close(); busy(true);
+  try { const d = await api('saveAjustes', x); setData(d); } catch (e) { busy(false); toast(errMsg(e), true); return; }
+  busy(false);
+  if (mode === 'first' || mode === 'routine') {
+    if (mode === 'routine' && S.data.dias.length && !await ask({ title: 'Sustituir rutinas', text: 'Tus rutinas actuales se cambiarán por una hecha para ti. El historial no se toca.', ok: 'Sustituir', danger: true })) return;
+    await saveRutina(tplToDraft(pzRoutine()), 'Tu rutina está lista: ' + pzSummary());
+  } else {
+    toast('Guardado. MAGMA ya lo tiene en cuenta');
+    const risky = pzRisky(); if (risky.length) setTimeout(() => toast(`Tienes ${risky.length} ${risky.length === 1 ? 'ejercicio' : 'ejercicios'} que pueden molestarte: mira la tarjeta de tu entrenador`), 1800);
+  }
+}
+/* Ejercicios de tus rutinas que no encajan con tus lesiones o tu material */
+function pzRisky() {
+  const p = pzPrefs(), out = [];
+  (S.data.rutina || []).forEach(r => { const z = riskOf(r.ejercicio_id, p), noeq = !eqOk(r.ejercicio_id, p); if (z || noeq) out.push({ r, z, noeq, alt: altFor(r.ejercicio_id, p) }); });
+  return out;
+}
+/* Comida: platos según tiempo de cocina y cambios por lo que no te gusta */
+const DISH_MIN = { d1: 5, d2: 10, d3: 3, d4: 5, d5: 15, d6: 3, d7: 5, d8: 10, d9: 5, d10: 3, c1: 20, c2: 15, c3: 40, c4: 30, c5: 25, c6: 15, c7: 25, c8: 25, c9: 25, c10: 20, c11: 40, c12: 15, c13: 45, c14: 30, c15: 15, c16: 20, n1: 10, n2: 30, n3: 15, n4: 10, n5: 20, n6: 10, n7: 15, n8: 35, n9: 20, n10: 5, n11: 15, n12: 10 };
+const FOOD_KW = { pollo: 'pollo', muslopollo: 'pollo', pavo: 'pavo', ternera: 'ternera', lomo: 'lomo de cerdo', salmon: 'salmón', merluza: 'merluza', sardinas: 'sardinas', atunlata: 'atún', gambas: 'gambas', huevo: 'huevo', tofu: 'tofu', arroz: 'arroz', arrozint: 'arroz integral', pasta: 'pasta', quinoa: 'quinoa', patata: 'patata', boniato: 'boniato', lentejas: 'lentejas', garbanzos: 'garbanzos', alubias: 'alubias', brocoli: 'brócoli', judias: 'judías verdes', espinacas: 'espinacas', calabacin: 'calabacín', champinones: 'champiñones', esparragos: 'espárragos', pimiento: 'pimientos', aguacate: 'aguacate', calabaza: 'calabaza', frutosrojos: 'frutos rojos', fresas: 'fresas', arandanos: 'arándanos', platano: 'plátano', manzana: 'manzana', kiwi: 'kiwi', skyr: 'skyr', quesobatido: 'queso batido', quesoburgos: 'queso fresco', hummus: 'hummus', avena: 'avena', coliflor: 'coliflor', berenjena: 'berenjena', zanahoria: 'zanahoria' };
+function pzSub(id, ex, no) {
+  const f = FOODS[id]; if (!f) return null; const d0 = f.p / Math.max(1, f.k);
+  const c = Object.values(FOODS).filter(x => x.c === f.c && x.id !== id && !no.includes(x.id) && !x.t.some(t => ex.has(t)) && !['preparados', 'suplementos', 'bebidas'].includes(x.c) && !/frito|zumo|refresco/.test(x.id));
+  return c.sort((a, b) => (Math.abs(a.p / Math.max(1, a.k) - d0) * 4 + Math.abs(a.k - f.k) / Math.max(30, f.k)) - (Math.abs(b.p / Math.max(1, b.k) - d0) * 4 + Math.abs(b.k - f.k) / Math.max(30, f.k)))[0] || null;
+}
+function pzDishFix(dish, pr, loose) {
+  if (!dish) return dish;
+  const p = pzPrefs();
+  if (!loose && p.coc !== 'elaborado' && DISH_MIN[dish.id] && DISH_MIN[dish.id] > (p.coc === 'rapido' ? 15 : 30)) return null;
+  if (!p.no.length) return dish;
+  const ex = exclTags(pr); let name = dish.n;
+  const items = [];
+  for (const [id, g] of dish.items) {
+    if (!p.no.includes(id)) { items.push([id, g]); continue; }
+    const s = pzSub(id, ex, p.no); if (!s) return null;
+    const ratio = FOODS[id].k > 0 && s.k > 0 ? FOODS[id].k / s.k : 1;
+    items.push([s.id, Math.round(g * Math.max(.5, Math.min(2, ratio)) / 5) * 5]);
+    const kw = FOOD_KW[id], nk = FOOD_KW[s.id] || s.n.toLowerCase();
+    if (kw) name = name.replace(new RegExp(kw, 'i'), m => m[0] === m[0].toUpperCase() ? nk[0].toUpperCase() + nk.slice(1) : nk);
+  }
+  return { ...dish, n: name, items };
+}
+function slotNow() {
+  const a = AJ(), h = new Date(), mins = h.getHours() * 60 + h.getMinutes(), t = s => { const m = String(s || '').match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 60 + +m[2] : null; };
+  const d = t(a.h_des) ?? 480, c = t(a.h_com) ?? 840, n = t(a.h_cen) ?? 1260;
+  if (mins < (d + c) / 2) return 'D'; if (mins < c + 90) return 'C'; if (mins < n - 60) return 'S'; return 'N';
+}
+
+function pzTag(id) { const p = pzPrefs(), z = riskOf(id, p); return z ? ` · <span class="pzw">⚠ ${PZ_LES[z].toLowerCase()}</span>` : !eqOk(id, p) ? ' · <span class="pzw">sin tu material</span>' : ''; }
+function pzCard() {
+  if (AJ().pz_done || !S.data.dias.length) return '';
+  return `<button class="libbtn pzcard" data-a="pzopen"><span class="grow"><b>Haz MAGMA tuyo</b><span class="xs mut">Material, tiempo, lesiones, músculos a priorizar y lo que no te gusta comer. 1 minuto.</span></span><span aria-hidden="true">›</span></button>`;
+}
+function pzCoach(out) {
+  const p = pzPrefs(), risky = pzRisky();
+  if (risky.length) { const r = risky[0], e = S.ix.ej[r.r.ejercicio_id] || {}, alt = r.alt && S.ix.ej[r.alt], d = S.data.dias.find(x => x.id === r.r.dia_id) || {};
+    out.unshift({ lvl: 'warn', t: r.z ? `Cuida tu ${PZ_LES[r.z].toLowerCase()}` : 'Ejercicio sin tu material', d: `${e.nombre || 'Un ejercicio'} (${d.nombre || 'tu rutina'})${risky.length > 1 ? ` y ${risky.length - 1} más` : ''} ${r.z ? 'carga esa zona' : 'necesita material que no tienes'}.${alt ? ` Te propongo cambiarlo por ${alt.nombre}.` : ''}`, a: risky.some(x => x.alt) ? 'pzfix' : null, l: risky.filter(x => x.alt).length > 1 ? 'Cambiarlos todos' : 'Cambiarlo' }); }
+  p.pri.forEach(g => { if (!VOL_ZONE[g]) return; const v = tVolume(addDays(today(), -13), today())[g] / 2, goal = Math.round(VOL_ZONE[g][0] * 1.3);
+    if (S.data.sesiones.length >= 3 && v < goal) out.push({ lvl: 'tip', t: `Tu prioridad: ${g.toLowerCase()}`, d: `Haces unas ${r1(v).toLocaleString('es-ES')} series a la semana y para priorizarlo conviene llegar a ${goal}. Ponlo al principio de la sesión.` }); });
+  const dia = todayDia(); if (dia) { const sets = itemsDe(dia.id).reduce((n, i) => n + planDe(dia.id, i.orden).length, 0), est = Math.round(sets * 2.6 + 5);
+    if (est > p.min * 1.25) out.push({ lvl: 'tip', t: `Hoy vas justo de tiempo`, d: `${dia.nombre} tiene ${sets} series, unos ${est} minutos, y sueles tener ${PZ_MIN[p.min] || p.min + ' min'}. Si vas con prisa, quita una serie a los ejercicios del final.` }); }
+}
+async function pzFix() {
+  const p = pzPrefs(), dr = draftFrom(); let n = 0;
+  dr.dias.forEach(d => d.items.forEach(it => { if (riskOf(it.ejercicio_id, p) || !eqOk(it.ejercicio_id, p)) { const a = altFor(it.ejercicio_id, p); if (a && !d.items.some(o => o.ejercicio_id === a)) { it.ejercicio_id = a; n++; } } }));
+  if (!n) { toast('No he encontrado alternativas que encajen', true); return; }
+  dr.dirty = true; await saveRutina(dr, n === 1 ? 'Ejercicio cambiado' : `${n} ejercicios cambiados`);
+}
+function pzNuAdvice(out) {
+  const p = pzPrefs(), t0 = today();
+  if (p.hora && p.hora !== 'varia' && todayDia() && !S.data.sesiones.some(s => s.fecha === t0)) out.push({ lvl: 'tip', t: `Hoy entrenas ${PZ_HORA[p.hora].toLowerCase()}`, d: 'Come algo con hidratos y un poco de proteína entre 1 y 2 horas antes (por ejemplo tostadas con pavo o un plátano con yogur) y no entrenes con el estómago lleno.' });
+}
 /* ---------- Entrenando ahora ---------- */
 async function soLive(on) {
   if (!soReady()) return;
